@@ -86,6 +86,17 @@ abstract final class RoutePath {
   /// 航班名单里的顾客素材：`…/:flightId/media/:bookingId`。
   static const flightMediaPath = "media/:${RouteParam.bookingId}";
   static const flightMediaSegment = "media";
+
+  // —— 登记模块的子路由（挂在 `/registration` 等处，以及顾客详情的手动登记下）——
+
+  /// 现场登记详情：`…/participations/:participationId`
+  /// （下挂 `edit` 资料修正、`consent` 登记确认，确认页下挂 `payment` 支付）。
+  static const participationsSegment = "participations";
+  static const participationPath =
+      "$participationsSegment/:${RouteParam.participationId}";
+  static const participationEditSegment = "edit";
+  static const consentSegment = "consent";
+  static const paymentSegment = "payment";
 }
 
 /// 路径参数名。和路径常量一样集中定义，避免声明方与解析方各写一个字符串写错。
@@ -93,6 +104,7 @@ abstract final class RouteParam {
   static const flightId = "flightId";
   static const loadId = "loadId";
   static const bookingId = "bookingId";
+  static const participationId = "participationId";
 }
 
 /// 查询参数名。

@@ -6,6 +6,7 @@ import "package:sky_dive/features/flights/index.dart";
 import "package:sky_dive/features/home/index.dart";
 import "package:sky_dive/features/overview/index.dart";
 import "package:sky_dive/features/profile/index.dart";
+import "package:sky_dive/features/registration/index.dart";
 import "package:sky_dive/features/reservations/index.dart";
 
 /// 模块 → 页面。
@@ -19,6 +20,7 @@ Widget moduleScreen(AppModule module) => switch (module) {
   AppModule.overview => const OverviewScreen(),
   AppModule.reservations => const ReservationsScreen(),
   AppModule.flights => const FlightsScreen(),
+  AppModule.registration => const RegistrationScannerScreen(),
   AppModule.profile => const ProfileScreen(),
   _ => ModulePendingView(module: module),
 };
@@ -28,6 +30,7 @@ Widget moduleScreen(AppModule module) => switch (module) {
 List<RouteBase> moduleChildRoutes(AppModule module) => switch (module) {
   AppModule.reservations => _reservationRoutes,
   AppModule.flights => _flightRoutes,
+  AppModule.registration => <RouteBase>[_participationRoute()],
   _ => const <RouteBase>[],
 };
 
@@ -115,8 +118,39 @@ GoRoute _bookingRoute() => GoRoute(
       builder: (context, state) =>
           BookingMediaScreen(bookingId: _bookingId(state)),
     ),
+    // 手动登记后进入现场登记详情（登记模块的页面）。
+    _participationRoute(),
   ],
 );
+
+/// 现场登记详情（下挂资料修正、登记确认 → 支付）。扫码页与顾客详情的手动登记两处进入。
+GoRoute _participationRoute() => GoRoute(
+  path: RoutePath.participationPath,
+  builder: (context, state) =>
+      ParticipationDetailScreen(participationId: _participationId(state)),
+  routes: <RouteBase>[
+    GoRoute(
+      path: RoutePath.participationEditSegment,
+      builder: (context, state) =>
+          ProfileEditorScreen(participationId: _participationId(state)),
+    ),
+    GoRoute(
+      path: RoutePath.consentSegment,
+      builder: (context, state) =>
+          ConsentScreen(participationId: _participationId(state)),
+      routes: <RouteBase>[
+        GoRoute(
+          path: RoutePath.paymentSegment,
+          builder: (context, state) =>
+              PaymentScreen(participationId: _participationId(state)),
+        ),
+      ],
+    ),
+  ],
+);
+
+String _participationId(GoRouterState state) =>
+    state.pathParameters[RouteParam.participationId]!;
 
 String _bookingId(GoRouterState state) =>
     state.pathParameters[RouteParam.bookingId]!;
