@@ -11,7 +11,7 @@ import "package:lucide_icons_flutter/lucide_icons.dart";
 /// "行动"做成一等参数：只显示"暂无数据"的空态在本项目里不合规。
 /// [actionLabel] 为空时才退化成纯说明（例如功能尚未上线、连按钮都无处可去）。
 ///
-/// 下沉到 shared 是因为三个业务模块（flight / booking / account）都要用同一套空态骨架，
+/// 下沉到 shared 是因为各业务模块都要用同一套空态骨架，
 /// 各写一遍必然长歪。
 class SkyEmptyState extends StatelessWidget {
   const SkyEmptyState({

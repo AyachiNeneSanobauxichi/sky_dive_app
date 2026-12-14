@@ -1,4 +1,5 @@
 import "package:animations/animations.dart";
+import "package:flutter/cupertino.dart" show CupertinoPageTransitionsBuilder;
 import "package:flutter/material.dart";
 import "package:flutter/services.dart";
 import "index.dart";
@@ -13,7 +14,7 @@ import "index.dart";
 /// 这里改为**逐角色显式指定**，全部取自 [SkyColors]，
 /// 结果完全可预测、可评审、可做对比度校验。
 abstract final class SkyTheme {
-  /// 浅色主题（白昼晴空）。客人白天挑航线、看天气、下预约的主场景。
+  /// 浅色主题（白昼晴空）。员工白天在场地上作业的主场景。
   static final ThemeData light = _build(_lightScheme, SkyColors.background);
 
   /// 深色主题（暮色高空）。黄昏跳与夜间查看行程。
