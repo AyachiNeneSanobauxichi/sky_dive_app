@@ -892,5 +892,110 @@
   "memberRegistrationType": "Member type",
   "memberServices": "Member services",
   "schoolPrintAll": "Print all",
-  "schoolPrint": "Print"
+  "schoolPrint": "Print",
+  "statisticsSwitch": "Statistics switch",
+  "statisticsCorrectedData": "Corrected data",
+  "statisticsOriginalData": "Original data",
+  "statsTotalFlights": "Total flights",
+  "statsPlannedCustomers": "Planned customers",
+  "statsCompletedCustomers": "Completed customers",
+  "statsCompletionPercent": "Completion percentage",
+  "statsBenefitJumps": "Benefit jumps",
+  "statsTotalWorkJumps": "Total work jumps",
+  "statsAttendance": "Attendance",
+  "statsAttendanceDays": "Attendance days",
+  "statsWorkJumps": "Work jumps",
+  "statsPackingCount": "Packing count",
+  "statsDrivingCount": "Driving count",
+  "statsFlightDays": "Flying days",
+  "statsRigPackageA": "Package a count",
+  "statsRigPackageB": "Package b count",
+  "statsRigPackageC": "Package c count",
+  "statsOverridden": "Overridden",
+  "statsOverrideHint": "Adjustments are saved for the current query period. Server results are authoritative.",
+  "statsValueSaved": "Adjustment saved",
+  "statsDownload": "Download data",
+  "statsCompare": "Compare",
+  "statsUnify": "Unify",
+  "statsUnifyHint": "Permanently remove flag-5 business data across all dates and all administrator operation records within the selected dates. Review the preview before unifying.",
+  "statsSyncCompleted": "Synchronization completed",
+  "statsDifferenceCount": "Difference records: {count}",
+  "@statsDifferenceCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "statsRetainedParents": "Parent slots retained for cancellation history: {count}",
+  "@statsRetainedParents": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "statsRecords": "Underlying records",
+  "statsAuditTitle": "Administrator operation records",
+  "statsAuditCleanup": "Also permanently delete all {count} administrator operation records from {from} through {to}, Japan time. Ordinary staff records are retained.",
+  "@statsAuditCleanup": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "statsOrdinaryTrueOrder": "Values: ordinary / true",
+  "statsKindBooking": "Customers",
+  "statsKindFlight": "Flights",
+  "statsKindMember": "Employees",
+  "statsKindGiftCard": "Gift cards",
+  "statsKindSlot": "Collection slots",
+  "financeBooked": "Customer bookings",
+  "financeCompleted": "Completed customers / tandems",
+  "financeTandemIncome": "Tandem income",
+  "financeCameraCount": "Camera count",
+  "financeCameraIncome": "Camera income",
+  "financeTandemExpense": "Tandem instructor expense",
+  "financeCameraExpense": "Camera expense",
+  "financePackingExpense": "Main packing expense",
+  "financeGiftSaleIncome": "Gift card sales income",
+  "financeGiftFaceExpense": "Gift card face value expense",
+  "financeRates": "Expense rates",
+  "financeAddIncome": "Add income",
+  "financeAddExpense": "Add expense",
+  "financeEvidenceOf": "{title} evidence",
+  "@financeEvidenceOf": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "financeNet": "Net total",
+  "financeLegacyPrices": "Historical bookings without camera price snapshots are included in tandem income; current prices are not used to revalue them.",
+  "financePrint": "Print",
+  "financeAbsoluteDifference": "Absolute net difference",
+  "financeItemName": "Item name",
+  "financeChooseFile": "Choose file",
+  "financeSubmitEvidence": "Add photo or evidence",
+  "financePrintTable": "Table",
+  "financePrintFiles": "Attachments",
+  "financeAmount": "Amount",
+  "financeSaved": "Saved",
+  "financeTable": "Income and expenses",
+  "statsStartDate": "Start date",
+  "statsEndDate": "End date",
+  "statsPeriodUnlimited": "Period (unlimited)",
+  "statsReset": "Reset",
+  "statsDateRange": "Date range",
+  "statsApply": "Apply",
+  "statsDate": "Date",
+  "statsInvalidAmount": "Enter an amount of 0 or more."
 }
