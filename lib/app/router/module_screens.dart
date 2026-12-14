@@ -2,6 +2,7 @@ import "package:flutter/widgets.dart";
 import "package:flutter_riverpod/flutter_riverpod.dart";
 import "package:go_router/go_router.dart";
 import "package:sky_dive/app/router/route_name.dart";
+import "package:sky_dive/features/accounts/index.dart";
 import "package:sky_dive/features/attendance/index.dart";
 import "package:sky_dive/features/auth/index.dart";
 import "package:sky_dive/features/communication/index.dart";
@@ -138,6 +139,10 @@ List<RouteBase> moduleChildRoutes(AppModule module) => switch (module) {
     GoRoute(
       path: RoutePath.identitiesSegment,
       builder: (context, state) => const IdentitiesScreen(),
+    ),
+    GoRoute(
+      path: RoutePath.accountsSegment,
+      builder: (context, state) => const AccountsScreen(),
     ),
   ],
   AppModule.notifications => <RouteBase>[
