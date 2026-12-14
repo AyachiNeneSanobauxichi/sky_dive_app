@@ -17,6 +17,7 @@ import "package:sky_dive/features/profile/index.dart";
 import "package:sky_dive/features/registration/index.dart";
 import "package:sky_dive/features/reservations/index.dart";
 import "package:sky_dive/features/statistics/index.dart";
+import "package:sky_dive/features/website/index.dart";
 
 /// 模块 → 页面。
 ///
@@ -37,6 +38,7 @@ Widget moduleScreen(AppModule module) => switch (module) {
   AppModule.attendance => const AttendanceScreen(),
   AppModule.pendingItems => const PendingItemsScreen(),
   AppModule.communication => const CommunicationScreen(),
+  AppModule.notifications => const WebsiteScreen(),
   AppModule.giftCards => const GiftCardsScreen(),
   AppModule.profile => const ProfileScreen(),
   _ => ModulePendingView(module: module),
@@ -98,6 +100,47 @@ List<RouteBase> moduleChildRoutes(AppModule module) => switch (module) {
       path: RoutePath.mailPath,
       builder: (context, state) =>
           MailDetailScreen(mailId: state.pathParameters[RouteParam.mailId]!),
+    ),
+  ],
+  AppModule.notifications => <RouteBase>[
+    GoRoute(
+      path: RoutePath.homeNoticesSegment,
+      builder: (context, state) => const HomeNoticesScreen(),
+      routes: <RouteBase>[
+        GoRoute(
+          path: RoutePath.homeNoticePath,
+          builder: (context, state) => NoticeEditorScreen(
+            noticeId: _intParam(state, RouteParam.noticeId),
+          ),
+        ),
+      ],
+    ),
+    GoRoute(
+      path: RoutePath.websiteEventsSegment,
+      builder: (context, state) => const EventsScreen(),
+      routes: <RouteBase>[
+        GoRoute(
+          path: RoutePath.websiteEventPath,
+          builder: (context, state) =>
+              EventEditorScreen(eventId: _intParam(state, RouteParam.eventId)),
+        ),
+      ],
+    ),
+    GoRoute(
+      path: RoutePath.maintenanceSegment,
+      builder: (context, state) => const MaintenanceScreen(),
+      routes: <RouteBase>[
+        GoRoute(
+          path: RoutePath.maintenanceNewSegment,
+          builder: (context, state) => const MaintenanceEditorScreen(),
+        ),
+        GoRoute(
+          path: RoutePath.maintenancePath,
+          builder: (context, state) => MaintenanceEditorScreen(
+            maintenanceId: state.pathParameters[RouteParam.maintenanceId],
+          ),
+        ),
+      ],
     ),
   ],
   AppModule.giftCards => <RouteBase>[
@@ -303,6 +346,10 @@ class _MemberNoFly extends ConsumerWidget {
     );
   }
 }
+
+/// 整数路径参数；非数字按 0 处理（页面显示找不到）。
+int _intParam(GoRouterState state, String name) =>
+    int.tryParse(state.pathParameters[name] ?? "") ?? 0;
 
 String _memberId(GoRouterState state) =>
     state.pathParameters[RouteParam.memberId]!;

@@ -123,6 +123,16 @@ abstract final class RoutePath {
   static const mailSegment = "mail";
   static const mailPath = "$mailSegment/:${RouteParam.mailId}";
 
+  /// 网页管理：`home-notices/:noticeId`、`events/:eventId`、
+  /// `maintenance/new`、`maintenance/:maintenanceId`（`new` 排在前面）。
+  static const homeNoticesSegment = "home-notices";
+  static const homeNoticePath = ":${RouteParam.noticeId}";
+  static const websiteEventsSegment = "events";
+  static const websiteEventPath = ":${RouteParam.eventId}";
+  static const maintenanceSegment = "maintenance";
+  static const maintenanceNewSegment = "new";
+  static const maintenancePath = ":${RouteParam.maintenanceId}";
+
   // —— 会员（挂在登记模块下）——
 
   /// 会员查询：`…/members/:memberType`（funjump / school），下挂会员详情 `:memberId`。
@@ -161,6 +171,9 @@ abstract final class RouteParam {
   static const equipmentId = "equipmentId";
   static const giftCardId = "giftCardId";
   static const mailId = "mailId";
+  static const noticeId = "noticeId";
+  static const eventId = "eventId";
+  static const maintenanceId = "maintenanceId";
   static const memberType = "memberType";
   static const memberId = "memberId";
   static const applicationId = "applicationId";
