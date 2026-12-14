@@ -42,7 +42,7 @@ class PaymentSummary extends ConsumerWidget {
           yen(gift.value?.grossAmount ?? billing, locale),
         ),
         InfoRow(l10n.registrationPrepayment, yen(prepayment, locale)),
-        if (gift.value case final card?) _GiftBlock(card: card),
+        if (gift.value case final card?) GiftCardBlock(card: card),
         if (gift.hasError)
           Text(
             localizedFailureMessage(gift.error!, l10n),
@@ -75,8 +75,9 @@ class PaymentSummary extends ConsumerWidget {
   }
 }
 
-class _GiftBlock extends StatelessWidget {
-  const _GiftBlock({required this.card});
+/// 礼品券核验结果（有效性、无效原因、本单抵扣、核验基准时间）。会员缴费页也复用。
+class GiftCardBlock extends StatelessWidget {
+  const GiftCardBlock({super.key, required this.card});
 
   final GiftSettlement card;
 

@@ -23,6 +23,15 @@ abstract final class ConsentPdfBuilder {
     return document.save();
   }
 
+  /// 纯文字 PDF（学习评价打印等复用同一套中日文排版）。
+  static Future<Uint8List> text(String body) async {
+    final document = pw.Document();
+    for (final page in await _textPages(body)) {
+      _addImagePage(document, page);
+    }
+    return document.save();
+  }
+
   static void _addImagePage(pw.Document document, Uint8List png) {
     document.addPage(
       pw.Page(
