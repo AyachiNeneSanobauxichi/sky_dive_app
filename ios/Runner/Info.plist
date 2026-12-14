@@ -45,5 +45,9 @@
 	<true/>
 	<key>UIApplicationSupportsIndirectInputEvents</key>
 	<true/>
+	<key>NSFaceIDUsageDescription</key>
+	<string>使用 Face ID 快速登录业务账号。</string>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>用于在概要页显示当前所在地的天气，位置不会上传到业务系统。</string>
 </dict>
 </plist>

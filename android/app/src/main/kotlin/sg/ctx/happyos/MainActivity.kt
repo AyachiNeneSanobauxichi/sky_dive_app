@@ -1,5 +1,6 @@
 package sg.ctx.happyos
 
-import io.flutter.embedding.android.FlutterActivity
+import io.flutter.embedding.android.FlutterFragmentActivity
 
-class MainActivity : FlutterActivity()
+// local_auth 的生物识别弹窗依赖 FragmentActivity。
+class MainActivity : FlutterFragmentActivity()
