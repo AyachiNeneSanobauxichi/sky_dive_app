@@ -11,6 +11,7 @@ import "package:sky_dive/features/home/index.dart";
 import "package:sky_dive/features/members/index.dart";
 import "package:sky_dive/features/no_fly/index.dart";
 import "package:sky_dive/features/overview/index.dart";
+import "package:sky_dive/features/pending_items/index.dart";
 import "package:sky_dive/features/profile/index.dart";
 import "package:sky_dive/features/registration/index.dart";
 import "package:sky_dive/features/reservations/index.dart";
@@ -33,6 +34,7 @@ Widget moduleScreen(AppModule module) => switch (module) {
   AppModule.statistics => const StatisticsScreen(),
   AppModule.noFly => const NoFlyScreen(),
   AppModule.attendance => const AttendanceScreen(),
+  AppModule.pendingItems => const PendingItemsScreen(),
   AppModule.giftCards => const GiftCardsScreen(),
   AppModule.profile => const ProfileScreen(),
   _ => ModulePendingView(module: module),
@@ -82,6 +84,20 @@ List<RouteBase> moduleChildRoutes(AppModule module) => switch (module) {
       builder: (context, state) => const SyncPreviewScreen(),
     ),
   ],
+  AppModule.pendingItems => <RouteBase>[
+    _flightRosterRoute(RoutePath.noticeFlightPath),
+    _memberRoute(RoutePath.memberScanPath),
+    GoRoute(
+      path: RoutePath.gearPath,
+      builder: (context, state) =>
+          GearEditorScreen(equipmentId: _equipmentId(state)),
+    ),
+    GoRoute(
+      path: RoutePath.mailPath,
+      builder: (context, state) =>
+          MailDetailScreen(mailId: state.pathParameters[RouteParam.mailId]!),
+    ),
+  ],
   AppModule.giftCards => <RouteBase>[
     GoRoute(
       path: RoutePath.giftNewSegment,
@@ -103,34 +119,36 @@ final List<RouteBase> _flightRoutes = <RouteBase>[
     path: RoutePath.flightNewSegment,
     builder: (context, state) => const FlightEditorScreen(),
   ),
-  GoRoute(
-    path: RoutePath.flightSegment,
-    builder: (context, state) => FlightRosterScreen(
-      flightId: state.pathParameters[RouteParam.flightId]!,
-    ),
-    routes: <RouteBase>[
-      GoRoute(
-        path: RoutePath.flightEditSegment,
-        builder: (context, state) => FlightEditorScreen(
-          flightId: state.pathParameters[RouteParam.flightId],
-        ),
-      ),
-      GoRoute(
-        path: RoutePath.flightPoolSegment,
-        builder: (context, state) => FlightPoolScreen(
-          flightId: state.pathParameters[RouteParam.flightId]!,
-        ),
-      ),
-      // 已完成航班的顾客素材上传（预约模块的页面）。
-      GoRoute(
-        path: RoutePath.flightMediaPath,
-        builder: (context, state) => BookingMediaScreen(
-          bookingId: state.pathParameters[RouteParam.bookingId]!,
-        ),
-      ),
-    ],
-  ),
+  _flightRosterRoute(RoutePath.flightSegment),
 ];
+
+/// 航班名单（下挂修改、准备池、顾客素材）。航班模块与待办的通知各挂一份。
+GoRoute _flightRosterRoute(String path) => GoRoute(
+  path: path,
+  builder: (context, state) =>
+      FlightRosterScreen(flightId: state.pathParameters[RouteParam.flightId]!),
+  routes: <RouteBase>[
+    GoRoute(
+      path: RoutePath.flightEditSegment,
+      builder: (context, state) => FlightEditorScreen(
+        flightId: state.pathParameters[RouteParam.flightId],
+      ),
+    ),
+    GoRoute(
+      path: RoutePath.flightPoolSegment,
+      builder: (context, state) => FlightPoolScreen(
+        flightId: state.pathParameters[RouteParam.flightId]!,
+      ),
+    ),
+    // 已完成航班的顾客素材上传（预约模块的页面）。
+    GoRoute(
+      path: RoutePath.flightMediaPath,
+      builder: (context, state) => BookingMediaScreen(
+        bookingId: state.pathParameters[RouteParam.bookingId]!,
+      ),
+    ),
+  ],
+);
 
 /// 预约：航线新建 / 名单（下挂修改、删除确认、顾客详情）、顾客搜索直达详情、未到场。
 /// `slots/new` 必须排在 `slots/:loadId` 前面。

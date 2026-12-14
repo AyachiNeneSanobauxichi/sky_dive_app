@@ -115,6 +115,14 @@ abstract final class RoutePath {
   static const giftNewSegment = "new";
   static const giftCardPath = ":${RouteParam.giftCardId}";
 
+  /// 待办：通知关联航班 `…/notice-flight/:flightId`（下挂与航班模块相同的名单子页）、
+  /// 邮件详情 `…/mail/:mailId`；申请复用 `member/:memberId` 与 `gear/:equipmentId`。
+  static const noticeFlightSegment = "notice-flight";
+  static const noticeFlightPath =
+      "$noticeFlightSegment/:${RouteParam.flightId}";
+  static const mailSegment = "mail";
+  static const mailPath = "$mailSegment/:${RouteParam.mailId}";
+
   // —— 会员（挂在登记模块下）——
 
   /// 会员查询：`…/members/:memberType`（funjump / school），下挂会员详情 `:memberId`。
@@ -152,6 +160,7 @@ abstract final class RouteParam {
   static const participationId = "participationId";
   static const equipmentId = "equipmentId";
   static const giftCardId = "giftCardId";
+  static const mailId = "mailId";
   static const memberType = "memberType";
   static const memberId = "memberId";
   static const applicationId = "applicationId";
