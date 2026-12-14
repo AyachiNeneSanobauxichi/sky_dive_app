@@ -6,6 +6,7 @@ import "package:sky_dive/features/flights/index.dart";
 import "package:sky_dive/features/home/index.dart";
 import "package:sky_dive/features/overview/index.dart";
 import "package:sky_dive/features/profile/index.dart";
+import "package:sky_dive/features/reservations/index.dart";
 
 /// 模块 → 页面。
 ///
@@ -16,6 +17,7 @@ import "package:sky_dive/features/profile/index.dart";
 /// 还没迁移的模块先给 [ModulePendingView]；迁移一个就在这里换掉一行。
 Widget moduleScreen(AppModule module) => switch (module) {
   AppModule.overview => const OverviewScreen(),
+  AppModule.reservations => const ReservationsScreen(),
   AppModule.flights => const FlightsScreen(),
   AppModule.profile => const ProfileScreen(),
   _ => ModulePendingView(module: module),
@@ -24,6 +26,7 @@ Widget moduleScreen(AppModule module) => switch (module) {
 /// 模块自己的子页面（相对路由）。同一份同时挂在底栏分支根与「其他业务」下，
 /// 页面内用 `context.childLocation` 相对跳转，所以不必关心自己从哪里进来。
 List<RouteBase> moduleChildRoutes(AppModule module) => switch (module) {
+  AppModule.reservations => _reservationRoutes,
   AppModule.flights => _flightRoutes,
   _ => const <RouteBase>[],
 };
@@ -52,6 +55,78 @@ final List<RouteBase> _flightRoutes = <RouteBase>[
           flightId: state.pathParameters[RouteParam.flightId]!,
         ),
       ),
+      // 已完成航班的顾客素材上传（预约模块的页面）。
+      GoRoute(
+        path: RoutePath.flightMediaPath,
+        builder: (context, state) => BookingMediaScreen(
+          bookingId: state.pathParameters[RouteParam.bookingId]!,
+        ),
+      ),
     ],
   ),
 ];
+
+/// 预约：航线新建 / 名单（下挂修改、删除确认、顾客详情）、顾客搜索直达详情、未到场。
+/// `slots/new` 必须排在 `slots/:loadId` 前面。
+final List<RouteBase> _reservationRoutes = <RouteBase>[
+  GoRoute(
+    path: RoutePath.slotNewPath,
+    builder: (context, state) => const SlotEditorScreen(),
+  ),
+  GoRoute(
+    path: RoutePath.slotPath,
+    builder: (context, state) => SlotRosterScreen(loadId: _loadId(state)),
+    routes: <RouteBase>[
+      GoRoute(
+        path: RoutePath.slotEditSegment,
+        builder: (context, state) => SlotEditorScreen(loadId: _loadId(state)),
+      ),
+      GoRoute(
+        path: RoutePath.slotDeleteSegment,
+        builder: (context, state) => SlotDeleteScreen(
+          loadId: _loadId(state),
+          mode: _deletionMode(state),
+        ),
+      ),
+      _bookingRoute(),
+    ],
+  ),
+  _bookingRoute(),
+  GoRoute(
+    path: RoutePath.overdueSegment,
+    builder: (context, state) => const OverdueScreen(),
+    routes: <RouteBase>[_bookingRoute()],
+  ),
+];
+
+/// 顾客详情（下挂修改与素材）。从航线名单、搜索结果、未到场三处进入，各挂一份。
+GoRoute _bookingRoute() => GoRoute(
+  path: RoutePath.bookingPath,
+  builder: (context, state) =>
+      BookingDetailScreen(bookingId: _bookingId(state)),
+  routes: <RouteBase>[
+    GoRoute(
+      path: RoutePath.bookingEditSegment,
+      builder: (context, state) =>
+          BookingEditorScreen(bookingId: _bookingId(state)),
+    ),
+    GoRoute(
+      path: RoutePath.bookingMediaSegment,
+      builder: (context, state) =>
+          BookingMediaScreen(bookingId: _bookingId(state)),
+    ),
+  ],
+);
+
+String _bookingId(GoRouterState state) =>
+    state.pathParameters[RouteParam.bookingId]!;
+
+/// 非数字的航线号按 0 处理：页面会显示"航线不存在"。
+int _loadId(GoRouterState state) =>
+    int.tryParse(state.pathParameters[RouteParam.loadId] ?? "") ?? 0;
+
+/// 删除方式从查询参数读；缺失或不认识时退回最保守的「取消」。
+DeletionMode _deletionMode(GoRouterState state) =>
+    DeletionMode.values
+        .asNameMap()[state.uri.queryParameters[RouteQuery.mode]] ??
+    DeletionMode.cancel;

@@ -61,9 +61,42 @@ abstract final class RoutePath {
 
   /// 准备池（往名单加人）：`…/:flightId/pool`。
   static const flightPoolSegment = "pool";
+
+  // —— 预约模块的子路由（相对段，挂在 `/reservations` 与 `/profile/modules/reservations` 下）——
+
+  /// 新建航线：`…/slots/new`；航线名单：`…/slots/:loadId`（下挂 `edit` / `delete`）。
+  static const slotsSegment = "slots";
+  static const slotNewPath = "$slotsSegment/new";
+  static const slotPath = "$slotsSegment/:${RouteParam.loadId}";
+  static const slotEditSegment = "edit";
+
+  /// 航线删除确认：`…/slots/:loadId/delete?mode=cancel|delete|physical`。
+  static const slotDeleteSegment = "delete";
+
+  /// 顾客详情：`…/bookings/:bookingId`（下挂 `edit` / `media`）。
+  /// 在航线名单、搜索结果、未到场列表下都可进入。
+  static const bookingsSegment = "bookings";
+  static const bookingPath = "$bookingsSegment/:${RouteParam.bookingId}";
+  static const bookingEditSegment = "edit";
+  static const bookingMediaSegment = "media";
+
+  /// 未到场顾客：`…/overdue`。
+  static const overdueSegment = "overdue";
+
+  /// 航班名单里的顾客素材：`…/:flightId/media/:bookingId`。
+  static const flightMediaPath = "media/:${RouteParam.bookingId}";
+  static const flightMediaSegment = "media";
 }
 
 /// 路径参数名。和路径常量一样集中定义，避免声明方与解析方各写一个字符串写错。
 abstract final class RouteParam {
   static const flightId = "flightId";
+  static const loadId = "loadId";
+  static const bookingId = "bookingId";
+}
+
+/// 查询参数名。
+abstract final class RouteQuery {
+  /// 删除方式（`DeletionMode.name`）。
+  static const mode = "mode";
 }
