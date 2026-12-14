@@ -21,9 +21,9 @@ enum AppLanguageOption {
 
   /// 选项文案。只有"跟随系统"走 i18n，其余用语言自称的固定写法。
   String label(AppLocalizations l10n) => switch (this) {
-    AppLanguageOption.system => l10n.accountLanguageSystem,
+    AppLanguageOption.system => l10n.settingsLanguageSystem,
     AppLanguageOption.japanese => "日本語",
     AppLanguageOption.english => "English",
-    AppLanguageOption.chinese => "中文",
+    AppLanguageOption.chinese => "简体中文",
   };
 }
