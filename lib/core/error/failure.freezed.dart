@@ -55,14 +55,17 @@ extension FailurePatterns on Failure {
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( NetworkFailure value)?  network,TResult Function( ServerFailure value)?  server,TResult Function( UnauthorizedFailure value)?  unauthorized,TResult Function( BusinessFailure value)?  business,TResult Function( UnknownFailure value)?  unknown,required TResult orElse(),}){
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( NetworkFailure value)?  network,TResult Function( ServerFailure value)?  server,TResult Function( UnauthorizedFailure value)?  unauthorized,TResult Function( GateRequiredFailure value)?  gateRequired,TResult Function( BusinessFailure value)?  business,TResult Function( ContractMismatchFailure value)?  contractMismatch,TResult Function( SecureStorageFailure value)?  secureStorage,TResult Function( UnknownFailure value)?  unknown,required TResult orElse(),}){
 final _that = this;
 switch (_that) {
 case NetworkFailure() when network != null:
 return network(_that);case ServerFailure() when server != null:
 return server(_that);case UnauthorizedFailure() when unauthorized != null:
-return unauthorized(_that);case BusinessFailure() when business != null:
-return business(_that);case UnknownFailure() when unknown != null:
+return unauthorized(_that);case GateRequiredFailure() when gateRequired != null:
+return gateRequired(_that);case BusinessFailure() when business != null:
+return business(_that);case ContractMismatchFailure() when contractMismatch != null:
+return contractMismatch(_that);case SecureStorageFailure() when secureStorage != null:
+return secureStorage(_that);case UnknownFailure() when unknown != null:
 return unknown(_that);case _:
   return orElse();
 
@@ -81,14 +84,17 @@ return unknown(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( NetworkFailure value)  network,required TResult Function( ServerFailure value)  server,required TResult Function( UnauthorizedFailure value)  unauthorized,required TResult Function( BusinessFailure value)  business,required TResult Function( UnknownFailure value)  unknown,}){
+@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( NetworkFailure value)  network,required TResult Function( ServerFailure value)  server,required TResult Function( UnauthorizedFailure value)  unauthorized,required TResult Function( GateRequiredFailure value)  gateRequired,required TResult Function( BusinessFailure value)  business,required TResult Function( ContractMismatchFailure value)  contractMismatch,required TResult Function( SecureStorageFailure value)  secureStorage,required TResult Function( UnknownFailure value)  unknown,}){
 final _that = this;
 switch (_that) {
 case NetworkFailure():
 return network(_that);case ServerFailure():
 return server(_that);case UnauthorizedFailure():
-return unauthorized(_that);case BusinessFailure():
-return business(_that);case UnknownFailure():
+return unauthorized(_that);case GateRequiredFailure():
+return gateRequired(_that);case BusinessFailure():
+return business(_that);case ContractMismatchFailure():
+return contractMismatch(_that);case SecureStorageFailure():
+return secureStorage(_that);case UnknownFailure():
 return unknown(_that);}
 }
 /// A variant of `map` that fallback to returning `null`.
@@ -103,14 +109,17 @@ return unknown(_that);}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( NetworkFailure value)?  network,TResult? Function( ServerFailure value)?  server,TResult? Function( UnauthorizedFailure value)?  unauthorized,TResult? Function( BusinessFailure value)?  business,TResult? Function( UnknownFailure value)?  unknown,}){
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( NetworkFailure value)?  network,TResult? Function( ServerFailure value)?  server,TResult? Function( UnauthorizedFailure value)?  unauthorized,TResult? Function( GateRequiredFailure value)?  gateRequired,TResult? Function( BusinessFailure value)?  business,TResult? Function( ContractMismatchFailure value)?  contractMismatch,TResult? Function( SecureStorageFailure value)?  secureStorage,TResult? Function( UnknownFailure value)?  unknown,}){
 final _that = this;
 switch (_that) {
 case NetworkFailure() when network != null:
 return network(_that);case ServerFailure() when server != null:
 return server(_that);case UnauthorizedFailure() when unauthorized != null:
-return unauthorized(_that);case BusinessFailure() when business != null:
-return business(_that);case UnknownFailure() when unknown != null:
+return unauthorized(_that);case GateRequiredFailure() when gateRequired != null:
+return gateRequired(_that);case BusinessFailure() when business != null:
+return business(_that);case ContractMismatchFailure() when contractMismatch != null:
+return contractMismatch(_that);case SecureStorageFailure() when secureStorage != null:
+return secureStorage(_that);case UnknownFailure() when unknown != null:
 return unknown(_that);case _:
   return null;
 
@@ -128,13 +137,16 @@ return unknown(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  network,TResult Function( String? message)?  server,TResult Function()?  unauthorized,TResult Function( int code,  String? message)?  business,TResult Function()?  unknown,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  network,TResult Function( String? message)?  server,TResult Function()?  unauthorized,TResult Function()?  gateRequired,TResult Function( String code,  int? status,  String? message)?  business,TResult Function()?  contractMismatch,TResult Function()?  secureStorage,TResult Function()?  unknown,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case NetworkFailure() when network != null:
 return network();case ServerFailure() when server != null:
 return server(_that.message);case UnauthorizedFailure() when unauthorized != null:
-return unauthorized();case BusinessFailure() when business != null:
-return business(_that.code,_that.message);case UnknownFailure() when unknown != null:
+return unauthorized();case GateRequiredFailure() when gateRequired != null:
+return gateRequired();case BusinessFailure() when business != null:
+return business(_that.code,_that.status,_that.message);case ContractMismatchFailure() when contractMismatch != null:
+return contractMismatch();case SecureStorageFailure() when secureStorage != null:
+return secureStorage();case UnknownFailure() when unknown != null:
 return unknown();case _:
   return orElse();
 
@@ -153,13 +165,16 @@ return unknown();case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  network,required TResult Function( String? message)  server,required TResult Function()  unauthorized,required TResult Function( int code,  String? message)  business,required TResult Function()  unknown,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  network,required TResult Function( String? message)  server,required TResult Function()  unauthorized,required TResult Function()  gateRequired,required TResult Function( String code,  int? status,  String? message)  business,required TResult Function()  contractMismatch,required TResult Function()  secureStorage,required TResult Function()  unknown,}) {final _that = this;
 switch (_that) {
 case NetworkFailure():
 return network();case ServerFailure():
 return server(_that.message);case UnauthorizedFailure():
-return unauthorized();case BusinessFailure():
-return business(_that.code,_that.message);case UnknownFailure():
+return unauthorized();case GateRequiredFailure():
+return gateRequired();case BusinessFailure():
+return business(_that.code,_that.status,_that.message);case ContractMismatchFailure():
+return contractMismatch();case SecureStorageFailure():
+return secureStorage();case UnknownFailure():
 return unknown();}
 }
 /// A variant of `when` that fallback to returning `null`
@@ -174,13 +189,16 @@ return unknown();}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  network,TResult? Function( String? message)?  server,TResult? Function()?  unauthorized,TResult? Function( int code,  String? message)?  business,TResult? Function()?  unknown,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  network,TResult? Function( String? message)?  server,TResult? Function()?  unauthorized,TResult? Function()?  gateRequired,TResult? Function( String code,  int? status,  String? message)?  business,TResult? Function()?  contractMismatch,TResult? Function()?  secureStorage,TResult? Function()?  unknown,}) {final _that = this;
 switch (_that) {
 case NetworkFailure() when network != null:
 return network();case ServerFailure() when server != null:
 return server(_that.message);case UnauthorizedFailure() when unauthorized != null:
-return unauthorized();case BusinessFailure() when business != null:
-return business(_that.code,_that.message);case UnknownFailure() when unknown != null:
+return unauthorized();case GateRequiredFailure() when gateRequired != null:
+return gateRequired();case BusinessFailure() when business != null:
+return business(_that.code,_that.status,_that.message);case ContractMismatchFailure() when contractMismatch != null:
+return contractMismatch();case SecureStorageFailure() when secureStorage != null:
+return secureStorage();case UnknownFailure() when unknown != null:
 return unknown();case _:
   return null;
 
@@ -322,11 +340,44 @@ String toString() {
 /// @nodoc
 
 
-class BusinessFailure implements Failure {
-  const BusinessFailure({required this.code, this.message});
+class GateRequiredFailure implements Failure {
+  const GateRequiredFailure();
   
 
- final  int code;
+
+
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is GateRequiredFailure);
+}
+
+
+@override
+int get hashCode => runtimeType.hashCode;
+
+@override
+String toString() {
+  return 'Failure.gateRequired()';
+}
+
+
+}
+
+
+
+
+/// @nodoc
+
+
+class BusinessFailure implements Failure {
+  const BusinessFailure({required this.code, this.status, this.message});
+  
+
+ final  String code;
+ final  int? status;
  final  String? message;
 
 /// Create a copy of Failure
@@ -339,16 +390,16 @@ $BusinessFailureCopyWith<BusinessFailure> get copyWith => _$BusinessFailureCopyW
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is BusinessFailure&&(identical(other.code, code) || other.code == code)&&(identical(other.message, message) || other.message == message));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is BusinessFailure&&(identical(other.code, code) || other.code == code)&&(identical(other.status, status) || other.status == status)&&(identical(other.message, message) || other.message == message));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,code,message);
+int get hashCode => Object.hash(runtimeType,code,status,message);
 
 @override
 String toString() {
-  return 'Failure.business(code: $code, message: $message)';
+  return 'Failure.business(code: $code, status: $status, message: $message)';
 }
 
 
@@ -359,7 +410,7 @@ abstract mixin class $BusinessFailureCopyWith<$Res> implements $FailureCopyWith<
   factory $BusinessFailureCopyWith(BusinessFailure value, $Res Function(BusinessFailure) _then) = _$BusinessFailureCopyWithImpl;
 @useResult
 $Res call({
- int code, String? message
+ String code, int? status, String? message
 });
 
 
@@ -376,16 +427,81 @@ class _$BusinessFailureCopyWithImpl<$Res>
 
 /// Create a copy of Failure
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') $Res call({Object? code = null,Object? message = freezed,}) {
+@pragma('vm:prefer-inline') $Res call({Object? code = null,Object? status = freezed,Object? message = freezed,}) {
   return _then(BusinessFailure(
 code: null == code ? _self.code : code // ignore: cast_nullable_to_non_nullable
-as int,message: freezed == message ? _self.message : message // ignore: cast_nullable_to_non_nullable
+as String,status: freezed == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
+as int?,message: freezed == message ? _self.message : message // ignore: cast_nullable_to_non_nullable
 as String?,
   ));
 }
 
 
 }
+
+/// @nodoc
+
+
+class ContractMismatchFailure implements Failure {
+  const ContractMismatchFailure();
+  
+
+
+
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ContractMismatchFailure);
+}
+
+
+@override
+int get hashCode => runtimeType.hashCode;
+
+@override
+String toString() {
+  return 'Failure.contractMismatch()';
+}
+
+
+}
+
+
+
+
+/// @nodoc
+
+
+class SecureStorageFailure implements Failure {
+  const SecureStorageFailure();
+  
+
+
+
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is SecureStorageFailure);
+}
+
+
+@override
+int get hashCode => runtimeType.hashCode;
+
+@override
+String toString() {
+  return 'Failure.secureStorage()';
+}
+
+
+}
+
+
+
 
 /// @nodoc
 

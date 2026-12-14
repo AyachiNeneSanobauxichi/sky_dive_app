@@ -8,17 +8,17 @@ part of 'core_providers.dart';
 
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
-/// 安全存储单例：refreshToken / 用户快照等持久化数据的读写入口。
+/// 安全存储单例：会话令牌、门禁 Cookie、生物识别凭据与偏好的读写入口。
 
 @ProviderFor(secureStorage)
 final secureStorageProvider = SecureStorageProvider._();
 
-/// 安全存储单例：refreshToken / 用户快照等持久化数据的读写入口。
+/// 安全存储单例：会话令牌、门禁 Cookie、生物识别凭据与偏好的读写入口。
 
 final class SecureStorageProvider
     extends $FunctionalProvider<SecureStorage, SecureStorage, SecureStorage>
     with $Provider<SecureStorage> {
-  /// 安全存储单例：refreshToken / 用户快照等持久化数据的读写入口。
+  /// 安全存储单例：会话令牌、门禁 Cookie、生物识别凭据与偏好的读写入口。
   SecureStorageProvider._()
     : super(
         from: null,
@@ -54,12 +54,12 @@ final class SecureStorageProvider
 
 String _$secureStorageHash() => r'bdb93d61ae823ea072ad30026274e0d98d8cef4a';
 
-/// 内存态 accessToken 持有者（v2：accessToken 不落盘，仅存内存）。
+/// 内存态 accessToken 持有者。
 
 @ProviderFor(accessTokenStore)
 final accessTokenStoreProvider = AccessTokenStoreProvider._();
 
-/// 内存态 accessToken 持有者（v2：accessToken 不落盘，仅存内存）。
+/// 内存态 accessToken 持有者。
 
 final class AccessTokenStoreProvider
     extends
@@ -69,7 +69,7 @@ final class AccessTokenStoreProvider
           AccessTokenStore
         >
     with $Provider<AccessTokenStore> {
-  /// 内存态 accessToken 持有者（v2：accessToken 不落盘，仅存内存）。
+  /// 内存态 accessToken 持有者。
   AccessTokenStoreProvider._()
     : super(
         from: null,
@@ -104,6 +104,59 @@ final class AccessTokenStoreProvider
 }
 
 String _$accessTokenStoreHash() => r'4f4b41e3c30cf4ebfa18da2d9a32a664acd45ae8';
+
+/// 当前界面语言对应的 `Accept-Language`（由 app.dart 写入）。
+
+@ProviderFor(acceptLanguageStore)
+final acceptLanguageStoreProvider = AcceptLanguageStoreProvider._();
+
+/// 当前界面语言对应的 `Accept-Language`（由 app.dart 写入）。
+
+final class AcceptLanguageStoreProvider
+    extends
+        $FunctionalProvider<
+          AcceptLanguageStore,
+          AcceptLanguageStore,
+          AcceptLanguageStore
+        >
+    with $Provider<AcceptLanguageStore> {
+  /// 当前界面语言对应的 `Accept-Language`（由 app.dart 写入）。
+  AcceptLanguageStoreProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'acceptLanguageStoreProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$acceptLanguageStoreHash();
+
+  @$internal
+  @override
+  $ProviderElement<AcceptLanguageStore> $createElement(
+    $ProviderPointer pointer,
+  ) => $ProviderElement(pointer);
+
+  @override
+  AcceptLanguageStore create(Ref ref) {
+    return acceptLanguageStore(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(AcceptLanguageStore value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<AcceptLanguageStore>(value),
+    );
+  }
+}
+
+String _$acceptLanguageStoreHash() =>
+    r'75227ef5bb9dc05ac0fb28ff01ef2022324de796';
 
 /// 鉴权事件通道：拦截器广播「会话失效」，业务层订阅后翻转登录态（core 不反依赖 feature）。
 
@@ -151,31 +204,117 @@ final class AuthEventsProvider
 
 String _$authEventsHash() => r'69826f28c010bef837672f24901439e4dc4eca9e';
 
-/// 全局唯一 Dio 实例。
+/// 测试站门禁 Cookie 缓存。当前 API 不在门禁白名单内时 `isRequired == false`，什么都不做。
+
+@ProviderFor(testGateStore)
+final testGateStoreProvider = TestGateStoreProvider._();
+
+/// 测试站门禁 Cookie 缓存。当前 API 不在门禁白名单内时 `isRequired == false`，什么都不做。
+
+final class TestGateStoreProvider
+    extends $FunctionalProvider<TestGateStore, TestGateStore, TestGateStore>
+    with $Provider<TestGateStore> {
+  /// 测试站门禁 Cookie 缓存。当前 API 不在门禁白名单内时 `isRequired == false`，什么都不做。
+  TestGateStoreProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'testGateStoreProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$testGateStoreHash();
+
+  @$internal
+  @override
+  $ProviderElement<TestGateStore> $createElement($ProviderPointer pointer) =>
+      $ProviderElement(pointer);
+
+  @override
+  TestGateStore create(Ref ref) {
+    return testGateStore(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(TestGateStore value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<TestGateStore>(value),
+    );
+  }
+}
+
+String _$testGateStoreHash() => r'c5d5e45f87c8376199397971a7df00e73a6478c3';
+
+/// 测试站门禁认证客户端。用独立的裸 Dio：门禁请求不该带业务令牌，也不该走信封解包。
+
+@ProviderFor(testGateClient)
+final testGateClientProvider = TestGateClientProvider._();
+
+/// 测试站门禁认证客户端。用独立的裸 Dio：门禁请求不该带业务令牌，也不该走信封解包。
+
+final class TestGateClientProvider
+    extends $FunctionalProvider<TestGateClient, TestGateClient, TestGateClient>
+    with $Provider<TestGateClient> {
+  /// 测试站门禁认证客户端。用独立的裸 Dio：门禁请求不该带业务令牌，也不该走信封解包。
+  TestGateClientProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'testGateClientProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$testGateClientHash();
+
+  @$internal
+  @override
+  $ProviderElement<TestGateClient> $createElement($ProviderPointer pointer) =>
+      $ProviderElement(pointer);
+
+  @override
+  TestGateClient create(Ref ref) {
+    return testGateClient(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(TestGateClient value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<TestGateClient>(value),
+    );
+  }
+}
+
+String _$testGateClientHash() => r'3f77f36c715e0f6a58b87a5e4ca2039ce7916bc5';
+
+/// 全局唯一的业务 Dio 实例（指向 BB）。
 ///
-/// 集中配置 baseUrl / 超时 / 公共头，并按顺序挂载拦截器：
-/// 鉴权(注入 token) → 解包(信封) → 错误映射 → 日志(仅 debug)。
-/// 顺序要点：ErrorInterceptor 必须在 ResponseInterceptor 之后，
-/// 才能接住后者 reject 出的业务错误。provider 销毁时关闭连接。
+/// 拦截器顺序：鉴权(注入头 / 识别会话失效) → 解包(信封) → 错误映射 → 日志(仅 debug)。
+/// ErrorInterceptor 必须在 ResponseInterceptor 之后，才能接住后者 reject 出的业务错误。
 
 @ProviderFor(dio)
 final dioProvider = DioProvider._();
 
-/// 全局唯一 Dio 实例。
+/// 全局唯一的业务 Dio 实例（指向 BB）。
 ///
-/// 集中配置 baseUrl / 超时 / 公共头，并按顺序挂载拦截器：
-/// 鉴权(注入 token) → 解包(信封) → 错误映射 → 日志(仅 debug)。
-/// 顺序要点：ErrorInterceptor 必须在 ResponseInterceptor 之后，
-/// 才能接住后者 reject 出的业务错误。provider 销毁时关闭连接。
+/// 拦截器顺序：鉴权(注入头 / 识别会话失效) → 解包(信封) → 错误映射 → 日志(仅 debug)。
+/// ErrorInterceptor 必须在 ResponseInterceptor 之后，才能接住后者 reject 出的业务错误。
 
 final class DioProvider extends $FunctionalProvider<Dio, Dio, Dio>
     with $Provider<Dio> {
-  /// 全局唯一 Dio 实例。
+  /// 全局唯一的业务 Dio 实例（指向 BB）。
   ///
-  /// 集中配置 baseUrl / 超时 / 公共头，并按顺序挂载拦截器：
-  /// 鉴权(注入 token) → 解包(信封) → 错误映射 → 日志(仅 debug)。
-  /// 顺序要点：ErrorInterceptor 必须在 ResponseInterceptor 之后，
-  /// 才能接住后者 reject 出的业务错误。provider 销毁时关闭连接。
+  /// 拦截器顺序：鉴权(注入头 / 识别会话失效) → 解包(信封) → 错误映射 → 日志(仅 debug)。
+  /// ErrorInterceptor 必须在 ResponseInterceptor 之后，才能接住后者 reject 出的业务错误。
   DioProvider._()
     : super(
         from: null,
@@ -209,19 +348,19 @@ final class DioProvider extends $FunctionalProvider<Dio, Dio, Dio>
   }
 }
 
-String _$dioHash() => r'96d69ede0fad1d1252a6324ee5970d20cf974cb3';
+String _$dioHash() => r'38b18bfc3c61f6ce5ea571684b43e7795588c7d2';
 
-/// 网络访问门面：业务层只依赖 `DioClient`，不直接接触 `Dio`。
+/// 业务网络访问门面：业务层只依赖 `DioClient`，不直接接触 `Dio`。
 
 @ProviderFor(dioClient)
 final dioClientProvider = DioClientProvider._();
 
-/// 网络访问门面：业务层只依赖 `DioClient`，不直接接触 `Dio`。
+/// 业务网络访问门面：业务层只依赖 `DioClient`，不直接接触 `Dio`。
 
 final class DioClientProvider
     extends $FunctionalProvider<DioClient, DioClient, DioClient>
     with $Provider<DioClient> {
-  /// 网络访问门面：业务层只依赖 `DioClient`，不直接接触 `Dio`。
+  /// 业务网络访问门面：业务层只依赖 `DioClient`，不直接接触 `Dio`。
   DioClientProvider._()
     : super(
         from: null,
@@ -256,3 +395,58 @@ final class DioClientProvider
 }
 
 String _$dioClientHash() => r'59364afefb19d370a6a50d4a6c191be4061ff9a6';
+
+/// 第三方公开接口（如 Open-Meteo 天气）的网络门面。
+///
+/// 与 [dioClient] 分开是安全要求：这条通道**没有**鉴权拦截器，业务令牌、门禁 Cookie
+/// 永远不会被发到第三方；也没有 BB 信封解包，响应原样返回。
+
+@ProviderFor(publicDioClient)
+final publicDioClientProvider = PublicDioClientProvider._();
+
+/// 第三方公开接口（如 Open-Meteo 天气）的网络门面。
+///
+/// 与 [dioClient] 分开是安全要求：这条通道**没有**鉴权拦截器，业务令牌、门禁 Cookie
+/// 永远不会被发到第三方；也没有 BB 信封解包，响应原样返回。
+
+final class PublicDioClientProvider
+    extends $FunctionalProvider<DioClient, DioClient, DioClient>
+    with $Provider<DioClient> {
+  /// 第三方公开接口（如 Open-Meteo 天气）的网络门面。
+  ///
+  /// 与 [dioClient] 分开是安全要求：这条通道**没有**鉴权拦截器，业务令牌、门禁 Cookie
+  /// 永远不会被发到第三方；也没有 BB 信封解包，响应原样返回。
+  PublicDioClientProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'publicDioClientProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$publicDioClientHash();
+
+  @$internal
+  @override
+  $ProviderElement<DioClient> $createElement($ProviderPointer pointer) =>
+      $ProviderElement(pointer);
+
+  @override
+  DioClient create(Ref ref) {
+    return publicDioClient(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(DioClient value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<DioClient>(value),
+    );
+  }
+}
+
+String _$publicDioClientHash() => r'43475f9b4bdd5ac85d5034f2d119736f26596282';
