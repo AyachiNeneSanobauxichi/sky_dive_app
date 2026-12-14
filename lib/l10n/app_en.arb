@@ -253,5 +253,181 @@
       }
     }
   },
-  "profileSaved": "Profile saved"
+  "profileSaved": "Profile saved",
+  "commonAdd": "Add",
+  "commonClose": "Close",
+  "commonEdit": "Edit",
+  "commonSearchName": "Search by name",
+  "deletionCancel": "Cancel",
+  "deletionDelete": "Delete",
+  "deletionPhysical": "Delete permanently",
+  "deletionConfirmBody": "This changes the statistics. Continue?",
+  "deletionDone": "Done",
+  "unitKg": "{value} kg",
+  "@unitKg": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "unitCm": "{value} cm",
+  "@unitCm": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "flightsToday": "Today {date}",
+  "@flightsToday": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "flightsFrom": "From",
+  "flightsTo": "To",
+  "flightsAllBases": "All locations",
+  "flightsUnfinished": "Unfinished",
+  "flightsExecuted": "Executed",
+  "flightsAdd": "Add flight",
+  "flightsEmpty": "No flights found",
+  "flightsEmptyHint": "Try another date range or location.",
+  "flightInProgress": "In progress",
+  "flightMovementAt": "Expected movement {time}",
+  "@flightMovementAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "flightReturnAt": "Expected landing {time}",
+  "@flightReturnAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "flightHeightValue": "FH {height}",
+  "@flightHeightValue": {
+    "placeholders": {
+      "height": {
+        "type": "String"
+      }
+    }
+  },
+  "flightCustomers": "Customers",
+  "flightTandem": "Tandem",
+  "flightPhotographers": "Camera",
+  "flightInstructors": "Instructors",
+  "flightStudents": "Students",
+  "flightNewTitle": "New flight",
+  "flightEditTitle": "Edit flight",
+  "flightNumber": "Flight No.",
+  "flightNumberPending": "Assigned after saving",
+  "flightBase": "Location",
+  "flightPlannedCount": "Planned people",
+  "flightMovementTime": "Movement",
+  "flightDepartureTime": "Takeoff",
+  "flightReturnTime": "Landing",
+  "flightHeight": "Flight height (FH)",
+  "flightAircraft": "Aircraft",
+  "flightLimits": "Limits",
+  "flightMaximumLoad": "Maximum load (kg)",
+  "flightRequiredPilots": "Pilots",
+  "flightIncludesPilotWeight": "Load includes pilot weight",
+  "flightIncludesEquipmentWeight": "Load includes equipment weight",
+  "flightEquipmentWeight": "Equipment weight (kg)",
+  "flightInputRequired": "Check the flight: movement ≤ takeoff < landing, all today, and a load above 0.",
+  "flightSaved": "Flight saved",
+  "flightNoOptions": "No locations or aircraft available. Add them in option settings first.",
+  "flightBasicInfo": "Basic information",
+  "flightPeople": "People",
+  "rosterIssueLoad": "Over the maximum load",
+  "rosterIssuePilot": "Not enough pilots",
+  "rosterIssueTandem": "Tandem pairing incomplete",
+  "rosterIssueCamera": "Camera pairing incomplete",
+  "rosterIssueMainParachute": "A boarding member has no main parachute",
+  "rosterIssueOther": "Takeoff conditions are rechecked by the server",
+  "rosterRefundReview": "Customers went back to the ready pool; the front desk must confirm refunds.",
+  "rosterBoarding": "Boarding",
+  "rosterCompletedPeople": "Completed",
+  "rosterGround": "Ground staff",
+  "rosterMarkExecuted": "Mark executed",
+  "rosterMarkUnfinished": "Mark unfinished",
+  "rosterFormTeam": "Form team",
+  "rosterTeam": "Team {name}",
+  "@rosterTeam": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "rosterDissolveTeam": "Dissolve team",
+  "rosterDissolveConfirm": "Dissolve team {name}?",
+  "@rosterDissolveConfirm": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "rosterTeamBoardingOnly": "Only boarding members can form a team.",
+  "rosterAddPeople": "Add people",
+  "rosterEmpty": "No one on this flight yet.",
+  "rosterPlaceholder": "Placeholder",
+  "rosterPlaceholderHint": "Holds a seat until a real person is added.",
+  "rosterIdentity": "Flight role",
+  "rosterEquipment": "Parachute pack",
+  "rosterChooseEquipment": "Choose pack",
+  "rosterUnpaid": "Unpaid",
+  "rosterCameraCount": "Camera × {count}",
+  "@rosterCameraCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "poolTitle": "Ready pool",
+  "poolHint": "Choose customers and staff to add to this flight.",
+  "poolPlaceholderCount": "Placeholders × {count}",
+  "@poolPlaceholderCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "poolGuests": "Customers",
+  "poolStaff": "Staff",
+  "poolAddCount": "Add ({count})",
+  "@poolAddCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "poolGuestWeightRequired": "This customer has no weight on file and cannot board yet.",
+  "poolStaffWeightRequired": "Enter the weight for this flight.",
+  "poolStaffCheckInRequired": "This staff member hasn't checked in today.",
+  "poolAssignment": "Position",
+  "poolWeight": "Weight for this flight (kg)",
+  "poolOverCapacity": "Exceeds the flight's capacity.",
+  "poolEmpty": "No one in the ready pool right now.",
+  "poolAdded": "Added to the roster",
+  "poolSelect": "Select {name}",
+  "@poolSelect": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  }
 }
