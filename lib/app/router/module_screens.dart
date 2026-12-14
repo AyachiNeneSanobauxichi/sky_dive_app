@@ -5,6 +5,7 @@ import "package:sky_dive/features/auth/index.dart";
 import "package:sky_dive/features/equipment/index.dart";
 import "package:sky_dive/features/flights/index.dart";
 import "package:sky_dive/features/home/index.dart";
+import "package:sky_dive/features/members/index.dart";
 import "package:sky_dive/features/overview/index.dart";
 import "package:sky_dive/features/profile/index.dart";
 import "package:sky_dive/features/registration/index.dart";
@@ -33,7 +34,17 @@ Widget moduleScreen(AppModule module) => switch (module) {
 List<RouteBase> moduleChildRoutes(AppModule module) => switch (module) {
   AppModule.reservations => _reservationRoutes,
   AppModule.flights => _flightRoutes,
-  AppModule.registration => <RouteBase>[_participationRoute()],
+  AppModule.registration => <RouteBase>[
+    _participationRoute(),
+    GoRoute(
+      path: RoutePath.memberListPath,
+      builder: (context, state) => MemberListScreen(
+        type: MemberType.fromCode(state.pathParameters[RouteParam.memberType]),
+      ),
+      routes: <RouteBase>[_memberRoute(RoutePath.memberPath)],
+    ),
+    _memberRoute(RoutePath.memberScanPath),
+  ],
   AppModule.mainParachutes => <RouteBase>[
     GoRoute(
       path: RoutePath.packingPath,
@@ -169,6 +180,56 @@ GoRoute _participationRoute() => GoRoute(
     ),
   ],
 );
+
+/// 会员详情（下挂资格、缴费、申请详情、学习评价）。会员列表与扫码直达各挂一份。
+/// 学习评价的 `new` 必须排在 `:evaluationId` 前面。
+GoRoute _memberRoute(String path) => GoRoute(
+  path: path,
+  builder: (context, state) => MemberDetailScreen(memberId: _memberId(state)),
+  routes: <RouteBase>[
+    GoRoute(
+      path: RoutePath.eligibilitySegment,
+      builder: (context, state) => MemberEligibilityScreen(
+        memberId: _memberId(state),
+        admit: state.uri.queryParameters[RouteQuery.admit] == "true",
+      ),
+    ),
+    GoRoute(
+      path: RoutePath.memberPaymentSegment,
+      builder: (context, state) =>
+          MemberPaymentScreen(memberId: _memberId(state)),
+    ),
+    GoRoute(
+      path: RoutePath.applicationPath,
+      builder: (context, state) => MemberApplicationScreen(
+        memberId: _memberId(state),
+        applicationId: state.pathParameters[RouteParam.applicationId]!,
+      ),
+    ),
+    GoRoute(
+      path: RoutePath.evaluationsSegment,
+      builder: (context, state) =>
+          SchoolEvaluationsScreen(memberId: _memberId(state)),
+      routes: <RouteBase>[
+        GoRoute(
+          path: RoutePath.evaluationNewSegment,
+          builder: (context, state) =>
+              SchoolEvaluationEditorScreen(memberId: _memberId(state)),
+        ),
+        GoRoute(
+          path: RoutePath.evaluationPath,
+          builder: (context, state) => SchoolEvaluationScreen(
+            memberId: _memberId(state),
+            evaluationId: state.pathParameters[RouteParam.evaluationId]!,
+          ),
+        ),
+      ],
+    ),
+  ],
+);
+
+String _memberId(GoRouterState state) =>
+    state.pathParameters[RouteParam.memberId]!;
 
 String _participationId(GoRouterState state) =>
     state.pathParameters[RouteParam.participationId]!;

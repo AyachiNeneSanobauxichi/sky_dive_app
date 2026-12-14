@@ -110,6 +110,27 @@ abstract final class RoutePath {
   static const gearNewSegment = "new";
   static const gearNewPath = "$gearSegment/$gearNewSegment";
   static const gearPath = "$gearSegment/:${RouteParam.equipmentId}";
+
+  // —— 会员（挂在登记模块下）——
+
+  /// 会员查询：`…/members/:memberType`（funjump / school），下挂会员详情 `:memberId`。
+  static const membersSegment = "members";
+  static const memberListPath = "$membersSegment/:${RouteParam.memberType}";
+  static const memberPath = ":${RouteParam.memberId}";
+
+  /// 扫码直达：`…/member/:memberId`（下挂与列表进入时相同的子页）。
+  static const memberSegment = "member";
+  static const memberScanPath = "$memberSegment/:${RouteParam.memberId}";
+
+  /// 会员详情下的子页：资格与当天健康、前台缴费、申请详情、学习评价（新增 / 详情）。
+  static const eligibilitySegment = "eligibility";
+  static const memberPaymentSegment = "payment";
+  static const applicationsSegment = "applications";
+  static const applicationPath =
+      "$applicationsSegment/:${RouteParam.applicationId}";
+  static const evaluationsSegment = "evaluations";
+  static const evaluationNewSegment = "new";
+  static const evaluationPath = ":${RouteParam.evaluationId}";
 }
 
 /// 路径参数名。和路径常量一样集中定义，避免声明方与解析方各写一个字符串写错。
@@ -119,10 +140,17 @@ abstract final class RouteParam {
   static const bookingId = "bookingId";
   static const participationId = "participationId";
   static const equipmentId = "equipmentId";
+  static const memberType = "memberType";
+  static const memberId = "memberId";
+  static const applicationId = "applicationId";
+  static const evaluationId = "evaluationId";
 }
 
 /// 查询参数名。
 abstract final class RouteQuery {
   /// 删除方式（`DeletionMode.name`）。
   static const mode = "mode";
+
+  /// 资格页：扫码进入且需放行（`CHECK_REQUIRED`）时为 `true`，健康确认良好后自动入池。
+  static const admit = "admit";
 }
