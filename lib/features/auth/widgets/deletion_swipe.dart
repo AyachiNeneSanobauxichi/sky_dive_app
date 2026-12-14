@@ -22,6 +22,7 @@ class DeletionSwipe extends ConsumerWidget {
     required this.onDelete,
     required this.child,
     this.groupTag,
+    this.confirm = true,
   });
 
   final DeletionScope scope;
@@ -33,6 +34,9 @@ class DeletionSwipe extends ConsumerWidget {
 
   /// 同组只允许展开一条（列表里传同一个 tag）。
   final Object? groupTag;
+
+  /// 是否在这里二次确认。有独立确认页的（如航线删除要先看预览）传 false。
+  final bool confirm;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -51,6 +55,7 @@ class DeletionSwipe extends ConsumerWidget {
               children: <Widget>[
                 _DeletionAction(
                   mode: DeletionMode.physical,
+                  confirm: confirm,
                   onConfirmed: onDelete,
                 ),
               ],
@@ -62,7 +67,11 @@ class DeletionSwipe extends ConsumerWidget {
               motion: const DrawerMotion(),
               extentRatio: _extentRatio,
               children: <Widget>[
-                _DeletionAction(mode: ordinary, onConfirmed: onDelete),
+                _DeletionAction(
+                  mode: ordinary,
+                  confirm: confirm,
+                  onConfirmed: onDelete,
+                ),
               ],
             ),
       child: child,
@@ -106,9 +115,14 @@ Future<bool> confirmDeletion(BuildContext context, DeletionMode mode) async {
 }
 
 class _DeletionAction extends StatelessWidget {
-  const _DeletionAction({required this.mode, required this.onConfirmed});
+  const _DeletionAction({
+    required this.mode,
+    required this.confirm,
+    required this.onConfirmed,
+  });
 
   final DeletionMode mode;
+  final bool confirm;
   final ValueChanged<DeletionMode> onConfirmed;
 
   @override
@@ -125,7 +139,7 @@ class _DeletionAction extends StatelessWidget {
       foregroundColor: foreground,
       onPressed: (context) async {
         HapticFeedback.mediumImpact();
-        if (await confirmDeletion(context, mode)) onConfirmed(mode);
+        if (!confirm || await confirmDeletion(context, mode)) onConfirmed(mode);
       },
       child: Column(
         mainAxisSize: MainAxisSize.min,

@@ -64,6 +64,19 @@ abstract final class BusinessTime {
   static String formatTime(DateTime instant, String locale) =>
       DateFormat.Hm(locale).format(wall(instant));
 
+  /// 时刻 → 东京日期，如 `2026年12月14日` / `Dec 14, 2026`。
+  static String formatDate(DateTime instant, String locale) =>
+      DateFormat.yMMMd(locale).format(wall(instant));
+
+  /// 时刻 → 东京"月日 时分"，如 `12月14日 13:00`（列表卡片用）。
+  static String formatMonthDayTime(DateTime instant, String locale) {
+    final t = wall(instant);
+    return "${DateFormat.MMMd(locale).format(t)} ${DateFormat.Hm(locale).format(t)}";
+  }
+
+  /// 时刻 → 东京星期（[DateTime.monday]..[DateTime.sunday]）。
+  static int weekdayOf(DateTime instant) => wall(instant).weekday;
+
   static String _pad(int value, int width) =>
       value.toString().padLeft(width, "0");
 }
