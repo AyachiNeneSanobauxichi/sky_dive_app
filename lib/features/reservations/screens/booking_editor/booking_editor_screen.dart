@@ -28,120 +28,39 @@ class BookingEditorScreen extends ConsumerStatefulWidget {
 
 class _BookingEditorScreenState extends ConsumerState<BookingEditorScreen> {
   final _changeCount = TextEditingController();
-  final _name = TextEditingController();
-  final _kana = TextEditingController();
-  final _phone = TextEditingController();
-  final _email = TextEditingController();
-  final _birthday = TextEditingController();
-  final _height = TextEditingController();
-  final _weight = TextEditingController();
-  final _blood = TextEditingController();
-  final _postal = TextEditingController();
-  final _address = TextEditingController();
-  final _emName = TextEditingController();
-  final _emPhone = TextEditingController();
-  final _emAddress = TextEditingController();
-  final _notes = TextEditingController();
+  ReserverInfoEditing? _info;
 
-  List<TextEditingController> get _controllers => <TextEditingController>[
-    _changeCount,
-    _name,
-    _kana,
-    _phone,
-    _email,
-    _birthday,
-    _height,
-    _weight,
-    _blood,
-    _postal,
-    _address,
-    _emName,
-    _emPhone,
-    _emAddress,
-    _notes,
-  ];
-
-  bool _initialized = false;
   bool _dirty = false;
   bool _saving = false;
   String? _error;
 
   late int _loadId;
   int _cameras = 0;
-  int? _gender;
-  int? _relationship;
-  int? _transport;
 
   String? _requestId;
   Object? _attempted;
 
   @override
   void dispose() {
-    for (final c in _controllers) {
-      c.dispose();
-    }
+    _changeCount.dispose();
+    _info?.dispose();
     super.dispose();
   }
 
   void _initialize(BookingDetails details) {
-    _initialized = true;
-    final info = details.info;
+    _info = ReserverInfoEditing(details.info);
     _loadId = details.booking.loadId;
-    _cameras = info.cameraNumber;
-    _gender = info.gender;
-    _relationship = info.emergencyContactRelationship;
-    _transport = info.transport;
+    _cameras = details.info.cameraNumber;
     _changeCount.text = details.booking.changeCount.toString();
-    _name.text = info.userName;
-    _kana.text = info.userNameKana ?? "";
-    _phone.text = info.phone ?? "";
-    _email.text = info.email ?? "";
-    _birthday.text = info.birthDate ?? "";
-    _height.text = _number(info.height);
-    _weight.text = _number(info.weight);
-    _blood.text = info.bloodType ?? "";
-    _postal.text = info.postalCode ?? "";
-    _address.text = info.address ?? "";
-    _emName.text = info.emergencyContactName ?? "";
-    _emPhone.text = info.emergencyContactPhone ?? "";
-    _emAddress.text = info.emergencyContactAddress ?? "";
-    _notes.text = info.otherDisease ?? "";
   }
 
-  static String _number(double? v) => v == null
-      ? ""
-      : (v == v.roundToDouble() ? v.toInt().toString() : v.toString());
-
-  static String? _text(TextEditingController c) {
-    final v = c.text.trim();
-    return v.isEmpty ? null : v;
-  }
-
-  void _touch() {
-    if (!_dirty) setState(() => _dirty = true);
-  }
-
-  Future<void> _pickBirthday() async {
-    final current = BusinessTime.dateOf(_birthday.text.trim());
-    final now = DateTime.now();
-    final picked = await showDatePicker(
-      context: context,
-      initialDate: current ?? DateTime(now.year - _defaultAge),
-      firstDate: DateTime(_minBirthYear),
-      lastDate: now,
-    );
-    if (picked == null) return;
-    setState(() {
-      _birthday.text = BusinessTime.keyOf(picked);
-      _dirty = true;
-    });
-  }
+  void _touch() => setState(() => _dirty = true);
 
   Future<void> _save(BookingDetails details, bool superAdmin) async {
     final l10n = AppLocalizations.of(context);
     final changeCount = int.tryParse(_changeCount.text.trim());
-    final name = _text(_name);
-    if (name == null ||
+    final edited = _info!.apply(details.info);
+    if (edited == null ||
         (superAdmin &&
             (changeCount == null ||
                 changeCount < 0 ||
@@ -150,27 +69,10 @@ class _BookingEditorScreenState extends ConsumerState<BookingEditorScreen> {
       setState(() => _error = l10n.commonMissingRequired);
       return;
     }
-    final info = details.info.copyWith(
-      // 课程由摄影数量决定：有手持摄影即课程 1。
+    // 课程由摄影数量决定：有手持摄影即课程 1。
+    final info = edited.copyWith(
       course: _cameras > 0 ? 1 : 2,
       cameraNumber: _cameras,
-      userName: name,
-      userNameKana: _text(_kana),
-      phone: _text(_phone),
-      email: _text(_email),
-      gender: _gender,
-      birthDate: _text(_birthday),
-      height: double.tryParse(_height.text.trim()),
-      weight: double.tryParse(_weight.text.trim()),
-      bloodType: _text(_blood),
-      postalCode: _text(_postal),
-      address: _text(_address),
-      emergencyContactName: _text(_emName),
-      emergencyContactPhone: _text(_emPhone),
-      emergencyContactRelationship: _relationship,
-      emergencyContactAddress: _text(_emAddress),
-      transport: _transport,
-      otherDisease: _text(_notes),
     );
     final count = superAdmin ? changeCount : null;
     final fingerprint = (info, _loadId, count);
@@ -214,7 +116,7 @@ class _BookingEditorScreenState extends ConsumerState<BookingEditorScreen> {
       ),
     );
     final view = state.value;
-    if (!_initialized && view != null) _initialize(view.details);
+    if (_info == null && view != null) _initialize(view.details);
 
     final Widget body;
     if (view == null && state.hasError) {
@@ -269,70 +171,39 @@ class _BookingEditorScreenState extends ConsumerState<BookingEditorScreen> {
     final theme = Theme.of(context);
     final l10n = AppLocalizations.of(context);
     final locale = Localizations.localeOf(context).toLanguageTag();
-    final choices = ref.watch(slotChoicesProvider);
+    final choices = ref.watch(slotChoicesProvider).value ?? const <Slot>[];
     final booking = details.booking;
+    String slotLabel(DateTime at, String planeNo) =>
+        "${BusinessTime.formatMonthDayTime(at, locale)} · $planeNo";
     // 当前航线不在 7 天内时也保留为可选项，避免下拉框无值。
     final slots = <(int, String)>[
-      if (!(choices.value ?? const <Slot>[]).any((s) => s.loadId == _loadId))
-        (
-          booking.loadId,
-          "${BusinessTime.formatMonthDayTime(booking.startAt, locale)} · ${booking.planeNo}",
-        ),
-      for (final s in choices.value ?? const <Slot>[])
-        (
-          s.loadId,
-          "${BusinessTime.formatMonthDayTime(s.startAt, locale)} · ${s.planeNo}",
-        ),
+      if (!choices.any((s) => s.loadId == booking.loadId))
+        (booking.loadId, slotLabel(booking.startAt, booking.planeNo)),
+      for (final s in choices) (s.loadId, slotLabel(s.startAt, s.planeNo)),
     ];
 
-    Widget field(
-      TextEditingController c,
-      String label, {
-      TextInputType? keyboard,
-      int? maxLength,
-      bool enabled = true,
-    }) => Padding(
-      padding: const EdgeInsets.only(bottom: SkySemanticSpacing.itemGap),
-      child: TextField(
-        controller: c,
-        enabled: enabled && !_saving,
-        onChanged: (_) => _touch(),
-        onTapOutside: skyDismissKeyboardOnTapOutside,
-        keyboardType: keyboard,
-        maxLength: maxLength,
-        decoration: InputDecoration(labelText: label),
-      ),
-    );
-
-    Widget picker<T>(
+    Widget picker(
       String label,
-      T? value,
-      List<(T, String)> items,
-      ValueChanged<T?> onChanged,
+      int value,
+      List<(int, String)> items,
+      ValueChanged<int> onPicked,
     ) => Padding(
       padding: const EdgeInsets.only(bottom: SkySemanticSpacing.itemGap),
-      child: DropdownButtonFormField<T>(
+      child: DropdownButtonFormField<int>(
         initialValue: value,
         decoration: InputDecoration(labelText: label),
-        items: <DropdownMenuItem<T>>[
+        items: <DropdownMenuItem<int>>[
           for (final (v, text) in items)
-            DropdownMenuItem<T>(value: v, child: Text(text)),
+            DropdownMenuItem<int>(value: v, child: Text(text)),
         ],
         onChanged: _saving
             ? null
-            : (v) => setState(() {
-                onChanged(v);
-                _dirty = true;
-              }),
+            : (v) {
+                if (v == null) return;
+                onPicked(v);
+                _touch();
+              },
       ),
-    );
-
-    Widget heading(String text) => Padding(
-      padding: const EdgeInsets.only(
-        top: SkySpacing.s8,
-        bottom: SkySemanticSpacing.itemGap,
-      ),
-      child: Text(text, style: theme.textTheme.titleSmall),
     );
 
     return ListView(
@@ -343,76 +214,35 @@ class _BookingEditorScreenState extends ConsumerState<BookingEditorScreen> {
         SkySemanticSpacing.sectionGap + MediaQuery.paddingOf(context).bottom,
       ),
       children: <Widget>[
-        field(
-          _changeCount,
-          l10n.bookingChangeCount,
-          keyboard: TextInputType.number,
-          enabled: superAdmin,
-        ),
-        heading(l10n.bookingSlot),
-        picker<int>(
-          l10n.bookingSlot,
-          _loadId,
-          slots,
-          (v) => _loadId = v ?? _loadId,
-        ),
-        picker<int>(l10n.bookingCameraCount, _cameras, <(int, String)>[
-          for (var i = 0; i <= BookingRules.maxCameraNumber; i++)
-            (i, i.toString()),
-        ], (v) => _cameras = v ?? 0),
-        InfoRow(l10n.bookingCourse, courseLabel(_cameras, l10n)),
-        heading(l10n.bookingPersonalInfo),
-        field(_name, l10n.bookingName),
-        field(_kana, l10n.bookingNameKana),
-        field(_phone, l10n.bookingPhone, keyboard: TextInputType.phone),
-        field(_email, l10n.bookingEmail, keyboard: TextInputType.emailAddress),
         Padding(
           padding: const EdgeInsets.only(bottom: SkySemanticSpacing.itemGap),
           child: TextField(
-            controller: _birthday,
-            readOnly: true,
-            enabled: !_saving,
-            onTap: _pickBirthday,
-            decoration: InputDecoration(
-              labelText: l10n.bookingBirthday,
-              suffixIcon: const Icon(
-                LucideIcons.calendar,
-                size: SkyIconSize.md,
-              ),
-            ),
+            controller: _changeCount,
+            enabled: superAdmin && !_saving,
+            onChanged: (_) => _touch(),
+            onTapOutside: skyDismissKeyboardOnTapOutside,
+            keyboardType: TextInputType.number,
+            decoration: InputDecoration(labelText: l10n.bookingChangeCount),
           ),
         ),
-        picker<int>(l10n.bookingGender, _gender, <(int, String)>[
-          (1, l10n.profileGenderMale),
-          (2, l10n.profileGenderFemale),
-        ], (v) => _gender = v),
-        field(
-          _height,
-          l10n.profileHeight,
-          keyboard: const TextInputType.numberWithOptions(decimal: true),
+        Padding(
+          padding: const EdgeInsets.only(
+            top: SkySpacing.s8,
+            bottom: SkySemanticSpacing.itemGap,
+          ),
+          child: Text(l10n.bookingSlot, style: theme.textTheme.titleSmall),
         ),
-        field(
-          _weight,
-          l10n.profileWeight,
-          keyboard: const TextInputType.numberWithOptions(decimal: true),
+        picker(l10n.bookingSlot, _loadId, slots, (v) => _loadId = v),
+        picker(l10n.bookingCameraCount, _cameras, <(int, String)>[
+          for (var i = 0; i <= BookingRules.maxCameraNumber; i++)
+            (i, i.toString()),
+        ], (v) => _cameras = v),
+        InfoRow(l10n.bookingCourse, courseLabel(_cameras, l10n)),
+        ReserverInfoFields(
+          editing: _info!,
+          enabled: !_saving,
+          onChanged: _touch,
         ),
-        field(_blood, l10n.bookingBloodType),
-        field(_postal, l10n.bookingPostalCode, keyboard: TextInputType.number),
-        field(_address, l10n.bookingAddress),
-        heading(l10n.bookingEmergency),
-        field(_emName, l10n.emergencyName),
-        field(_emPhone, l10n.emergencyPhone, keyboard: TextInputType.phone),
-        picker<int>(l10n.emergencyRelationship, _relationship, <(int, String)>[
-          for (final (i, label) in relationshipLabels(l10n).indexed)
-            (i + 1, label),
-        ], (v) => _relationship = v),
-        field(_emAddress, l10n.emergencyAddress),
-        heading(l10n.bookingTransport),
-        picker<int>(l10n.bookingTransport, _transport, <(int, String)>[
-          (1, transportLabel(1, l10n)),
-          (2, transportLabel(2, l10n)),
-        ], (v) => _transport = v),
-        field(_notes, l10n.bookingNotes),
         if (_error != null) ...<Widget>[
           AuthNotice(message: _error!),
           const SizedBox(height: SkySemanticSpacing.itemGap),
@@ -428,5 +258,3 @@ class _BookingEditorScreenState extends ConsumerState<BookingEditorScreen> {
 }
 
 const int _skeletonRows = 10;
-const int _defaultAge = 30;
-const int _minBirthYear = 1900;

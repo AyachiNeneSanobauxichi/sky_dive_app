@@ -200,4 +200,15 @@ class ReservationsRemoteDataSource {
       data: <String, dynamic>{"requestId": requestId, "assetIds": assetIds},
     );
   }
+
+  // —— 登记 ——
+
+  /// 手动登记（与扫码同一接口，内容为预约 id），返回现场记录。
+  Future<Map<String, dynamic>> manualRegistration(
+    String bookingId, {
+    required String requestId,
+  }) => _client.post<Map<String, dynamic>>(
+    "management/registration/scan",
+    data: <String, dynamic>{"requestId": requestId, "content": bookingId},
+  );
 }

@@ -65,3 +65,7 @@ type MediaOverview = { customerName; configured: boolean; maximumFileBytes; chun
 type MediaAsset = { assetId; fileName; contentType; byteSize; sha256; receivedBytes; state: "RECEIVING" | "QUEUED" | "UPLOADING" | "READY" | "CANCELLED" | "FAILED" };
 // delivery.state：SENT* → 已发送；PENDING / RUNNING / RETRY → 排队中；CANCELLED；其他 → 需人工确认
 ```
+
+## v2
+
+- `POST management/registration/scan`（`registration.add`），body `{ requestId; content: bookingId }` → `Participation`（手动登记，见 registration api）

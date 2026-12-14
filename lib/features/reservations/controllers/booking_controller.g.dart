@@ -53,7 +53,7 @@ final class BookingControllerProvider
   }
 }
 
-String _$bookingControllerHash() => r'5f0048484efe58b5999292d1b0ff294c4f4c9768';
+String _$bookingControllerHash() => r'9f92fca3032e72bd2bf7760be98a190798f87a77';
 
 /// 顾客详情（对齐 CC `RemoteBookingDetailView`）。
 

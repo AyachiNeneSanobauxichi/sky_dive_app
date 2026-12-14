@@ -63,6 +63,16 @@ class BookingController extends _$BookingController {
     _invalidateLists(booking.loadId);
   }
 
+  /// 手动登记：返回现场记录 id。成功后刷新详情（状态可能随之变化）。
+  Future<String> register(String requestId) async {
+    final id = await ref
+        .read(reservationsRepositoryProvider)
+        .manualRegistration(bookingId, requestId: requestId);
+    _invalidateLists(state.requireValue.details.booking.loadId);
+    ref.invalidateSelf();
+    return id;
+  }
+
   /// 保存编辑。[requestId] 由编辑页持有（同内容重试复用）。
   Future<void> saveBooking({
     required int loadId,

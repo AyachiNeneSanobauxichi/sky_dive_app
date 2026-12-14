@@ -247,6 +247,18 @@ class ReservationsRepository {
     () => _source.deliver(bookingId, requestId: requestId, assetIds: assetIds),
   );
 
+  /// 手动登记，返回现场记录 id（详情由登记模块读取）。
+  Future<String> manualRegistration(
+    String bookingId, {
+    required String requestId,
+  }) => _guard(() async {
+    final json = await _source.manualRegistration(
+      bookingId,
+      requestId: requestId,
+    );
+    return json["participationId"] as String;
+  });
+
   Future<T> _guard<T>(Future<T> Function() run) async {
     try {
       return await run();

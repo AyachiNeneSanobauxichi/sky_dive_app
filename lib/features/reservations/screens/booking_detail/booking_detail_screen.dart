@@ -1,4 +1,5 @@
 import "package:flutter/material.dart";
+import "package:flutter/services.dart";
 import "package:flutter_riverpod/flutter_riverpod.dart";
 import "package:go_router/go_router.dart";
 import "package:lucide_icons_flutter/lucide_icons.dart";
@@ -17,8 +18,8 @@ import "package:sky_dive/shared/widgets/index.dart";
 /// 顾客详情（对齐 CC `RemoteBookingDetailView`）。
 ///
 /// 摘要卡可展开预约信息、可滑动取消 / 删除；课程、个人信息、紧急联系人只读；
-/// 人员备注就地保存；已完成的顾客可进入素材交付。
-// TODO(registration): 当天有效预约的「手动登记」随登记模块接入。
+/// 人员备注就地保存；已完成的顾客可进入素材交付；
+/// 当天有效预约可「手动登记」（无二维码时），成功后进入登记详情。
 class BookingDetailScreen extends ConsumerStatefulWidget {
   const BookingDetailScreen({super.key, required this.bookingId});
 
@@ -34,7 +35,10 @@ class _BookingDetailScreenState extends ConsumerState<BookingDetailScreen> {
   int? _remarksRevision;
   bool _savingRemarks = false;
   bool _deleting = false;
-  bool _expanded = false;
+  bool _registering = false;
+
+  /// 手动登记请求号：失败重试复用，成功后才换新的。
+  String? _registrationRequestId;
 
   BookingController get _controller =>
       ref.read(bookingControllerProvider(widget.bookingId).notifier);
@@ -64,6 +68,33 @@ class _BookingDetailScreenState extends ConsumerState<BookingDetailScreen> {
       }
     } finally {
       if (mounted) setState(() => _savingRemarks = false);
+    }
+  }
+
+  Future<void> _register() async {
+    final l10n = AppLocalizations.of(context);
+    setState(() => _registering = true);
+    try {
+      _registrationRequestId ??= newRequestId();
+      final participationId = await _controller.register(
+        _registrationRequestId!,
+      );
+      _registrationRequestId = null;
+      if (!mounted) return;
+      HapticFeedback.lightImpact();
+      context.push(
+        context.childLocation(<String>[
+          RoutePath.participationsSegment,
+          participationId,
+        ]),
+      );
+    } on Object catch (error) {
+      if (mounted) {
+        HapticFeedback.mediumImpact();
+        SkyToast.error(context, localizedFailureMessage(error, l10n));
+      }
+    } finally {
+      if (mounted) setState(() => _registering = false);
     }
   }
 
@@ -129,6 +160,7 @@ class _BookingDetailScreenState extends ConsumerState<BookingDetailScreen> {
         context,
         view,
         canModify: allows("reservations", "modify"),
+        canRegister: allows("registration", "add"),
         canDelete: allows("reservations", "delete") && !_deleting,
         canMedia:
             view.details.booking.bookingStatus == BookingStatus.completed &&
@@ -158,6 +190,7 @@ class _BookingDetailScreenState extends ConsumerState<BookingDetailScreen> {
     BuildContext context,
     BookingView view, {
     required bool canModify,
+    required bool canRegister,
     required bool canDelete,
     required bool canMedia,
   }) {
@@ -167,9 +200,6 @@ class _BookingDetailScreenState extends ConsumerState<BookingDetailScreen> {
     final details = view.details;
     final booking = details.booking;
     final info = details.info;
-    String? measure(double? v) => v == null
-        ? null
-        : (v == v.roundToDouble() ? v.toInt().toString() : v.toString());
 
     return RefreshIndicator(
       onRefresh: () => _controller.refresh().catchError((Object _) {
@@ -190,157 +220,65 @@ class _BookingDetailScreenState extends ConsumerState<BookingDetailScreen> {
               scope: DeletionScope.cancellation,
               enabled: canDelete,
               onDelete: _delete,
-              child: Card(
-                margin: EdgeInsets.zero,
-                child: Column(
-                  children: <Widget>[
-                    InkWell(
-                      onTap: () => setState(() => _expanded = !_expanded),
-                      child: Padding(
-                        padding: const EdgeInsets.fromLTRB(
-                          SkySemanticSpacing.cardPadding,
-                          SkySpacing.s12,
-                          SkySpacing.s4,
-                          SkySpacing.s12,
-                        ),
-                        child: Row(
-                          children: <Widget>[
-                            Expanded(
-                              child: CustomerLabel(
-                                name: booking.customerName,
-                                group: booking.groupName,
-                                cameras: info.cameraNumber,
-                                status: booking.bookingStatus,
-                                gender: info.gender,
-                              ),
-                            ),
-                            SizedBox.square(
-                              dimension: SkyControlSize.minTapTarget,
-                              child: Icon(
-                                _expanded
-                                    ? LucideIcons.chevronUp
-                                    : LucideIcons.chevronDown,
-                                size: SkyIconSize.md,
-                                semanticLabel: _expanded
-                                    ? l10n.bookingCollapse
-                                    : l10n.bookingExpand,
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ),
-                    AnimatedSize(
-                      duration: SkyMotion.fast,
-                      curve: SkyMotion.standard,
-                      child: _expanded
-                          ? Padding(
-                              padding: const EdgeInsets.fromLTRB(
-                                SkySemanticSpacing.cardPadding,
-                                0,
-                                SkySemanticSpacing.cardPadding,
-                                SkySpacing.s12,
-                              ),
-                              child: Column(
-                                children: <Widget>[
-                                  InfoRow(l10n.bookingGroup, booking.groupName),
-                                  InfoRow(
-                                    l10n.bookingCancelFlag,
-                                    details.cancelDisabled
-                                        ? l10n.bookingCannotCancel
-                                        : l10n.bookingCanCancel,
-                                  ),
-                                  InfoRow(
-                                    l10n.bookingChangeCount,
-                                    booking.changeCount.toString(),
-                                  ),
-                                  InfoRow(
-                                    l10n.slotCode,
-                                    booking.loadId.toString(),
-                                  ),
-                                  InfoRow(
-                                    l10n.bookingDate,
-                                    "${BusinessTime.formatDate(booking.startAt, locale)} "
-                                    "${BusinessTime.formatTime(booking.startAt, locale)}",
-                                  ),
-                                  InfoRow(
-                                    l10n.bookingBillingAmount,
-                                    details.billingAmount?.toString() ??
-                                        l10n.commonPending,
-                                  ),
-                                ],
-                              ),
-                            )
-                          : const SizedBox(width: double.infinity),
-                    ),
-                  ],
+              child: ExpandableSummaryCard(
+                header: CustomerLabel(
+                  name: booking.customerName,
+                  group: booking.groupName,
+                  cameras: info.cameraNumber,
+                  status: booking.bookingStatus,
+                  gender: info.gender,
                 ),
+                details: <Widget>[
+                  InfoRow(l10n.bookingGroup, booking.groupName),
+                  InfoRow(
+                    l10n.bookingCancelFlag,
+                    details.cancelDisabled
+                        ? l10n.bookingCannotCancel
+                        : l10n.bookingCanCancel,
+                  ),
+                  InfoRow(
+                    l10n.bookingChangeCount,
+                    booking.changeCount.toString(),
+                  ),
+                  InfoRow(l10n.slotCode, booking.loadId.toString()),
+                  InfoRow(
+                    l10n.bookingDate,
+                    "${BusinessTime.formatDate(booking.startAt, locale)} "
+                    "${BusinessTime.formatTime(booking.startAt, locale)}",
+                  ),
+                  InfoRow(
+                    l10n.bookingBillingAmount,
+                    details.billingAmount?.toString() ?? l10n.commonPending,
+                  ),
+                ],
               ),
             ),
           ),
+          if (canRegister) ...<Widget>[
+            const SizedBox(height: SkySemanticSpacing.sectionGap),
+            SkyButton(
+              label: l10n.manualRegistration,
+              icon: LucideIcons.userPlus,
+              isLoading: _registering,
+              // 仅限当天、已预约或爽约的预约（对齐 CC）。
+              onPressed:
+                  _deleting ||
+                      !_registrable.contains(booking.bookingStatus) ||
+                      BusinessTime.dayKey(booking.startAt) !=
+                          BusinessTime.todayKey()
+                  ? null
+                  : _register,
+            ),
+            const SizedBox(height: SkySpacing.s8),
+            Text(
+              l10n.manualRegistrationHint,
+              style: theme.textTheme.bodySmall?.copyWith(
+                color: theme.colorScheme.onSurfaceVariant,
+              ),
+            ),
+          ],
           const SizedBox(height: SkySemanticSpacing.sectionGap),
-          InfoSection(
-            title: l10n.bookingCourse,
-            children: <Widget>[
-              InfoRow(l10n.bookingCourse, courseLabel(info.cameraNumber, l10n)),
-              InfoRow(l10n.bookingCameraOption, info.cameraNumber.toString()),
-              InfoRow(
-                l10n.bookingStatus,
-                bookingStatusLabel(booking.bookingStatus, l10n),
-              ),
-              InfoRow(
-                l10n.depositStatus,
-                depositLabel(details.depositStatus, l10n),
-              ),
-            ],
-          ),
-          InfoSection(
-            title: l10n.bookingPersonalInfo,
-            children: <Widget>[
-              InfoRow(l10n.bookingName, info.userName),
-              InfoRow(l10n.bookingNameKana, info.userNameKana),
-              InfoRow(l10n.bookingPhone, info.phone),
-              InfoRow(l10n.bookingEmail, info.email),
-              InfoRow(l10n.bookingBirthday, info.birthDate),
-              if (info.gender != null)
-                InfoRow(
-                  l10n.bookingGender,
-                  info.gender == 1
-                      ? l10n.profileGenderMale
-                      : l10n.profileGenderFemale,
-                ),
-              InfoRow(l10n.profileHeight, measure(info.height)),
-              InfoRow(l10n.profileWeight, measure(info.weight)),
-              InfoRow(l10n.bookingBloodType, info.bloodType),
-              InfoRow(l10n.bookingPostalCode, info.postalCode),
-              InfoRow(l10n.bookingAddress, info.address),
-            ],
-          ),
-          InfoSection(
-            title: l10n.bookingEmergency,
-            children: <Widget>[
-              InfoRow(l10n.emergencyName, info.emergencyContactName),
-              InfoRow(l10n.emergencyPhone, info.emergencyContactPhone),
-              if (info.emergencyContactRelationship != null)
-                InfoRow(
-                  l10n.emergencyRelationship,
-                  relationshipLabel(info.emergencyContactRelationship, l10n),
-                ),
-              InfoRow(l10n.emergencyAddress, info.emergencyContactAddress),
-            ],
-          ),
-          InfoSection(
-            title: null,
-            children: <Widget>[
-              InfoRow(
-                l10n.bookingTransport,
-                info.transport == null
-                    ? null
-                    : transportLabel(info.transport!, l10n),
-              ),
-              InfoRow(l10n.bookingNotes, info.otherDisease),
-            ],
-          ),
+          BookingInfoSections(details: details),
           Text(l10n.bookingRemarks, style: theme.textTheme.titleSmall),
           const SizedBox(height: SkySpacing.s8),
           TextField(
@@ -390,4 +328,8 @@ class _BookingDetailScreenState extends ConsumerState<BookingDetailScreen> {
 }
 
 const int _skeletonRows = 8;
+const Set<int> _registrable = <int>{
+  BookingStatus.reserved,
+  BookingStatus.noShow,
+};
 const int _remarkLines = 3;
