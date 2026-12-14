@@ -151,6 +151,7 @@ abstract final class SkyTheme {
         selectionHandleColor: scheme.primary,
       ),
       pageTransitionsTheme: _pageTransitionsTheme(scaffoldBackground),
+      extensions: [isDark ? SkyStatusColors.dark : SkyStatusColors.light],
     );
   }
 

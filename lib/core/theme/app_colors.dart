@@ -71,6 +71,33 @@ abstract final class SkyColors {
   static const Color danger = Color(0xFFC81E1E);
   static const Color darkDanger = Color(0xFFFF7A7A);
 
+  // ───────────────────────── 名单编组底色 ─────────────────────────
+  //
+  // 航班名单里同一组队的成员共用一块底色，用来在长名单里一眼认出"谁和谁一组"。
+  // 8 组循环；浅色取低饱和粉彩，深色取压暗的同色相，保证正文对比度都 ≥ 7:1。
+
+  static const List<Color> teamSurfaces = [
+    Color(0xFFDCEFE9),
+    Color(0xFFEAE1F6),
+    Color(0xFFDCEAF8),
+    Color(0xFFF6E6D8),
+    Color(0xFFF3DFE9),
+    Color(0xFFE9EED7),
+    Color(0xFFDFE4F5),
+    Color(0xFFF3ECD5),
+  ];
+
+  static const List<Color> darkTeamSurfaces = [
+    Color(0xFF153A35),
+    Color(0xFF352747),
+    Color(0xFF203950),
+    Color(0xFF443123),
+    Color(0xFF422A38),
+    Color(0xFF343D26),
+    Color(0xFF29314A),
+    Color(0xFF423B24),
+  ];
+
   // ───────────────────────── 深色模式（暮色高空） ─────────────────────────
 
   /// 页面画布：深海军蓝，比纯黑更像"日落后的高空"而不是关机屏。
