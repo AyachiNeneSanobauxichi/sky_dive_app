@@ -1091,5 +1091,7 @@
   "permDeleteCustomerInfo": "情報削除/取消",
   "permRemove": "外す",
   "permView": "閲覧",
-  "permPeriodUnlimited": "期間（制限なし）"
+  "permPeriodUnlimited": "期間（制限なし）",
+  "profileManagementMode": "管理モード",
+  "profileManagementModeHint": "オン：削除はflag 5、統計スイッチを表示。オフ：削除はflag 4、統計スイッチを非表示。保存後に反映され、職務身分は保持されます。"
 }

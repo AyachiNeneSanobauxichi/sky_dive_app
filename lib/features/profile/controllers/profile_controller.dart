@@ -23,6 +23,10 @@ class ProfileEditController extends _$ProfileEditController {
     try {
       await ref.read(profileRepositoryProvider).update(update);
       await ref.read(authControllerProvider.notifier).refreshSession();
+      // 管理开关决定删除种类与统计开关，改了就立即重读。
+      if (update.managementEnabled != null) {
+        await ref.read(operatorModeControllerProvider.notifier).refresh();
+      }
       state = const AsyncData<void>(null);
     } on Object catch (error, stack) {
       state = AsyncError<void>(error, stack);

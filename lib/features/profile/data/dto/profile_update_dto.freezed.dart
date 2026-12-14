@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$ProfileUpdateDto {
 
- String get displayName; String get nickname; String get phone; int get revision; double? get height; double? get weight; int? get gender; bool get profileFieldsPresent; bool get publicFieldsPresent; bool get removeAvatar; bool? get managementEnabled;
+ String get displayName; String get nickname; String get phone; int get revision; double? get height; double? get weight; int? get gender; bool get profileFieldsPresent; bool get publicFieldsPresent; int? get jumpCount; String? get biography; String? get avatarBase64; bool get removeAvatar; bool? get managementEnabled;
 /// Create a copy of ProfileUpdateDto
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -28,16 +28,16 @@ $ProfileUpdateDtoCopyWith<ProfileUpdateDto> get copyWith => _$ProfileUpdateDtoCo
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ProfileUpdateDto&&(identical(other.displayName, displayName) || other.displayName == displayName)&&(identical(other.nickname, nickname) || other.nickname == nickname)&&(identical(other.phone, phone) || other.phone == phone)&&(identical(other.revision, revision) || other.revision == revision)&&(identical(other.height, height) || other.height == height)&&(identical(other.weight, weight) || other.weight == weight)&&(identical(other.gender, gender) || other.gender == gender)&&(identical(other.profileFieldsPresent, profileFieldsPresent) || other.profileFieldsPresent == profileFieldsPresent)&&(identical(other.publicFieldsPresent, publicFieldsPresent) || other.publicFieldsPresent == publicFieldsPresent)&&(identical(other.removeAvatar, removeAvatar) || other.removeAvatar == removeAvatar)&&(identical(other.managementEnabled, managementEnabled) || other.managementEnabled == managementEnabled));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ProfileUpdateDto&&(identical(other.displayName, displayName) || other.displayName == displayName)&&(identical(other.nickname, nickname) || other.nickname == nickname)&&(identical(other.phone, phone) || other.phone == phone)&&(identical(other.revision, revision) || other.revision == revision)&&(identical(other.height, height) || other.height == height)&&(identical(other.weight, weight) || other.weight == weight)&&(identical(other.gender, gender) || other.gender == gender)&&(identical(other.profileFieldsPresent, profileFieldsPresent) || other.profileFieldsPresent == profileFieldsPresent)&&(identical(other.publicFieldsPresent, publicFieldsPresent) || other.publicFieldsPresent == publicFieldsPresent)&&(identical(other.jumpCount, jumpCount) || other.jumpCount == jumpCount)&&(identical(other.biography, biography) || other.biography == biography)&&(identical(other.avatarBase64, avatarBase64) || other.avatarBase64 == avatarBase64)&&(identical(other.removeAvatar, removeAvatar) || other.removeAvatar == removeAvatar)&&(identical(other.managementEnabled, managementEnabled) || other.managementEnabled == managementEnabled));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,displayName,nickname,phone,revision,height,weight,gender,profileFieldsPresent,publicFieldsPresent,removeAvatar,managementEnabled);
+int get hashCode => Object.hash(runtimeType,displayName,nickname,phone,revision,height,weight,gender,profileFieldsPresent,publicFieldsPresent,jumpCount,biography,avatarBase64,removeAvatar,managementEnabled);
 
 @override
 String toString() {
-  return 'ProfileUpdateDto(displayName: $displayName, nickname: $nickname, phone: $phone, revision: $revision, height: $height, weight: $weight, gender: $gender, profileFieldsPresent: $profileFieldsPresent, publicFieldsPresent: $publicFieldsPresent, removeAvatar: $removeAvatar, managementEnabled: $managementEnabled)';
+  return 'ProfileUpdateDto(displayName: $displayName, nickname: $nickname, phone: $phone, revision: $revision, height: $height, weight: $weight, gender: $gender, profileFieldsPresent: $profileFieldsPresent, publicFieldsPresent: $publicFieldsPresent, jumpCount: $jumpCount, biography: $biography, avatarBase64: $avatarBase64, removeAvatar: $removeAvatar, managementEnabled: $managementEnabled)';
 }
 
 
@@ -48,7 +48,7 @@ abstract mixin class $ProfileUpdateDtoCopyWith<$Res>  {
   factory $ProfileUpdateDtoCopyWith(ProfileUpdateDto value, $Res Function(ProfileUpdateDto) _then) = _$ProfileUpdateDtoCopyWithImpl;
 @useResult
 $Res call({
- String displayName, String nickname, String phone, int revision, double? height, double? weight, int? gender, bool profileFieldsPresent, bool publicFieldsPresent, bool removeAvatar, bool? managementEnabled
+ String displayName, String nickname, String phone, int revision, double? height, double? weight, int? gender, bool profileFieldsPresent, bool publicFieldsPresent, int? jumpCount, String? biography, String? avatarBase64, bool removeAvatar, bool? managementEnabled
 });
 
 
@@ -65,7 +65,7 @@ class _$ProfileUpdateDtoCopyWithImpl<$Res>
 
 /// Create a copy of ProfileUpdateDto
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? displayName = null,Object? nickname = null,Object? phone = null,Object? revision = null,Object? height = freezed,Object? weight = freezed,Object? gender = freezed,Object? profileFieldsPresent = null,Object? publicFieldsPresent = null,Object? removeAvatar = null,Object? managementEnabled = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? displayName = null,Object? nickname = null,Object? phone = null,Object? revision = null,Object? height = freezed,Object? weight = freezed,Object? gender = freezed,Object? profileFieldsPresent = null,Object? publicFieldsPresent = null,Object? jumpCount = freezed,Object? biography = freezed,Object? avatarBase64 = freezed,Object? removeAvatar = null,Object? managementEnabled = freezed,}) {
   return _then(_self.copyWith(
 displayName: null == displayName ? _self.displayName : displayName // ignore: cast_nullable_to_non_nullable
 as String,nickname: null == nickname ? _self.nickname : nickname // ignore: cast_nullable_to_non_nullable
@@ -76,7 +76,10 @@ as double?,weight: freezed == weight ? _self.weight : weight // ignore: cast_nul
 as double?,gender: freezed == gender ? _self.gender : gender // ignore: cast_nullable_to_non_nullable
 as int?,profileFieldsPresent: null == profileFieldsPresent ? _self.profileFieldsPresent : profileFieldsPresent // ignore: cast_nullable_to_non_nullable
 as bool,publicFieldsPresent: null == publicFieldsPresent ? _self.publicFieldsPresent : publicFieldsPresent // ignore: cast_nullable_to_non_nullable
-as bool,removeAvatar: null == removeAvatar ? _self.removeAvatar : removeAvatar // ignore: cast_nullable_to_non_nullable
+as bool,jumpCount: freezed == jumpCount ? _self.jumpCount : jumpCount // ignore: cast_nullable_to_non_nullable
+as int?,biography: freezed == biography ? _self.biography : biography // ignore: cast_nullable_to_non_nullable
+as String?,avatarBase64: freezed == avatarBase64 ? _self.avatarBase64 : avatarBase64 // ignore: cast_nullable_to_non_nullable
+as String?,removeAvatar: null == removeAvatar ? _self.removeAvatar : removeAvatar // ignore: cast_nullable_to_non_nullable
 as bool,managementEnabled: freezed == managementEnabled ? _self.managementEnabled : managementEnabled // ignore: cast_nullable_to_non_nullable
 as bool?,
   ));
@@ -163,10 +166,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String displayName,  String nickname,  String phone,  int revision,  double? height,  double? weight,  int? gender,  bool profileFieldsPresent,  bool publicFieldsPresent,  bool removeAvatar,  bool? managementEnabled)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String displayName,  String nickname,  String phone,  int revision,  double? height,  double? weight,  int? gender,  bool profileFieldsPresent,  bool publicFieldsPresent,  int? jumpCount,  String? biography,  String? avatarBase64,  bool removeAvatar,  bool? managementEnabled)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _ProfileUpdateDto() when $default != null:
-return $default(_that.displayName,_that.nickname,_that.phone,_that.revision,_that.height,_that.weight,_that.gender,_that.profileFieldsPresent,_that.publicFieldsPresent,_that.removeAvatar,_that.managementEnabled);case _:
+return $default(_that.displayName,_that.nickname,_that.phone,_that.revision,_that.height,_that.weight,_that.gender,_that.profileFieldsPresent,_that.publicFieldsPresent,_that.jumpCount,_that.biography,_that.avatarBase64,_that.removeAvatar,_that.managementEnabled);case _:
   return orElse();
 
 }
@@ -184,10 +187,10 @@ return $default(_that.displayName,_that.nickname,_that.phone,_that.revision,_tha
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String displayName,  String nickname,  String phone,  int revision,  double? height,  double? weight,  int? gender,  bool profileFieldsPresent,  bool publicFieldsPresent,  bool removeAvatar,  bool? managementEnabled)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String displayName,  String nickname,  String phone,  int revision,  double? height,  double? weight,  int? gender,  bool profileFieldsPresent,  bool publicFieldsPresent,  int? jumpCount,  String? biography,  String? avatarBase64,  bool removeAvatar,  bool? managementEnabled)  $default,) {final _that = this;
 switch (_that) {
 case _ProfileUpdateDto():
-return $default(_that.displayName,_that.nickname,_that.phone,_that.revision,_that.height,_that.weight,_that.gender,_that.profileFieldsPresent,_that.publicFieldsPresent,_that.removeAvatar,_that.managementEnabled);case _:
+return $default(_that.displayName,_that.nickname,_that.phone,_that.revision,_that.height,_that.weight,_that.gender,_that.profileFieldsPresent,_that.publicFieldsPresent,_that.jumpCount,_that.biography,_that.avatarBase64,_that.removeAvatar,_that.managementEnabled);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -204,10 +207,10 @@ return $default(_that.displayName,_that.nickname,_that.phone,_that.revision,_tha
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String displayName,  String nickname,  String phone,  int revision,  double? height,  double? weight,  int? gender,  bool profileFieldsPresent,  bool publicFieldsPresent,  bool removeAvatar,  bool? managementEnabled)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String displayName,  String nickname,  String phone,  int revision,  double? height,  double? weight,  int? gender,  bool profileFieldsPresent,  bool publicFieldsPresent,  int? jumpCount,  String? biography,  String? avatarBase64,  bool removeAvatar,  bool? managementEnabled)?  $default,) {final _that = this;
 switch (_that) {
 case _ProfileUpdateDto() when $default != null:
-return $default(_that.displayName,_that.nickname,_that.phone,_that.revision,_that.height,_that.weight,_that.gender,_that.profileFieldsPresent,_that.publicFieldsPresent,_that.removeAvatar,_that.managementEnabled);case _:
+return $default(_that.displayName,_that.nickname,_that.phone,_that.revision,_that.height,_that.weight,_that.gender,_that.profileFieldsPresent,_that.publicFieldsPresent,_that.jumpCount,_that.biography,_that.avatarBase64,_that.removeAvatar,_that.managementEnabled);case _:
   return null;
 
 }
@@ -219,7 +222,7 @@ return $default(_that.displayName,_that.nickname,_that.phone,_that.revision,_tha
 @JsonSerializable()
 
 class _ProfileUpdateDto implements ProfileUpdateDto {
-  const _ProfileUpdateDto({required this.displayName, required this.nickname, required this.phone, required this.revision, this.height, this.weight, this.gender, this.profileFieldsPresent = true, this.publicFieldsPresent = false, this.removeAvatar = false, this.managementEnabled});
+  const _ProfileUpdateDto({required this.displayName, required this.nickname, required this.phone, required this.revision, this.height, this.weight, this.gender, this.profileFieldsPresent = true, this.publicFieldsPresent = false, this.jumpCount, this.biography, this.avatarBase64, this.removeAvatar = false, this.managementEnabled});
   factory _ProfileUpdateDto.fromJson(Map<String, dynamic> json) => _$ProfileUpdateDtoFromJson(json);
 
 @override final  String displayName;
@@ -231,6 +234,9 @@ class _ProfileUpdateDto implements ProfileUpdateDto {
 @override final  int? gender;
 @override@JsonKey() final  bool profileFieldsPresent;
 @override@JsonKey() final  bool publicFieldsPresent;
+@override final  int? jumpCount;
+@override final  String? biography;
+@override final  String? avatarBase64;
 @override@JsonKey() final  bool removeAvatar;
 @override final  bool? managementEnabled;
 
@@ -247,16 +253,16 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _ProfileUpdateDto&&(identical(other.displayName, displayName) || other.displayName == displayName)&&(identical(other.nickname, nickname) || other.nickname == nickname)&&(identical(other.phone, phone) || other.phone == phone)&&(identical(other.revision, revision) || other.revision == revision)&&(identical(other.height, height) || other.height == height)&&(identical(other.weight, weight) || other.weight == weight)&&(identical(other.gender, gender) || other.gender == gender)&&(identical(other.profileFieldsPresent, profileFieldsPresent) || other.profileFieldsPresent == profileFieldsPresent)&&(identical(other.publicFieldsPresent, publicFieldsPresent) || other.publicFieldsPresent == publicFieldsPresent)&&(identical(other.removeAvatar, removeAvatar) || other.removeAvatar == removeAvatar)&&(identical(other.managementEnabled, managementEnabled) || other.managementEnabled == managementEnabled));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _ProfileUpdateDto&&(identical(other.displayName, displayName) || other.displayName == displayName)&&(identical(other.nickname, nickname) || other.nickname == nickname)&&(identical(other.phone, phone) || other.phone == phone)&&(identical(other.revision, revision) || other.revision == revision)&&(identical(other.height, height) || other.height == height)&&(identical(other.weight, weight) || other.weight == weight)&&(identical(other.gender, gender) || other.gender == gender)&&(identical(other.profileFieldsPresent, profileFieldsPresent) || other.profileFieldsPresent == profileFieldsPresent)&&(identical(other.publicFieldsPresent, publicFieldsPresent) || other.publicFieldsPresent == publicFieldsPresent)&&(identical(other.jumpCount, jumpCount) || other.jumpCount == jumpCount)&&(identical(other.biography, biography) || other.biography == biography)&&(identical(other.avatarBase64, avatarBase64) || other.avatarBase64 == avatarBase64)&&(identical(other.removeAvatar, removeAvatar) || other.removeAvatar == removeAvatar)&&(identical(other.managementEnabled, managementEnabled) || other.managementEnabled == managementEnabled));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,displayName,nickname,phone,revision,height,weight,gender,profileFieldsPresent,publicFieldsPresent,removeAvatar,managementEnabled);
+int get hashCode => Object.hash(runtimeType,displayName,nickname,phone,revision,height,weight,gender,profileFieldsPresent,publicFieldsPresent,jumpCount,biography,avatarBase64,removeAvatar,managementEnabled);
 
 @override
 String toString() {
-  return 'ProfileUpdateDto(displayName: $displayName, nickname: $nickname, phone: $phone, revision: $revision, height: $height, weight: $weight, gender: $gender, profileFieldsPresent: $profileFieldsPresent, publicFieldsPresent: $publicFieldsPresent, removeAvatar: $removeAvatar, managementEnabled: $managementEnabled)';
+  return 'ProfileUpdateDto(displayName: $displayName, nickname: $nickname, phone: $phone, revision: $revision, height: $height, weight: $weight, gender: $gender, profileFieldsPresent: $profileFieldsPresent, publicFieldsPresent: $publicFieldsPresent, jumpCount: $jumpCount, biography: $biography, avatarBase64: $avatarBase64, removeAvatar: $removeAvatar, managementEnabled: $managementEnabled)';
 }
 
 
@@ -267,7 +273,7 @@ abstract mixin class _$ProfileUpdateDtoCopyWith<$Res> implements $ProfileUpdateD
   factory _$ProfileUpdateDtoCopyWith(_ProfileUpdateDto value, $Res Function(_ProfileUpdateDto) _then) = __$ProfileUpdateDtoCopyWithImpl;
 @override @useResult
 $Res call({
- String displayName, String nickname, String phone, int revision, double? height, double? weight, int? gender, bool profileFieldsPresent, bool publicFieldsPresent, bool removeAvatar, bool? managementEnabled
+ String displayName, String nickname, String phone, int revision, double? height, double? weight, int? gender, bool profileFieldsPresent, bool publicFieldsPresent, int? jumpCount, String? biography, String? avatarBase64, bool removeAvatar, bool? managementEnabled
 });
 
 
@@ -284,7 +290,7 @@ class __$ProfileUpdateDtoCopyWithImpl<$Res>
 
 /// Create a copy of ProfileUpdateDto
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? displayName = null,Object? nickname = null,Object? phone = null,Object? revision = null,Object? height = freezed,Object? weight = freezed,Object? gender = freezed,Object? profileFieldsPresent = null,Object? publicFieldsPresent = null,Object? removeAvatar = null,Object? managementEnabled = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? displayName = null,Object? nickname = null,Object? phone = null,Object? revision = null,Object? height = freezed,Object? weight = freezed,Object? gender = freezed,Object? profileFieldsPresent = null,Object? publicFieldsPresent = null,Object? jumpCount = freezed,Object? biography = freezed,Object? avatarBase64 = freezed,Object? removeAvatar = null,Object? managementEnabled = freezed,}) {
   return _then(_ProfileUpdateDto(
 displayName: null == displayName ? _self.displayName : displayName // ignore: cast_nullable_to_non_nullable
 as String,nickname: null == nickname ? _self.nickname : nickname // ignore: cast_nullable_to_non_nullable
@@ -295,7 +301,10 @@ as double?,weight: freezed == weight ? _self.weight : weight // ignore: cast_nul
 as double?,gender: freezed == gender ? _self.gender : gender // ignore: cast_nullable_to_non_nullable
 as int?,profileFieldsPresent: null == profileFieldsPresent ? _self.profileFieldsPresent : profileFieldsPresent // ignore: cast_nullable_to_non_nullable
 as bool,publicFieldsPresent: null == publicFieldsPresent ? _self.publicFieldsPresent : publicFieldsPresent // ignore: cast_nullable_to_non_nullable
-as bool,removeAvatar: null == removeAvatar ? _self.removeAvatar : removeAvatar // ignore: cast_nullable_to_non_nullable
+as bool,jumpCount: freezed == jumpCount ? _self.jumpCount : jumpCount // ignore: cast_nullable_to_non_nullable
+as int?,biography: freezed == biography ? _self.biography : biography // ignore: cast_nullable_to_non_nullable
+as String?,avatarBase64: freezed == avatarBase64 ? _self.avatarBase64 : avatarBase64 // ignore: cast_nullable_to_non_nullable
+as String?,removeAvatar: null == removeAvatar ? _self.removeAvatar : removeAvatar // ignore: cast_nullable_to_non_nullable
 as bool,managementEnabled: freezed == managementEnabled ? _self.managementEnabled : managementEnabled // ignore: cast_nullable_to_non_nullable
 as bool?,
   ));

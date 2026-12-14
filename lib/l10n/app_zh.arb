@@ -1091,5 +1091,7 @@
   "permDeleteCustomerInfo": "信息删除/取消",
   "permRemove": "移除",
   "permView": "观看",
-  "permPeriodUnlimited": "期间（无限制）"
+  "permPeriodUnlimited": "期间（无限制）",
+  "profileManagementMode": "管理开关",
+  "profileManagementModeHint": "开启：删除使用flag 5并显示统计开关；关闭：删除使用flag 4并隐藏统计开关。保存后生效，职业身份保持不变。"
 }

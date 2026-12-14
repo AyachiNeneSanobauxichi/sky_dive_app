@@ -16,9 +16,9 @@
   height: number | null;        // 1–300
   weight: number | null;        // 1–500
   gender: 1 | 2 | 3 | null;
-  publicFieldsPresent: false;   // 本期不动官网公开资料
+  publicFieldsPresent: bool;    // 有官网公开权时 true，并带 jumpCount / biography / avatarBase64 / removeAvatar
   removeAvatar: false;
-  managementEnabled: null;      // 本期不动管理模式
+  managementEnabled: bool?;     // 可用管理模式时提交开关，否则 null（不动）
 }
 ```
 

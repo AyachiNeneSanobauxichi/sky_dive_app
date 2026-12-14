@@ -17,6 +17,9 @@ _ProfileUpdateDto _$ProfileUpdateDtoFromJson(Map<String, dynamic> json) =>
       gender: (json['gender'] as num?)?.toInt(),
       profileFieldsPresent: json['profileFieldsPresent'] as bool? ?? true,
       publicFieldsPresent: json['publicFieldsPresent'] as bool? ?? false,
+      jumpCount: (json['jumpCount'] as num?)?.toInt(),
+      biography: json['biography'] as String?,
+      avatarBase64: json['avatarBase64'] as String?,
       removeAvatar: json['removeAvatar'] as bool? ?? false,
       managementEnabled: json['managementEnabled'] as bool?,
     );
@@ -32,6 +35,9 @@ Map<String, dynamic> _$ProfileUpdateDtoToJson(_ProfileUpdateDto instance) =>
       'gender': instance.gender,
       'profileFieldsPresent': instance.profileFieldsPresent,
       'publicFieldsPresent': instance.publicFieldsPresent,
+      'jumpCount': instance.jumpCount,
+      'biography': instance.biography,
+      'avatarBase64': instance.avatarBase64,
       'removeAvatar': instance.removeAvatar,
       'managementEnabled': instance.managementEnabled,
     };

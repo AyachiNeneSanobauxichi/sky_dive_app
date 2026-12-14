@@ -1,6 +1,9 @@
+import "dart:convert";
+
 import "package:flutter/material.dart";
 import "package:flutter/services.dart";
 import "package:flutter_riverpod/flutter_riverpod.dart";
+import "package:image_picker/image_picker.dart";
 import "package:sky_dive/core/theme/index.dart";
 import "package:sky_dive/features/auth/index.dart";
 import "package:sky_dive/features/profile/controllers/index.dart";
@@ -9,10 +12,10 @@ import "package:sky_dive/l10n/app_localizations.dart";
 import "package:sky_dive/shared/utils/index.dart";
 import "package:sky_dive/shared/widgets/index.dart";
 
-/// 编辑个人资料（对齐 CC `RemoteProfileEditor` 的"个人信息"一栏）。
-///
-/// 本期不含：官网公开资料（跳伞次数 / 简介 / 头像）、管理模式开关。
-// TODO(profile): 官网公开资料（需 `profile.publish` 权限）与管理模式随统计模块一并接入。
+/// 编辑个人资料（对齐 CC `RemoteProfileEditor`）：
+/// - 管理开关：仅本人可用管理模式时出现，决定删除种类与统计开关；
+/// - 个人信息；
+/// - 官网个人资料（头像 / 跳数 / 介绍）：仅本人拥有官网公开权时出现。
 class ProfileEditScreen extends ConsumerStatefulWidget {
   const ProfileEditScreen({super.key});
 
@@ -29,6 +32,21 @@ class _ProfileEditScreenState extends ConsumerState<ProfileEditScreen> {
   late final TextEditingController _height;
   late final TextEditingController _weight;
   StaffGender? _gender;
+  late final TextEditingController _jumps;
+  late final TextEditingController _biography;
+  Uint8List? _avatarBytes;
+  String? _avatarBase64;
+  bool _removeAvatar = false;
+  bool _loadingPhoto = false;
+
+  /// 打开时的管理开关；null 表示本人不可用管理模式（不显示、不提交）。
+  bool? _initialManagement;
+  bool? _management;
+
+  /// 官网公开权：超级管理员，或 `profile` 下有 `publish`。
+  bool get _canPublish =>
+      _account.isSuperAdministrator ||
+      (_account.modulePermissions["profile"]?.contains("publish") ?? false);
 
   /// 最近一次保存失败的文案，显示在表单底部（字段级错误由校验器负责）。
   String? _error;
@@ -48,6 +66,17 @@ class _ProfileEditScreenState extends ConsumerState<ProfileEditScreen> {
     _height = TextEditingController(text: _formatNumber(_account.height));
     _weight = TextEditingController(text: _formatNumber(_account.weight));
     _gender = StaffGender.fromCode(_account.gender);
+    _jumps = TextEditingController(text: "${_account.jumpCount ?? 0}");
+    _biography = TextEditingController(text: _account.biography ?? "");
+    _syncManagement(ref.read(operatorModeControllerProvider).value);
+  }
+
+  /// 管理模式可能晚于页面加载到；只在第一次拿到时初始化，之后不覆盖用户的选择。
+  void _syncManagement(OperatorMode? mode) {
+    if (_initialManagement != null || mode == null) return;
+    if (!mode.managementAvailable) return;
+    _initialManagement = mode.managementEnabled;
+    _management = mode.managementEnabled;
   }
 
   @override
@@ -58,6 +87,8 @@ class _ProfileEditScreenState extends ConsumerState<ProfileEditScreen> {
       _phone,
       _height,
       _weight,
+      _jumps,
+      _biography,
     ]) {
       controller.dispose();
     }
@@ -77,7 +108,46 @@ class _ProfileEditScreenState extends ConsumerState<ProfileEditScreen> {
       _phone.text != _account.phone ||
       _height.text != _formatNumber(_account.height) ||
       _weight.text != _formatNumber(_account.weight) ||
-      _gender != StaffGender.fromCode(_account.gender);
+      _gender != StaffGender.fromCode(_account.gender) ||
+      _management != _initialManagement ||
+      (_canPublish &&
+          (_jumps.text != "${_account.jumpCount ?? 0}" ||
+              _biography.text != (_account.biography ?? "") ||
+              _avatarBase64 != null ||
+              _removeAvatar));
+
+  int? get _jumpValue {
+    final v = int.tryParse(_jumps.text.trim());
+    return v != null && v >= 0 && v <= ProfileRules.jumpCountMax ? v : null;
+  }
+
+  Future<void> _pickAvatar() async {
+    final l10n = AppLocalizations.of(context);
+    setState(() => _loadingPhoto = true);
+    try {
+      final x = await ImagePicker().pickImage(
+        source: ImageSource.gallery,
+        maxWidth: ProfileRules.avatarPixels.toDouble(),
+        maxHeight: ProfileRules.avatarPixels.toDouble(),
+        imageQuality: ProfileRules.avatarQuality,
+      );
+      if (x == null || !mounted) return;
+      final bytes = await x.readAsBytes();
+      if (bytes.isEmpty || bytes.length > ProfileRules.avatarMaxBytes) {
+        if (mounted) SkyToast.error(context, l10n.accountAvatarError);
+        return;
+      }
+      setState(() {
+        _avatarBytes = bytes;
+        _avatarBase64 = base64Encode(bytes);
+        _removeAvatar = false;
+      });
+    } on Object {
+      if (mounted) SkyToast.error(context, l10n.accountAvatarError);
+    } finally {
+      if (mounted) setState(() => _loadingPhoto = false);
+    }
+  }
 
   String? _validateNumber(String? raw, double min, double max) {
     final text = raw?.trim() ?? "";
@@ -109,6 +179,12 @@ class _ProfileEditScreenState extends ConsumerState<ProfileEditScreen> {
               height: double.tryParse(_height.text.trim()),
               weight: double.tryParse(_weight.text.trim()),
               gender: _gender,
+              publicFieldsPresent: _canPublish,
+              jumpCount: _canPublish ? _jumpValue : null,
+              biography: _canPublish ? _biography.text : null,
+              avatarBase64: _avatarBase64,
+              removeAvatar: _removeAvatar,
+              managementEnabled: _management,
               revision: _account.revision,
             ),
           );
@@ -153,6 +229,10 @@ class _ProfileEditScreenState extends ConsumerState<ProfileEditScreen> {
     final theme = Theme.of(context);
     final l10n = AppLocalizations.of(context);
     final isSaving = ref.watch(profileEditControllerProvider).isLoading;
+    _syncManagement(ref.watch(operatorModeControllerProvider).value);
+    final muted = theme.textTheme.bodySmall?.copyWith(
+      color: theme.colorScheme.onSurfaceVariant,
+    );
 
     return PopScope(
       canPop: !isSaving && !_isDirty,
@@ -173,6 +253,21 @@ class _ProfileEditScreenState extends ConsumerState<ProfileEditScreen> {
                   MediaQuery.paddingOf(context).bottom,
             ),
             children: <Widget>[
+              if (_management != null) ...<Widget>[
+                SwitchListTile(
+                  contentPadding: EdgeInsets.zero,
+                  title: Text(l10n.profileManagementMode),
+                  value: _management!,
+                  onChanged: isSaving
+                      ? null
+                      : (v) {
+                          HapticFeedback.selectionClick();
+                          setState(() => _management = v);
+                        },
+                ),
+                Text(l10n.profileManagementModeHint, style: muted),
+                const SizedBox(height: SkySemanticSpacing.sectionGap),
+              ],
               Text(l10n.profilePersonalInfo, style: theme.textTheme.titleSmall),
               const SizedBox(height: SkySemanticSpacing.itemGap),
               _Field(
@@ -243,6 +338,78 @@ class _ProfileEditScreenState extends ConsumerState<ProfileEditScreen> {
                     ),
                 ],
               ),
+              if (_canPublish) ...<Widget>[
+                const SizedBox(height: SkySemanticSpacing.sectionGap),
+                Text(
+                  l10n.accountWebsiteProfile,
+                  style: theme.textTheme.titleSmall,
+                ),
+                const SizedBox(height: SkySemanticSpacing.itemGap),
+                Row(
+                  spacing: SkySpacing.s16,
+                  children: <Widget>[
+                    StaffAvatar(
+                      url: _removeAvatar ? null : _account.avatarPath,
+                      local: _avatarBytes,
+                      size: StaffAvatar.editorSize,
+                    ),
+                    Expanded(
+                      child: Wrap(
+                        spacing: SkySpacing.s8,
+                        runSpacing: SkySpacing.s8,
+                        children: <Widget>[
+                          SkyButton(
+                            label: l10n.accountChooseAvatar,
+                            variant: SkyButtonVariant.secondary,
+                            size: SkyButtonSize.small,
+                            isFullWidth: false,
+                            isLoading: _loadingPhoto,
+                            onPressed: isSaving || _loadingPhoto
+                                ? null
+                                : _pickAvatar,
+                          ),
+                          if (_avatarBytes != null ||
+                              (!_removeAvatar && _account.avatarPath != null))
+                            SkyButton(
+                              label: l10n.accountRemoveAvatar,
+                              variant: SkyButtonVariant.ghost,
+                              size: SkyButtonSize.small,
+                              isFullWidth: false,
+                              onPressed: isSaving
+                                  ? null
+                                  : () => setState(() {
+                                      _avatarBytes = null;
+                                      _avatarBase64 = null;
+                                      _removeAvatar = true;
+                                    }),
+                            ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: SkySemanticSpacing.itemGap),
+                _Field(
+                  controller: _jumps,
+                  label: l10n.accountJumpCount,
+                  keyboardType: TextInputType.number,
+                  validator: (_) =>
+                      _jumpValue == null ? l10n.accountJumpCountInvalid : null,
+                ),
+                TextFormField(
+                  controller: _biography,
+                  enabled: !isSaving,
+                  minLines: _bioMinLines,
+                  maxLines: _bioMaxLines,
+                  maxLength: ProfileRules.biographyMaxLength,
+                  onTapOutside: skyDismissKeyboardOnTapOutside,
+                  decoration: InputDecoration(
+                    labelText: l10n.accountBiography,
+                    alignLabelWithHint: true,
+                  ),
+                ),
+                Text(l10n.accountWebsiteProfileHint, style: muted),
+              ],
               if (_error != null) ...<Widget>[
                 const SizedBox(height: SkySemanticSpacing.itemGap),
                 AuthNotice(message: _error!),
@@ -251,7 +418,7 @@ class _ProfileEditScreenState extends ConsumerState<ProfileEditScreen> {
               SkyButton(
                 label: l10n.commonSave,
                 isLoading: isSaving,
-                onPressed: _isDirty ? _onSave : null,
+                onPressed: _isDirty && !_loadingPhoto ? _onSave : null,
               ),
             ],
           ),
@@ -305,3 +472,6 @@ class _Field extends StatelessWidget {
     );
   }
 }
+
+const int _bioMinLines = 4;
+const int _bioMaxLines = 8;

@@ -1399,5 +1399,7 @@
   "permDeleteCustomerInfo": "Delete/cancel information",
   "permRemove": "Remove",
   "permView": "View",
-  "permPeriodUnlimited": "Period (unlimited)"
+  "permPeriodUnlimited": "Period (unlimited)",
+  "profileManagementMode": "Management mode",
+  "profileManagementModeHint": "On: delete with flag 5 and show the statistics switch. Off: delete with flag 4 and hide the statistics switch. Applies after saving; assigned identities stay unchanged."
 }

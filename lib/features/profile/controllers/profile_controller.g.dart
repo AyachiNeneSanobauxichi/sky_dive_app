@@ -85,7 +85,7 @@ final class ProfileEditControllerProvider
 }
 
 String _$profileEditControllerHash() =>
-    r'4d173e1745825234efdf5bdec72f3c2c3c4d38ec';
+    r'ce941e1b415575a97a5878ac60a8c99adf21100d';
 
 /// 资料保存动作。state 只表达"这次提交"的进行态 / 失败，数据本身在会话里。
 
