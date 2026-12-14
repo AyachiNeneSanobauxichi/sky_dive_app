@@ -997,5 +997,14 @@
   "statsDateRange": "Date range",
   "statsApply": "Apply",
   "statsDate": "Date",
-  "statsInvalidAmount": "Enter an amount of 0 or more."
+  "statsInvalidAmount": "Enter an amount of 0 or more.",
+  "noFlyNickname": "Nickname",
+  "noFlyCanFly": "No restriction",
+  "noFlyBanned": "No-fly",
+  "noFlyScheduled": "Restriction scheduled",
+  "noFlyDate": "No-fly effective date",
+  "noFlyLift": "Lift no-fly restriction",
+  "noFlyDateHint": "Restriction starts on the selected date until lifted. Scanning, flight assignment and grouping are blocked during the restriction.",
+  "noFlySearchHint": "Enter name, nickname or facility use number",
+  "noFlyNoPeople": "No matching people"
 }

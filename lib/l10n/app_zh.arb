@@ -713,5 +713,14 @@
   "statsDateRange": "日期段查询",
   "statsApply": "查询",
   "statsDate": "日期",
-  "statsInvalidAmount": "请输入 0 以上的金额。"
+  "statsInvalidAmount": "请输入 0 以上的金额。",
+  "noFlyNickname": "昵称",
+  "noFlyCanFly": "未禁飞",
+  "noFlyBanned": "禁飞",
+  "noFlyScheduled": "禁飞待生效",
+  "noFlyDate": "禁飞日期",
+  "noFlyLift": "取消禁飞",
+  "noFlyDateHint": "从所选日期起禁飞，直到手动取消；禁飞期间无法扫码登记、添加航班或组队。",
+  "noFlySearchHint": "输入姓名、昵称或设施使用号",
+  "noFlyNoPeople": "没有找到对应人员"
 }

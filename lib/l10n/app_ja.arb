@@ -713,5 +713,14 @@
   "statsDateRange": "期間検索",
   "statsApply": "検索",
   "statsDate": "日付",
-  "statsInvalidAmount": "0以上の金額を入力してください。"
+  "statsInvalidAmount": "0以上の金額を入力してください。",
+  "noFlyNickname": "ニックネーム",
+  "noFlyCanFly": "飛行禁止なし",
+  "noFlyBanned": "飛行禁止",
+  "noFlyScheduled": "飛行禁止開始待ち",
+  "noFlyDate": "飛行禁止開始日",
+  "noFlyLift": "飛行禁止を解除",
+  "noFlyDateHint": "選択した日から解除するまで飛行禁止です。期間中はスキャン登録・フライトへの追加・グループ作成ができません。",
+  "noFlySearchHint": "氏名・ニックネーム・施設利用番号を入力",
+  "noFlyNoPeople": "該当する方がいません"
 }
