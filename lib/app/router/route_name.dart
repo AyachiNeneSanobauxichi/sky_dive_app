@@ -111,6 +111,10 @@ abstract final class RoutePath {
   static const gearNewPath = "$gearSegment/$gearNewSegment";
   static const gearPath = "$gearSegment/:${RouteParam.equipmentId}";
 
+  /// 礼品券：`/gift-cards/new`、`/gift-cards/:giftCardId`。`new` 必须排在前面。
+  static const giftNewSegment = "new";
+  static const giftCardPath = ":${RouteParam.giftCardId}";
+
   // —— 会员（挂在登记模块下）——
 
   /// 会员查询：`…/members/:memberType`（funjump / school），下挂会员详情 `:memberId`。
@@ -147,6 +151,7 @@ abstract final class RouteParam {
   static const bookingId = "bookingId";
   static const participationId = "participationId";
   static const equipmentId = "equipmentId";
+  static const giftCardId = "giftCardId";
   static const memberType = "memberType";
   static const memberId = "memberId";
   static const applicationId = "applicationId";

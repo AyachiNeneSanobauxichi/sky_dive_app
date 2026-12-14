@@ -5,6 +5,7 @@ import "package:sky_dive/app/router/route_name.dart";
 import "package:sky_dive/features/auth/index.dart";
 import "package:sky_dive/features/equipment/index.dart";
 import "package:sky_dive/features/flights/index.dart";
+import "package:sky_dive/features/gift_cards/index.dart";
 import "package:sky_dive/features/home/index.dart";
 import "package:sky_dive/features/members/index.dart";
 import "package:sky_dive/features/no_fly/index.dart";
@@ -30,6 +31,7 @@ Widget moduleScreen(AppModule module) => switch (module) {
   AppModule.parachutePacks => const GearListScreen(),
   AppModule.statistics => const StatisticsScreen(),
   AppModule.noFly => const NoFlyScreen(),
+  AppModule.giftCards => const GiftCardsScreen(),
   AppModule.profile => const ProfileScreen(),
   _ => ModulePendingView(module: module),
 };
@@ -76,6 +78,18 @@ List<RouteBase> moduleChildRoutes(AppModule module) => switch (module) {
     GoRoute(
       path: RoutePath.statsUnifySegment,
       builder: (context, state) => const SyncPreviewScreen(),
+    ),
+  ],
+  AppModule.giftCards => <RouteBase>[
+    GoRoute(
+      path: RoutePath.giftNewSegment,
+      builder: (context, state) => const GiftCardEditorScreen(),
+    ),
+    GoRoute(
+      path: RoutePath.giftCardPath,
+      builder: (context, state) => GiftCardEditorScreen(
+        cardId: state.pathParameters[RouteParam.giftCardId],
+      ),
     ),
   ],
   _ => const <RouteBase>[],
