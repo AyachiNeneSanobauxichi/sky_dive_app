@@ -11,6 +11,7 @@ import "package:sky_dive/features/gift_cards/index.dart";
 import "package:sky_dive/features/home/index.dart";
 import "package:sky_dive/features/members/index.dart";
 import "package:sky_dive/features/no_fly/index.dart";
+import "package:sky_dive/features/option_settings/index.dart";
 import "package:sky_dive/features/overview/index.dart";
 import "package:sky_dive/features/pending_items/index.dart";
 import "package:sky_dive/features/profile/index.dart";
@@ -39,6 +40,7 @@ Widget moduleScreen(AppModule module) => switch (module) {
   AppModule.pendingItems => const PendingItemsScreen(),
   AppModule.communication => const CommunicationScreen(),
   AppModule.notifications => const WebsiteScreen(),
+  AppModule.optionSettings => const OptionSettingsScreen(),
   AppModule.giftCards => const GiftCardsScreen(),
   AppModule.profile => const ProfileScreen(),
   _ => ModulePendingView(module: module),
@@ -100,6 +102,42 @@ List<RouteBase> moduleChildRoutes(AppModule module) => switch (module) {
       path: RoutePath.mailPath,
       builder: (context, state) =>
           MailDetailScreen(mailId: state.pathParameters[RouteParam.mailId]!),
+    ),
+  ],
+  AppModule.optionSettings => <RouteBase>[
+    GoRoute(
+      path: RoutePath.dropZonesSegment,
+      builder: (context, state) =>
+          const ManagedOptionsScreen(kind: OptionKind.locations),
+    ),
+    GoRoute(
+      path: RoutePath.aircraftSegment,
+      builder: (context, state) =>
+          const ManagedOptionsScreen(kind: OptionKind.aircraft),
+    ),
+    GoRoute(
+      path: RoutePath.productsSegment,
+      builder: (context, state) => const ProductsScreen(),
+    ),
+    GoRoute(
+      path: RoutePath.documentsSegment,
+      builder: (context, state) => const DocumentsScreen(),
+      routes: <RouteBase>[
+        GoRoute(
+          path: RoutePath.documentPath,
+          builder: (context, state) => DocumentEditorScreen(
+            locale:
+                DocumentLocale.fromCode(
+                  state.pathParameters[RouteParam.documentLocale],
+                ) ??
+                DocumentLocale.english,
+          ),
+        ),
+      ],
+    ),
+    GoRoute(
+      path: RoutePath.identitiesSegment,
+      builder: (context, state) => const IdentitiesScreen(),
     ),
   ],
   AppModule.notifications => <RouteBase>[

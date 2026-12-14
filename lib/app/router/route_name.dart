@@ -133,6 +133,16 @@ abstract final class RoutePath {
   static const maintenanceNewSegment = "new";
   static const maintenancePath = ":${RouteParam.maintenanceId}";
 
+  /// 选项设置：`drop-zones`、`aircraft`、`products`、`documents/:documentLocale`、
+  /// `identities`、`accounts`（各编辑页以全屏对话框打开，不占路由）。
+  static const dropZonesSegment = "drop-zones";
+  static const aircraftSegment = "aircraft";
+  static const productsSegment = "products";
+  static const documentsSegment = "documents";
+  static const documentPath = ":${RouteParam.documentLocale}";
+  static const identitiesSegment = "identities";
+  static const accountsSegment = "accounts";
+
   // —— 会员（挂在登记模块下）——
 
   /// 会员查询：`…/members/:memberType`（funjump / school），下挂会员详情 `:memberId`。
@@ -174,6 +184,7 @@ abstract final class RouteParam {
   static const noticeId = "noticeId";
   static const eventId = "eventId";
   static const maintenanceId = "maintenanceId";
+  static const documentLocale = "documentLocale";
   static const memberType = "memberType";
   static const memberId = "memberId";
   static const applicationId = "applicationId";
