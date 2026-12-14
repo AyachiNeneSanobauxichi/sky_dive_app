@@ -16,6 +16,7 @@ class AuthRemoteDataSource {
   static const String _profile = "management/profile";
   static const String _rules = "management/rules";
   static const String _password = "management/profile/password";
+  static const String _statisticsMode = "management/statistics/mode";
 
   Future<Map<String, dynamic>> login(LoginRequestDto body) =>
       _client.post<Map<String, dynamic>>(_login, data: body.toJson());
@@ -32,6 +33,10 @@ class AuthRemoteDataSource {
   Future<void> logout() async {
     await _client.post<dynamic>(_logout, data: const <String, dynamic>{});
   }
+
+  /// 本人的统计口径与管理模式。
+  Future<Map<String, dynamic>> statisticsMode() =>
+      _client.get<Map<String, dynamic>>(_statisticsMode);
 
   /// 本人改密。成功后 BB 吊销该账号**全部**会话，调用方必须随即本地登出。
   Future<void> changePassword(PasswordChangeRequestDto body) async {

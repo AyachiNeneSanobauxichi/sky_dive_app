@@ -43,6 +43,12 @@ class AuthRepository {
   /// 登出：请求服务端吊销当前会话。失败**不阻塞**本地登出（由 controller 兜底）。
   Future<void> logout() => _guard(_source.logout);
 
+  /// 本人的统计口径与管理模式（决定删除种类）。
+  Future<OperatorMode> operatorMode() => _guard(
+    () async =>
+        OperatorModeDto.fromJson(await _source.statisticsMode()).toEntity(),
+  );
+
   /// 本人改密。
   Future<void> changePassword({
     required String currentPassword,

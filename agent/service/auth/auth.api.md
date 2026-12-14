@@ -198,3 +198,22 @@ interface UserInfo {
 - `GET <origin>/`，`Authorization: Basic …` → `Set-Cookie: skyworks_test_access=…; Secure; HttpOnly; Path=/; Max-Age|Expires`。
 - 只保存 Cookie 值与过期时间；之后仅向该源的请求附带 `Cookie`。
 - 带 `WWW-Authenticate: Basic` 的 401 是门禁挑战，**不是**会话失效。
+
+## v4
+
+### 本人管理模式
+
+`GET management/statistics/mode` → `{ corrected: boolean; managementEnabled: boolean; managementAvailable: boolean }`
+
+- 登录后与下拉刷新时读取；`corrected` 变化时各业务列表重取（统计口径）。
+
+### 删除 Mutation（各业务通用）
+
+body `{ requestId; revision; physical: boolean; deletionFlag: 4 | 5 | null }`
+
+- 普通方式（对齐 CC `ServiceDeleteSwipeModifier`）：
+  - standard：管理模式开 → 5（删除）；否则有身份 → 4（取消）；
+  - location：超管且管理模式开 → 物理删除；
+  - flight / cancellation：管理员 / 超管 / `employee` 身份才可，管理模式开 → 5，否则 4。
+- 物理删除：仅 flight 范围、`corrected && managementEnabled` 且超级管理员。
+- 模式没读到前不提供任何删除方式。
