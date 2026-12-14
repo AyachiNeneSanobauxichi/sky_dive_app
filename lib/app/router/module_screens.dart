@@ -4,6 +4,7 @@ import "package:go_router/go_router.dart";
 import "package:sky_dive/app/router/route_name.dart";
 import "package:sky_dive/features/attendance/index.dart";
 import "package:sky_dive/features/auth/index.dart";
+import "package:sky_dive/features/communication/index.dart";
 import "package:sky_dive/features/equipment/index.dart";
 import "package:sky_dive/features/flights/index.dart";
 import "package:sky_dive/features/gift_cards/index.dart";
@@ -35,6 +36,7 @@ Widget moduleScreen(AppModule module) => switch (module) {
   AppModule.noFly => const NoFlyScreen(),
   AppModule.attendance => const AttendanceScreen(),
   AppModule.pendingItems => const PendingItemsScreen(),
+  AppModule.communication => const CommunicationScreen(),
   AppModule.giftCards => const GiftCardsScreen(),
   AppModule.profile => const ProfileScreen(),
   _ => ModulePendingView(module: module),
