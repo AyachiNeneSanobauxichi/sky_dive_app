@@ -3,10 +3,10 @@ import "dart:typed_data";
 import "package:flutter/material.dart";
 import "package:printing/printing.dart";
 
-/// 全屏查看文件：图片可缩放；PDF 用系统打印预览（自带分享 / 打印）。
+/// 全屏查看文件（附件、证据、打印预览）：图片可缩放；PDF 用系统打印预览（自带分享 / 打印）。
 ///
 /// 对齐 CC 的 QuickLook / 打印面板。只在内存里展示，不落临时文件。
-Future<void> showDocumentViewer(
+Future<void> showSkyDocumentViewer(
   BuildContext context, {
   required String title,
   required Uint8List bytes,

@@ -1,6 +1,6 @@
 import "package:flutter/widgets.dart";
 import "package:sky_dive/features/members/domain/index.dart";
-import "package:sky_dive/features/members/widgets/document_viewer.dart";
+import "package:sky_dive/shared/widgets/index.dart";
 import "package:sky_dive/features/registration/data/index.dart";
 import "package:sky_dive/l10n/app_localizations.dart";
 import "package:sky_dive/shared/utils/index.dart";
@@ -36,7 +36,7 @@ Future<void> printEvaluations(
   }
   final bytes = await ConsentPdfBuilder.text(body.toString());
   if (!context.mounted) return;
-  await showDocumentViewer(
+  await showSkyDocumentViewer(
     context,
     title: l10n.schoolEvaluations,
     bytes: bytes,

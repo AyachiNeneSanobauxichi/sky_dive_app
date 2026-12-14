@@ -61,7 +61,7 @@ class _MemberApplicationScreenState
         memberFileProvider(widget.memberId, widget.applicationId, file).future,
       );
       if (!mounted) return;
-      await showDocumentViewer(
+      await showSkyDocumentViewer(
         context,
         title: file.fileName,
         bytes: bytes,

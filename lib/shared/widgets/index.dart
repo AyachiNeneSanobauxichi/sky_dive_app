@@ -3,6 +3,7 @@ export "button/sky_button.dart";
 export "checkbox/sky_checkbox.dart";
 export "checkbox/sky_checkbox_form_field.dart";
 export "dialog/sky_discard_dialog.dart";
+export "dialog/sky_document_viewer.dart";
 export "input/sky_dismiss_keyboard.dart";
 export "input/sky_otp_field.dart";
 export "settings/sky_choice_sheet.dart";
