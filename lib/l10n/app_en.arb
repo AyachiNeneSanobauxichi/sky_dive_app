@@ -1085,5 +1085,20 @@
         "type": "int"
       }
     }
-  }
+  },
+  "attendanceCheckIn": "Check in today",
+  "attendanceCheckedIn": "Checked in today",
+  "attendancePlannedDays": "Planned attendance days",
+  "attendanceFutureOnlyHint": "Plans can be submitted or cancelled for today and future dates. Check in today records actual attendance. Personal access covers the previous, current and next month, with past work history.",
+  "attendanceSubmit": "Submit planned attendance",
+  "attendanceSubmitted": "Planned attendance submitted",
+  "attendancePeopleForDay": "Attendance on this date",
+  "attendancePlanned": "Planned attendance",
+  "attendanceActualRecorded": "Attendance confirmed",
+  "attendanceNobody": "No attendance on this date",
+  "attendanceTodayRecords": "Work records",
+  "attendanceRecordPerson": "Person",
+  "attendanceActual": "Actual attendance",
+  "attendanceQuantity": "Quantity",
+  "attendanceRecordEmpty": "No work records for this day"
 }

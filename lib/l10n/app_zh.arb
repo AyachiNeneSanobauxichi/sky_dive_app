@@ -794,5 +794,20 @@
   "giftDeduction": "本单抵扣",
   "giftSaved": "礼品券已保存",
   "giftDeleted": "礼品券已删除",
-  "giftCreated": "已生成 {count} 张礼品券"
+  "giftCreated": "已生成 {count} 张礼品券",
+  "attendanceCheckIn": "今日出勤",
+  "attendanceCheckedIn": "今日已出勤",
+  "attendancePlannedDays": "预计出勤天数",
+  "attendanceFutureOnlyHint": "预计出勤只能申报或取消今天及未来日期；今日出勤为实际打卡。个人可查看上月、本月和下月，过去日期可查询工作记录。",
+  "attendanceSubmit": "提交预计出勤",
+  "attendanceSubmitted": "预计出勤已提交",
+  "attendancePeopleForDay": "当日出勤人员",
+  "attendancePlanned": "计划出勤",
+  "attendanceActualRecorded": "已实际出勤",
+  "attendanceNobody": "当天暂无出勤人员",
+  "attendanceTodayRecords": "工作记录",
+  "attendanceRecordPerson": "人员",
+  "attendanceActual": "实际出勤",
+  "attendanceQuantity": "数量",
+  "attendanceRecordEmpty": "当日暂无工作记录"
 }

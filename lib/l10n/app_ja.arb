@@ -794,5 +794,20 @@
   "giftDeduction": "今回の割引額",
   "giftSaved": "ギフト券を保存しました",
   "giftDeleted": "ギフト券を削除しました",
-  "giftCreated": "ギフト券を{count}枚作成しました"
+  "giftCreated": "ギフト券を{count}枚作成しました",
+  "attendanceCheckIn": "本日の出勤打刻",
+  "attendanceCheckedIn": "本日は出勤打刻済み",
+  "attendancePlannedDays": "出勤予定日数",
+  "attendanceFutureOnlyHint": "出勤予定は本日以降のみ申告・取消できます。本日の出勤は実際の打刻です。個人は前月・当月・翌月を表示し、過去の業務記録を確認できます。",
+  "attendanceSubmit": "出勤予定を提出",
+  "attendanceSubmitted": "出勤予定を提出しました",
+  "attendancePeopleForDay": "当日の出勤者",
+  "attendancePlanned": "出勤予定",
+  "attendanceActualRecorded": "出勤打刻済み",
+  "attendanceNobody": "当日の出勤者はいません",
+  "attendanceTodayRecords": "業務記録",
+  "attendanceRecordPerson": "対象者",
+  "attendanceActual": "実際の出勤",
+  "attendanceQuantity": "数量",
+  "attendanceRecordEmpty": "この日の業務記録はありません"
 }
