@@ -51,7 +51,7 @@ final class DockControllerProvider
   DockController create() => DockController();
 }
 
-String _$dockControllerHash() => r'4959cc3fbf8dc63714e926f2b1d5fce25f4892cf';
+String _$dockControllerHash() => r'6773c914e633d0e04b5e4c2b1f3bf8a9a238c713';
 
 /// 当前账号的底栏布局。未登录时为 null。
 ///

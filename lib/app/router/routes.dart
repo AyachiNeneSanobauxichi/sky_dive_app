@@ -56,7 +56,7 @@ final List<RouteBase> appRoutes = <RouteBase>[
                   ModuleGate(module: module, child: moduleScreen(module)),
               routes: module == AppModule.profile
                   ? _profileRoutes
-                  : const <RouteBase>[],
+                  : moduleChildRoutes(module),
             ),
           ],
         ),
@@ -65,18 +65,19 @@ final List<RouteBase> appRoutes = <RouteBase>[
 ];
 
 /// 「我的」下的子页面。挂在 profile 分支里：底栏保持可见，返回回到「我的」。
+///
+/// 「其他业务」里的每个模块各一条静态路由，并挂上该模块自己的子页面——
+/// 和底栏分支下挂的是同一份（[moduleChildRoutes]），两处进入的体验一致。
 final List<RouteBase> _profileRoutes = <RouteBase>[
-  GoRoute(
-    name: RouteName.profileModule,
-    path: RoutePath.profileModuleSegment,
-    builder: (context, state) {
-      // 路径段认不出来时守卫已经重定向走了，这里的兜底只为类型完整。
-      final module =
-          moduleFromPathSegment(state.pathParameters[RouteParam.module]) ??
-          AppModule.profile;
-      return ModulePage(module: module, child: moduleScreen(module));
-    },
-  ),
+  for (final module in shellModules)
+    if (module != AppModule.profile)
+      GoRoute(
+        name: RouteName.profileModule(module),
+        path: RoutePath.profileModuleSegment(module),
+        builder: (context, state) =>
+            ModulePage(module: module, child: moduleScreen(module)),
+        routes: moduleChildRoutes(module),
+      ),
   GoRoute(
     name: RouteName.dockSettings,
     path: RoutePath.dockSettingsSegment,

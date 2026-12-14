@@ -134,12 +134,8 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                   SkyOptionTile(
                     icon: module.icon,
                     label: module.label(l10n),
-                    onTap: () => context.pushNamed(
-                      RouteName.profileModule,
-                      pathParameters: <String, String>{
-                        RouteParam.module: module.pathSegment,
-                      },
-                    ),
+                    onTap: () =>
+                        context.pushNamed(RouteName.profileModule(module)),
                   ),
                 SkyOptionTile(
                   icon: LucideIcons.layoutGrid,

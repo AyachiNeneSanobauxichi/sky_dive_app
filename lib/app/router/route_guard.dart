@@ -50,11 +50,17 @@ String? guardRedirect({
       );
       if (root == null || !layout.modules.contains(root)) return landing;
 
-      // `/profile/modules/:module`
-      final opened = state.pathParameters[RouteParam.module];
-      if (opened != null) {
-        final module = moduleFromPathSegment(opened);
-        if (module == null || !session.canOpen(module)) {
+      // `/profile/modules/<模块>/…`：「其他业务」打开的模块要有权限。
+      // 认不出的段（拼错的深链接）同样回「我的」，不落到路由错误页。
+      final opensModule =
+          root == AppModule.profile &&
+          segments.length > 2 &&
+          segments[1] == RoutePath.profileModulesPrefix;
+      if (opensModule) {
+        final module = moduleFromPathSegment(segments[2]);
+        if (module == null ||
+            module == AppModule.profile ||
+            !session.canOpen(module)) {
           return RoutePath.module(AppModule.profile);
         }
       }
