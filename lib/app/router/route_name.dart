@@ -97,6 +97,19 @@ abstract final class RoutePath {
   static const participationEditSegment = "edit";
   static const consentSegment = "consent";
   static const paymentSegment = "payment";
+
+  // —— 装备模块的子路由 ——
+
+  /// 叠伞提交：`/main-parachutes/packing/:equipmentId`。
+  static const packingSegment = "packing";
+  static const packingPath = "$packingSegment/:${RouteParam.equipmentId}";
+
+  /// 伞具：`/parachute-packs/gear/new`、`/parachute-packs/gear/:equipmentId`。
+  /// `new` 必须排在 `:equipmentId` 前面。
+  static const gearSegment = "gear";
+  static const gearNewSegment = "new";
+  static const gearNewPath = "$gearSegment/$gearNewSegment";
+  static const gearPath = "$gearSegment/:${RouteParam.equipmentId}";
 }
 
 /// 路径参数名。和路径常量一样集中定义，避免声明方与解析方各写一个字符串写错。
@@ -105,6 +118,7 @@ abstract final class RouteParam {
   static const loadId = "loadId";
   static const bookingId = "bookingId";
   static const participationId = "participationId";
+  static const equipmentId = "equipmentId";
 }
 
 /// 查询参数名。

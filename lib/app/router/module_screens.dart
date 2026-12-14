@@ -2,6 +2,7 @@ import "package:flutter/widgets.dart";
 import "package:go_router/go_router.dart";
 import "package:sky_dive/app/router/route_name.dart";
 import "package:sky_dive/features/auth/index.dart";
+import "package:sky_dive/features/equipment/index.dart";
 import "package:sky_dive/features/flights/index.dart";
 import "package:sky_dive/features/home/index.dart";
 import "package:sky_dive/features/overview/index.dart";
@@ -21,6 +22,8 @@ Widget moduleScreen(AppModule module) => switch (module) {
   AppModule.reservations => const ReservationsScreen(),
   AppModule.flights => const FlightsScreen(),
   AppModule.registration => const RegistrationScannerScreen(),
+  AppModule.mainParachutes => const MainParachutesScreen(),
+  AppModule.parachutePacks => const GearListScreen(),
   AppModule.profile => const ProfileScreen(),
   _ => ModulePendingView(module: module),
 };
@@ -31,6 +34,24 @@ List<RouteBase> moduleChildRoutes(AppModule module) => switch (module) {
   AppModule.reservations => _reservationRoutes,
   AppModule.flights => _flightRoutes,
   AppModule.registration => <RouteBase>[_participationRoute()],
+  AppModule.mainParachutes => <RouteBase>[
+    GoRoute(
+      path: RoutePath.packingPath,
+      builder: (context, state) =>
+          PackingScreen(equipmentId: _equipmentId(state)),
+    ),
+  ],
+  AppModule.parachutePacks => <RouteBase>[
+    GoRoute(
+      path: RoutePath.gearNewPath,
+      builder: (context, state) => const GearEditorScreen(),
+    ),
+    GoRoute(
+      path: RoutePath.gearPath,
+      builder: (context, state) =>
+          GearEditorScreen(equipmentId: _equipmentId(state)),
+    ),
+  ],
   _ => const <RouteBase>[],
 };
 
@@ -151,6 +172,9 @@ GoRoute _participationRoute() => GoRoute(
 
 String _participationId(GoRouterState state) =>
     state.pathParameters[RouteParam.participationId]!;
+
+String _equipmentId(GoRouterState state) =>
+    state.pathParameters[RouteParam.equipmentId]!;
 
 String _bookingId(GoRouterState state) =>
     state.pathParameters[RouteParam.bookingId]!;
