@@ -122,8 +122,9 @@ abstract final class RoutePath {
   static const memberSegment = "member";
   static const memberScanPath = "$memberSegment/:${RouteParam.memberId}";
 
-  /// 会员详情下的子页：资格与当天健康、前台缴费、申请详情、学习评价（新增 / 详情）。
+  /// 会员详情下的子页：资格与当天健康、禁飞、前台缴费、申请详情、学习评价（新增 / 详情）。
   static const eligibilitySegment = "eligibility";
+  static const noFlySegment = "no-fly";
   static const memberPaymentSegment = "payment";
   static const applicationsSegment = "applications";
   static const applicationPath =

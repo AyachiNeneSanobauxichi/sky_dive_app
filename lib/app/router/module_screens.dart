@@ -1,4 +1,5 @@
 import "package:flutter/widgets.dart";
+import "package:flutter_riverpod/flutter_riverpod.dart";
 import "package:go_router/go_router.dart";
 import "package:sky_dive/app/router/route_name.dart";
 import "package:sky_dive/features/auth/index.dart";
@@ -6,6 +7,7 @@ import "package:sky_dive/features/equipment/index.dart";
 import "package:sky_dive/features/flights/index.dart";
 import "package:sky_dive/features/home/index.dart";
 import "package:sky_dive/features/members/index.dart";
+import "package:sky_dive/features/no_fly/index.dart";
 import "package:sky_dive/features/overview/index.dart";
 import "package:sky_dive/features/profile/index.dart";
 import "package:sky_dive/features/registration/index.dart";
@@ -27,6 +29,7 @@ Widget moduleScreen(AppModule module) => switch (module) {
   AppModule.mainParachutes => const MainParachutesScreen(),
   AppModule.parachutePacks => const GearListScreen(),
   AppModule.statistics => const StatisticsScreen(),
+  AppModule.noFly => const NoFlyScreen(),
   AppModule.profile => const ProfileScreen(),
   _ => ModulePendingView(module: module),
 };
@@ -193,7 +196,7 @@ GoRoute _participationRoute() => GoRoute(
   ],
 );
 
-/// 会员详情（下挂资格、缴费、申请详情、学习评价）。会员列表与扫码直达各挂一份。
+/// 会员详情（下挂资格、禁飞、缴费、申请详情、学习评价）。会员列表与扫码直达各挂一份。
 /// 学习评价的 `new` 必须排在 `:evaluationId` 前面。
 GoRoute _memberRoute(String path) => GoRoute(
   path: path,
@@ -205,6 +208,10 @@ GoRoute _memberRoute(String path) => GoRoute(
         memberId: _memberId(state),
         admit: state.uri.queryParameters[RouteQuery.admit] == "true",
       ),
+    ),
+    GoRoute(
+      path: RoutePath.noFlySegment,
+      builder: (context, state) => _MemberNoFly(memberId: _memberId(state)),
     ),
     GoRoute(
       path: RoutePath.memberPaymentSegment,
@@ -239,6 +246,27 @@ GoRoute _memberRoute(String path) => GoRoute(
     ),
   ],
 );
+
+/// 会员详情进入的禁飞：姓名与设施使用号取自会员资格接口（BB 没有按 id 查会员）。
+class _MemberNoFly extends ConsumerWidget {
+  const _MemberNoFly({required this.memberId});
+
+  final String memberId;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final eligibility = ref
+        .watch(memberEligibilityControllerProvider(memberId))
+        .value;
+    return NoFlyMemberScreen(
+      person: NoFlyPerson(
+        memberId: memberId,
+        loginNo: eligibility?.loginNo ?? "",
+        name: eligibility?.name ?? "",
+      ),
+    );
+  }
+}
 
 String _memberId(GoRouterState state) =>
     state.pathParameters[RouteParam.memberId]!;

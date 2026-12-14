@@ -6,6 +6,7 @@ import "package:skeletonizer/skeletonizer.dart";
 import "package:sky_dive/app/router/route_location.dart";
 import "package:sky_dive/app/router/route_name.dart";
 import "package:sky_dive/core/theme/index.dart";
+import "package:sky_dive/features/auth/index.dart";
 import "package:sky_dive/features/members/controllers/index.dart";
 import "package:sky_dive/features/members/widgets/index.dart";
 import "package:sky_dive/features/reservations/widgets/index.dart";
@@ -14,7 +15,7 @@ import "package:sky_dive/shared/utils/index.dart";
 import "package:sky_dive/shared/widgets/index.dart";
 
 /// 会员详情（对齐 CC `RemoteMemberDetailView`）：姓名与设施使用号、资格与当天健康、
-/// 学习评价入口、已成立权益、本次申请与审核、前台缴费、申请历史。
+/// 禁飞与学习评价入口、已成立权益、本次申请与审核、前台缴费、申请历史。
 class MemberDetailScreen extends ConsumerWidget {
   const MemberDetailScreen({super.key, required this.memberId});
 
@@ -29,6 +30,11 @@ class MemberDetailScreen extends ConsumerWidget {
         .watch(memberEligibilityControllerProvider(memberId))
         .value;
     final overview = state.value;
+    final canNoFly = ref.watch(
+      authControllerProvider.select(
+        (s) => s.value?.sessionOrNull?.allows(_noFlyModule, _useOp) ?? false,
+      ),
+    );
     void open(List<String> segments) =>
         context.push(context.childLocation(segments));
 
@@ -100,6 +106,12 @@ class MemberDetailScreen extends ConsumerWidget {
                   label: l10n.memberEligibility,
                   onTap: () => open(<String>[RoutePath.eligibilitySegment]),
                 ),
+                if (canNoFly)
+                  SkyOptionTile(
+                    icon: LucideIcons.shieldBan,
+                    label: l10n.moduleNoFly,
+                    onTap: () => open(<String>[RoutePath.noFlySegment]),
+                  ),
                 // 学习历史不因学员转为独立跳伞员而隐藏。
                 SkyOptionTile(
                   icon: LucideIcons.notebookPen,
@@ -179,3 +191,6 @@ class MemberDetailScreen extends ConsumerWidget {
 }
 
 const int _skeletonRows = 8;
+
+const String _noFlyModule = "noFly";
+const String _useOp = "use";

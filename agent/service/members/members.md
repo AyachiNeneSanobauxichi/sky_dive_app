@@ -15,4 +15,4 @@
   - 详情（`…/evaluations/:evaluationId`）：可单条打印。
   - 添加（`…/evaluations/new`）：只列本人担任教练、学员参加且已完成的航班（默认第一班，选航班带出科目）；科目 / 结果 ≤160、学时 0–1440 分钟、评价 ≤6000；保存后永久保留。
 
-TODO：会员禁飞入口随第四期禁飞模块接入。
+会员服务中「禁飞」（需 `noFly.use`）进入单人禁飞页，见 `agent/service/no_fly/no_fly.md`。
