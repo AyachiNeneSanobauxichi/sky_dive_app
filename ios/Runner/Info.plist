@@ -45,6 +45,8 @@
 	<true/>
 	<key>UIApplicationSupportsIndirectInputEvents</key>
 	<true/>
+	<key>NSCameraUsageDescription</key>
+	<string>用于扫描登记二维码、拍摄顾客证件照片。</string>
 	<key>NSFaceIDUsageDescription</key>
 	<string>使用 Face ID 快速登录业务账号。</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
