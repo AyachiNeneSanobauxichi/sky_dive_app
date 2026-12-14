@@ -33,6 +33,9 @@ abstract class StaffIdentityRule with _$StaffIdentityRule {
     /// 是否可登机（教练、摄像、飞行员…）/ 是否地勤。
     required bool boarding,
     required bool ground,
+
+    /// 身份设置的版本号（改名 / 删除时回传，防止覆盖他人修改）。
+    @Default(0) int revision,
   }) = _StaffIdentityRule;
 }
 

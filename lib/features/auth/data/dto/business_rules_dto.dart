@@ -41,6 +41,7 @@ abstract class StaffIdentityRuleDto with _$StaffIdentityRuleDto {
     @Default(<String, String>{}) Map<String, String> labels,
     @Default(false) bool boarding,
     @Default(false) bool ground,
+    @Default(0) int revision,
   }) = _StaffIdentityRuleDto;
 
   factory StaffIdentityRuleDto.fromJson(Map<String, dynamic> json) =>
@@ -51,6 +52,7 @@ abstract class StaffIdentityRuleDto with _$StaffIdentityRuleDto {
     labels: labels,
     boarding: boarding,
     ground: ground,
+    revision: revision,
   );
 }
 

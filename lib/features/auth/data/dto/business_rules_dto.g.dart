@@ -47,6 +47,7 @@ _StaffIdentityRuleDto _$StaffIdentityRuleDtoFromJson(
       const <String, String>{},
   boarding: json['boarding'] as bool? ?? false,
   ground: json['ground'] as bool? ?? false,
+  revision: (json['revision'] as num?)?.toInt() ?? 0,
 );
 
 Map<String, dynamic> _$StaffIdentityRuleDtoToJson(
@@ -56,6 +57,7 @@ Map<String, dynamic> _$StaffIdentityRuleDtoToJson(
   'labels': instance.labels,
   'boarding': instance.boarding,
   'ground': instance.ground,
+  'revision': instance.revision,
 };
 
 _ModuleRuleDto _$ModuleRuleDtoFromJson(Map<String, dynamic> json) =>

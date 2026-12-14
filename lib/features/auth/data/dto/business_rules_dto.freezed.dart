@@ -302,7 +302,7 @@ as bool,
 /// @nodoc
 mixin _$StaffIdentityRuleDto {
 
- String get code; Map<String, String> get labels; bool get boarding; bool get ground;
+ String get code; Map<String, String> get labels; bool get boarding; bool get ground; int get revision;
 /// Create a copy of StaffIdentityRuleDto
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -315,16 +315,16 @@ $StaffIdentityRuleDtoCopyWith<StaffIdentityRuleDto> get copyWith => _$StaffIdent
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is StaffIdentityRuleDto&&(identical(other.code, code) || other.code == code)&&const DeepCollectionEquality().equals(other.labels, labels)&&(identical(other.boarding, boarding) || other.boarding == boarding)&&(identical(other.ground, ground) || other.ground == ground));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is StaffIdentityRuleDto&&(identical(other.code, code) || other.code == code)&&const DeepCollectionEquality().equals(other.labels, labels)&&(identical(other.boarding, boarding) || other.boarding == boarding)&&(identical(other.ground, ground) || other.ground == ground)&&(identical(other.revision, revision) || other.revision == revision));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,code,const DeepCollectionEquality().hash(labels),boarding,ground);
+int get hashCode => Object.hash(runtimeType,code,const DeepCollectionEquality().hash(labels),boarding,ground,revision);
 
 @override
 String toString() {
-  return 'StaffIdentityRuleDto(code: $code, labels: $labels, boarding: $boarding, ground: $ground)';
+  return 'StaffIdentityRuleDto(code: $code, labels: $labels, boarding: $boarding, ground: $ground, revision: $revision)';
 }
 
 
@@ -335,7 +335,7 @@ abstract mixin class $StaffIdentityRuleDtoCopyWith<$Res>  {
   factory $StaffIdentityRuleDtoCopyWith(StaffIdentityRuleDto value, $Res Function(StaffIdentityRuleDto) _then) = _$StaffIdentityRuleDtoCopyWithImpl;
 @useResult
 $Res call({
- String code, Map<String, String> labels, bool boarding, bool ground
+ String code, Map<String, String> labels, bool boarding, bool ground, int revision
 });
 
 
@@ -352,13 +352,14 @@ class _$StaffIdentityRuleDtoCopyWithImpl<$Res>
 
 /// Create a copy of StaffIdentityRuleDto
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? code = null,Object? labels = null,Object? boarding = null,Object? ground = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? code = null,Object? labels = null,Object? boarding = null,Object? ground = null,Object? revision = null,}) {
   return _then(_self.copyWith(
 code: null == code ? _self.code : code // ignore: cast_nullable_to_non_nullable
 as String,labels: null == labels ? _self.labels : labels // ignore: cast_nullable_to_non_nullable
 as Map<String, String>,boarding: null == boarding ? _self.boarding : boarding // ignore: cast_nullable_to_non_nullable
 as bool,ground: null == ground ? _self.ground : ground // ignore: cast_nullable_to_non_nullable
-as bool,
+as bool,revision: null == revision ? _self.revision : revision // ignore: cast_nullable_to_non_nullable
+as int,
   ));
 }
 
@@ -443,10 +444,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String code,  Map<String, String> labels,  bool boarding,  bool ground)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String code,  Map<String, String> labels,  bool boarding,  bool ground,  int revision)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _StaffIdentityRuleDto() when $default != null:
-return $default(_that.code,_that.labels,_that.boarding,_that.ground);case _:
+return $default(_that.code,_that.labels,_that.boarding,_that.ground,_that.revision);case _:
   return orElse();
 
 }
@@ -464,10 +465,10 @@ return $default(_that.code,_that.labels,_that.boarding,_that.ground);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String code,  Map<String, String> labels,  bool boarding,  bool ground)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String code,  Map<String, String> labels,  bool boarding,  bool ground,  int revision)  $default,) {final _that = this;
 switch (_that) {
 case _StaffIdentityRuleDto():
-return $default(_that.code,_that.labels,_that.boarding,_that.ground);case _:
+return $default(_that.code,_that.labels,_that.boarding,_that.ground,_that.revision);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -484,10 +485,10 @@ return $default(_that.code,_that.labels,_that.boarding,_that.ground);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String code,  Map<String, String> labels,  bool boarding,  bool ground)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String code,  Map<String, String> labels,  bool boarding,  bool ground,  int revision)?  $default,) {final _that = this;
 switch (_that) {
 case _StaffIdentityRuleDto() when $default != null:
-return $default(_that.code,_that.labels,_that.boarding,_that.ground);case _:
+return $default(_that.code,_that.labels,_that.boarding,_that.ground,_that.revision);case _:
   return null;
 
 }
@@ -499,7 +500,7 @@ return $default(_that.code,_that.labels,_that.boarding,_that.ground);case _:
 @JsonSerializable()
 
 class _StaffIdentityRuleDto extends StaffIdentityRuleDto {
-  const _StaffIdentityRuleDto({required this.code, final  Map<String, String> labels = const <String, String>{}, this.boarding = false, this.ground = false}): _labels = labels,super._();
+  const _StaffIdentityRuleDto({required this.code, final  Map<String, String> labels = const <String, String>{}, this.boarding = false, this.ground = false, this.revision = 0}): _labels = labels,super._();
   factory _StaffIdentityRuleDto.fromJson(Map<String, dynamic> json) => _$StaffIdentityRuleDtoFromJson(json);
 
 @override final  String code;
@@ -512,6 +513,7 @@ class _StaffIdentityRuleDto extends StaffIdentityRuleDto {
 
 @override@JsonKey() final  bool boarding;
 @override@JsonKey() final  bool ground;
+@override@JsonKey() final  int revision;
 
 /// Create a copy of StaffIdentityRuleDto
 /// with the given fields replaced by the non-null parameter values.
@@ -526,16 +528,16 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _StaffIdentityRuleDto&&(identical(other.code, code) || other.code == code)&&const DeepCollectionEquality().equals(other._labels, _labels)&&(identical(other.boarding, boarding) || other.boarding == boarding)&&(identical(other.ground, ground) || other.ground == ground));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _StaffIdentityRuleDto&&(identical(other.code, code) || other.code == code)&&const DeepCollectionEquality().equals(other._labels, _labels)&&(identical(other.boarding, boarding) || other.boarding == boarding)&&(identical(other.ground, ground) || other.ground == ground)&&(identical(other.revision, revision) || other.revision == revision));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,code,const DeepCollectionEquality().hash(_labels),boarding,ground);
+int get hashCode => Object.hash(runtimeType,code,const DeepCollectionEquality().hash(_labels),boarding,ground,revision);
 
 @override
 String toString() {
-  return 'StaffIdentityRuleDto(code: $code, labels: $labels, boarding: $boarding, ground: $ground)';
+  return 'StaffIdentityRuleDto(code: $code, labels: $labels, boarding: $boarding, ground: $ground, revision: $revision)';
 }
 
 
@@ -546,7 +548,7 @@ abstract mixin class _$StaffIdentityRuleDtoCopyWith<$Res> implements $StaffIdent
   factory _$StaffIdentityRuleDtoCopyWith(_StaffIdentityRuleDto value, $Res Function(_StaffIdentityRuleDto) _then) = __$StaffIdentityRuleDtoCopyWithImpl;
 @override @useResult
 $Res call({
- String code, Map<String, String> labels, bool boarding, bool ground
+ String code, Map<String, String> labels, bool boarding, bool ground, int revision
 });
 
 
@@ -563,13 +565,14 @@ class __$StaffIdentityRuleDtoCopyWithImpl<$Res>
 
 /// Create a copy of StaffIdentityRuleDto
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? code = null,Object? labels = null,Object? boarding = null,Object? ground = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? code = null,Object? labels = null,Object? boarding = null,Object? ground = null,Object? revision = null,}) {
   return _then(_StaffIdentityRuleDto(
 code: null == code ? _self.code : code // ignore: cast_nullable_to_non_nullable
 as String,labels: null == labels ? _self._labels : labels // ignore: cast_nullable_to_non_nullable
 as Map<String, String>,boarding: null == boarding ? _self.boarding : boarding // ignore: cast_nullable_to_non_nullable
 as bool,ground: null == ground ? _self.ground : ground // ignore: cast_nullable_to_non_nullable
-as bool,
+as bool,revision: null == revision ? _self.revision : revision // ignore: cast_nullable_to_non_nullable
+as int,
   ));
 }
 
