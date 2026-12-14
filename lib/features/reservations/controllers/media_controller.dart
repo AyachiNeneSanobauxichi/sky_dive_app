@@ -200,3 +200,39 @@ bool canDeliverMedia(MediaState state) {
       active.every((a) => a.state == MediaAssetState.ready) &&
       state.drafts.isEmpty;
 }
+
+/// 航班名单批量发送素材邮件（对齐 CC 名单页「发送素材邮件」）。
+///
+/// 先读所有所选顾客的素材：只要有一位没有素材、有未就绪素材或本机还有草稿，
+/// 整批都不发（返回 false）。都就绪后逐位提交；同一位顾客同一组素材的请求号
+/// 在重试间保持不变，成功后才丢弃。名单页 watch 它以在页面存续期间保留请求号。
+@riverpod
+class MediaBatchDelivery extends _$MediaBatchDelivery {
+  final Map<String, String> _requestIds = <String, String>{};
+
+  @override
+  void build() {}
+
+  Future<bool> send(List<String> bookingIds) async {
+    final repo = ref.read(reservationsRepositoryProvider);
+    final store = ref.read(mediaDraftStoreProvider);
+    final overviews = await Future.wait(bookingIds.map(repo.media));
+    final drafts = await Future.wait(bookingIds.map(store.drafts));
+    final ready = <(String, List<String>)>[];
+    for (var i = 0; i < bookingIds.length; i++) {
+      final state = MediaState(overview: overviews[i], drafts: drafts[i]);
+      if (!canDeliverMedia(state)) return false;
+      ready.add((
+        bookingIds[i],
+        overviews[i].activeAssets.map((a) => a.assetId).toList(),
+      ));
+    }
+    for (final (bookingId, assetIds) in ready) {
+      final key = "$bookingId|${assetIds.join(",")}";
+      final requestId = _requestIds[key] ??= newRequestId();
+      await repo.deliver(bookingId, requestId: requestId, assetIds: assetIds);
+      _requestIds.remove(key);
+    }
+    return true;
+  }
+}

@@ -171,3 +171,78 @@ abstract class _$MediaController extends $AsyncNotifier<MediaState> {
     element.handleCreate(ref, () => build(_$args));
   }
 }
+
+/// 航班名单批量发送素材邮件（对齐 CC 名单页「发送素材邮件」）。
+///
+/// 先读所有所选顾客的素材：只要有一位没有素材、有未就绪素材或本机还有草稿，
+/// 整批都不发（返回 false）。都就绪后逐位提交；同一位顾客同一组素材的请求号
+/// 在重试间保持不变，成功后才丢弃。名单页 watch 它以在页面存续期间保留请求号。
+
+@ProviderFor(MediaBatchDelivery)
+final mediaBatchDeliveryProvider = MediaBatchDeliveryProvider._();
+
+/// 航班名单批量发送素材邮件（对齐 CC 名单页「发送素材邮件」）。
+///
+/// 先读所有所选顾客的素材：只要有一位没有素材、有未就绪素材或本机还有草稿，
+/// 整批都不发（返回 false）。都就绪后逐位提交；同一位顾客同一组素材的请求号
+/// 在重试间保持不变，成功后才丢弃。名单页 watch 它以在页面存续期间保留请求号。
+final class MediaBatchDeliveryProvider
+    extends $NotifierProvider<MediaBatchDelivery, void> {
+  /// 航班名单批量发送素材邮件（对齐 CC 名单页「发送素材邮件」）。
+  ///
+  /// 先读所有所选顾客的素材：只要有一位没有素材、有未就绪素材或本机还有草稿，
+  /// 整批都不发（返回 false）。都就绪后逐位提交；同一位顾客同一组素材的请求号
+  /// 在重试间保持不变，成功后才丢弃。名单页 watch 它以在页面存续期间保留请求号。
+  MediaBatchDeliveryProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'mediaBatchDeliveryProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$mediaBatchDeliveryHash();
+
+  @$internal
+  @override
+  MediaBatchDelivery create() => MediaBatchDelivery();
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(void value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<void>(value),
+    );
+  }
+}
+
+String _$mediaBatchDeliveryHash() =>
+    r'8df32de7af81b46c5a5c79daa66b31d47439e591';
+
+/// 航班名单批量发送素材邮件（对齐 CC 名单页「发送素材邮件」）。
+///
+/// 先读所有所选顾客的素材：只要有一位没有素材、有未就绪素材或本机还有草稿，
+/// 整批都不发（返回 false）。都就绪后逐位提交；同一位顾客同一组素材的请求号
+/// 在重试间保持不变，成功后才丢弃。名单页 watch 它以在页面存续期间保留请求号。
+
+abstract class _$MediaBatchDelivery extends $Notifier<void> {
+  void build();
+  @$mustCallSuper
+  @override
+  void runBuild() {
+    final ref = this.ref as $Ref<void, void>;
+    final element =
+        ref.element
+            as $ClassProviderElement<
+              AnyNotifier<void, void>,
+              void,
+              Object?,
+              Object?
+            >;
+    element.handleCreate(ref, build);
+  }
+}

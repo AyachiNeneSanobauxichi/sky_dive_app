@@ -11,6 +11,7 @@ import "package:sky_dive/features/auth/index.dart";
 import "package:sky_dive/features/flights/controllers/index.dart";
 import "package:sky_dive/features/flights/domain/index.dart";
 import "package:sky_dive/features/flights/widgets/index.dart";
+import "package:sky_dive/features/reservations/controllers/index.dart";
 import "package:sky_dive/l10n/app_localizations.dart";
 import "package:sky_dive/shared/utils/index.dart";
 import "package:sky_dive/shared/widgets/index.dart";
@@ -20,8 +21,8 @@ import "package:sky_dive/shared/widgets/index.dart";
 /// - 点选登机人员 → 底部「组队」；长按已组队的人 → 解散（仅计划中）；
 /// - 滑动移出名单（按删除策略，飞行中不可）；
 /// - 员工的本班身份 / 伞包就地改（仅计划中）；
-/// - 右上角「标为已执行 / 未执行」（今天、非未执飞）。
-// TODO(flights): 已完成航班的顾客照片 / 视频上传与邮件发送，随预约模块（媒体）接入。
+/// - 右上角「标为已执行 / 未执行」（今天、非未执飞）；
+/// - 已完成：顾客可上传素材，点选顾客 → 底部「发送素材邮件」（需 `flights.executedUse`）。
 class FlightRosterScreen extends ConsumerStatefulWidget {
   const FlightRosterScreen({super.key, required this.flightId});
 
@@ -70,6 +71,29 @@ class _FlightRosterScreenState extends ConsumerState<FlightRosterScreen> {
     });
   }
 
+  /// 给所选顾客发素材邮件：任一位未就绪则整批不发。
+  Future<void> _sendMediaMail(RosterView view) async {
+    final l10n = AppLocalizations.of(context);
+    final bookingIds = <String>[
+      for (final m in view.roster.members)
+        if (_selected.contains(m.memberId) && m.bookingId != null) m.bookingId!,
+    ];
+    await _run(() async {
+      final sent = await ref
+          .read(mediaBatchDeliveryProvider.notifier)
+          .send(bookingIds);
+      if (!mounted) return;
+      if (sent) {
+        HapticFeedback.lightImpact();
+        SkyToast.success(context, l10n.rosterMediaMailSent);
+        setState(_selected.clear);
+      } else {
+        HapticFeedback.mediumImpact();
+        SkyToast.error(context, l10n.rosterMediaNotReady);
+      }
+    });
+  }
+
   Future<void> _dissolve(RosterTeam team) async {
     final l10n = AppLocalizations.of(context);
     HapticFeedback.mediumImpact();
@@ -105,6 +129,9 @@ class _FlightRosterScreenState extends ConsumerState<FlightRosterScreen> {
     );
     final canModify = session?.allows("flights", "modify") ?? false;
     final canDelete = session?.allows("flights", "delete") ?? false;
+    final canMedia = session?.allows("flights", "executedUse") ?? false;
+    // 保留批量发送的请求号，直到离开名单页。
+    ref.watch(mediaBatchDeliveryProvider);
     final view = state.value;
 
     final phase = view?.roster.phase;
@@ -119,6 +146,7 @@ class _FlightRosterScreenState extends ConsumerState<FlightRosterScreen> {
         phase != FlightPhase.airborne &&
         phase != FlightPhase.notFlown &&
         phase != FlightPhase.completed;
+    final canMail = view != null && canMedia && phase == FlightPhase.completed;
 
     final Widget body;
     if (view == null && state.hasError) {
@@ -142,6 +170,7 @@ class _FlightRosterScreenState extends ConsumerState<FlightRosterScreen> {
         view,
         canModify: canModify,
         canDelete: canDelete,
+        canMedia: canMedia,
       );
     }
 
@@ -173,7 +202,20 @@ class _FlightRosterScreenState extends ConsumerState<FlightRosterScreen> {
                   .where((m) => !m.isPlaceholder)
                   .length,
               busy: _changing,
-              onFormTeam: _selected.isEmpty ? null : _formTeam,
+              label: l10n.rosterFormTeam,
+              icon: LucideIcons.users,
+              onPressed: _selected.isEmpty ? null : _formTeam,
+            )
+          : canMail
+          ? _SelectionBar(
+              selected: _selected.length,
+              total: view.roster.boardingMembers
+                  .where((m) => m.bookingId != null)
+                  .length,
+              busy: _changing,
+              label: l10n.rosterSendMediaMail,
+              icon: LucideIcons.mail,
+              onPressed: _selected.isEmpty ? null : () => _sendMediaMail(view),
             )
           : null,
     );
@@ -184,6 +226,7 @@ class _FlightRosterScreenState extends ConsumerState<FlightRosterScreen> {
     RosterView view, {
     required bool canModify,
     required bool canDelete,
+    required bool canMedia,
   }) {
     final l10n = AppLocalizations.of(context);
     final roster = view.roster;
@@ -199,15 +242,23 @@ class _FlightRosterScreenState extends ConsumerState<FlightRosterScreen> {
       view: view,
       member: member,
       selected: _selected.contains(member.memberId),
-      selectable:
-          canModify &&
-          member.boarding &&
-          !member.isPlaceholder &&
-          phase != FlightPhase.airborne &&
-          !completed,
+      selectable: completed
+          ? canMedia && member.bookingId != null
+          : canModify &&
+                member.boarding &&
+                !member.isPlaceholder &&
+                phase != FlightPhase.airborne,
       editable: canModify && phase == FlightPhase.planned,
       deletable: canDelete && phase != FlightPhase.airborne && !_changing,
       onToggle: () => _toggle(member),
+      onMedia: completed && canMedia && member.bookingId != null
+          ? () => context.push(
+              context.childLocation(<String>[
+                RoutePath.flightMediaSegment,
+                member.bookingId!,
+              ]),
+            )
+          : null,
       onDissolve: _dissolve,
       onRemove: (mode) => _run(
         () => _controller.removeMember(member, mode),
@@ -318,6 +369,7 @@ class _MemberTile extends StatelessWidget {
     required this.editable,
     required this.deletable,
     required this.onToggle,
+    required this.onMedia,
     required this.onDissolve,
     required this.onRemove,
     required this.onIdentity,
@@ -333,6 +385,9 @@ class _MemberTile extends StatelessWidget {
   final bool editable;
   final bool deletable;
   final VoidCallback onToggle;
+
+  /// 已完成航班的顾客：进入素材上传。
+  final VoidCallback? onMedia;
   final ValueChanged<RosterTeam> onDissolve;
   final ValueChanged<DeletionMode> onRemove;
   final ValueChanged<String> onIdentity;
@@ -393,6 +448,12 @@ class _MemberTile extends StatelessWidget {
                   ],
                 ),
               ),
+              if (onMedia != null)
+                IconButton(
+                  tooltip: l10n.mediaTitle,
+                  icon: const Icon(LucideIcons.imageUp, size: SkyIconSize.md),
+                  onPressed: onMedia,
+                ),
               if (selectable)
                 SizedBox.square(
                   dimension: SkyControlSize.minTapTarget,
@@ -423,24 +484,27 @@ class _MemberTile extends StatelessWidget {
   }
 }
 
-/// 底部选择条：已选 / 可选人数 + 组队。
+/// 底部选择条：已选 / 可选人数 + 一个批量操作（组队 / 发送素材邮件）。
 class _SelectionBar extends StatelessWidget {
   const _SelectionBar({
     required this.selected,
     required this.total,
     required this.busy,
-    required this.onFormTeam,
+    required this.label,
+    required this.icon,
+    required this.onPressed,
   });
 
   final int selected;
   final int total;
   final bool busy;
-  final VoidCallback? onFormTeam;
+  final String label;
+  final IconData icon;
+  final VoidCallback? onPressed;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final l10n = AppLocalizations.of(context);
     return Material(
       color: theme.colorScheme.surface,
       child: SafeArea(
@@ -462,12 +526,12 @@ class _SelectionBar extends StatelessWidget {
               ),
               const Spacer(),
               SkyButton(
-                label: l10n.rosterFormTeam,
-                icon: LucideIcons.users,
+                label: label,
+                icon: icon,
                 size: SkyButtonSize.small,
                 isFullWidth: false,
-                isLoading: busy && onFormTeam != null,
-                onPressed: busy ? null : onFormTeam,
+                isLoading: busy && onPressed != null,
+                onPressed: busy ? null : onPressed,
               ),
             ],
           ),
