@@ -72,6 +72,39 @@ class DioClient {
     ),
   );
 
+  /// 以 `application/octet-stream` POST 原始字节（如业务交流 / 叠伞照片等工作区文件）。
+  Future<T> postBytes<T>(
+    String path,
+    List<int> bytes, {
+    Map<String, dynamic>? query,
+    CancelToken? cancelToken,
+  }) => _request(
+    () => _dio.post<T>(
+      path,
+      data: Stream<List<int>>.value(bytes),
+      queryParameters: query,
+      cancelToken: cancelToken,
+      options: Options(
+        contentType: _octetStream,
+        headers: <String, dynamic>{Headers.contentLengthHeader: bytes.length},
+      ),
+    ),
+  );
+
+  /// 下载私有文件的原始字节（不经过 JSON 解析；失败时的错误信封照常转成异常）。
+  Future<List<int>> getBytes(
+    String path, {
+    Map<String, dynamic>? query,
+    CancelToken? cancelToken,
+  }) => _request(
+    () => _dio.get<List<int>>(
+      path,
+      queryParameters: query,
+      cancelToken: cancelToken,
+      options: Options(responseType: ResponseType.bytes),
+    ),
+  );
+
   Future<T> patch<T>(String path, {Object? data, CancelToken? cancelToken}) =>
       _request(() => _dio.patch<T>(path, data: data, cancelToken: cancelToken));
 
