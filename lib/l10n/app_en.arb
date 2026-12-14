@@ -1,936 +1,257 @@
 {
   "@@locale": "en",
   "appTitle": "SkyDive",
-  "@appTitle": {
-    "description": "Application name shown as the app title"
-  },
-  "commonComingSoon": "Coming soon",
-  "@commonComingSoon": {
-    "description": "Toast shown when tapping an entry point whose page is not built yet"
-  },
-  "commonCancel": "Cancel",
-  "@commonCancel": {
-    "description": "Generic dialog cancel action"
-  },
-  "commonRetry": "Retry",
-  "@commonRetry": {
-    "description": "Generic retry action for failed requests"
-  },
-  "commonBack": "Back",
-  "@commonBack": {
-    "description": "Generic action that returns to the previous screen"
-  },
   "routeNotFound": "This page doesn't exist.",
-  "@routeNotFound": {
-    "description": "Fallback text for an unknown route"
-  },
-  "errorNetwork": "No connection. Check your network and try again.",
-  "@errorNetwork": {
-    "description": "Shown when the request failed because the device is offline or timed out"
-  },
-  "errorServer": "Something went wrong on our side. Please try again shortly.",
-  "@errorServer": {
-    "description": "Shown when the server returned an error"
-  },
-  "errorUnauthorized": "Your session expired. Please sign in again.",
-  "@errorUnauthorized": {
-    "description": "Shown when the session is no longer valid"
-  },
+  "commonCancel": "Cancel",
+  "commonSave": "Save",
+  "commonRetry": "Retry",
+  "commonDiscardTitle": "Discard unsaved changes?",
+  "commonDiscardBody": "If you leave now, your changes on this page won't be saved.",
+  "commonDiscard": "Discard",
+  "commonKeepEditing": "Keep editing",
+  "errorNetwork": "Unable to reach the service. Check your connection and retry.",
+  "errorServer": "The service is temporarily unavailable. Please try again later.",
+  "errorUnauthorized": "Your session expired. Sign in again.",
+  "errorGateRequired": "Test site access is missing, expired or incorrect. Enter your site access username and password below the login form and retry. These differ from your app account.",
+  "errorRequestFailed": "The request could not be completed. Please try again.",
+  "errorContractMismatch": "This app version is not compatible with the service rules. Update the app and sign in again.",
+  "errorSecureStorage": "Sign-in data could not be stored securely. Make sure the device is unlocked and retry.",
   "errorGeneric": "Something went wrong. Please try again.",
-  "@errorGeneric": {
-    "description": "Generic fallback error message"
-  },
-  "tabFlights": "Jumps",
-  "@tabFlights": {
-    "description": "Bottom tab label for the drop zone / jump route list"
-  },
-  "tabBookings": "Bookings",
-  "@tabBookings": {
-    "description": "Bottom tab label for the user's bookings"
-  },
-  "tabAccount": "Account",
-  "@tabAccount": {
-    "description": "Bottom tab label for the account screen"
-  },
-  "loginTitle": "Welcome back",
-  "@loginTitle": {
-    "description": "Login screen headline"
-  },
-  "loginSubtitle": "Sign in to book your jump, check the weather window and manage your bookings.",
-  "@loginSubtitle": {
-    "description": "Login screen supporting copy explaining what the app does"
-  },
-  "loginSubmit": "Sign in",
-  "@loginSubmit": {
-    "description": "Login submit button"
-  },
-  "loginNoAccount": "Don't have an account?",
-  "@loginNoAccount": {
-    "description": "Login footer prompt before the sign-up link"
-  },
-  "loginGoRegister": "Sign up",
-  "@loginGoRegister": {
-    "description": "Login footer link that opens the register screen"
-  },
-  "loginPhoneAutoSignUp": "New number? We'll create your account automatically.",
-  "@loginPhoneAutoSignUp": {
-    "description": "Login footer note shown in SMS mode, where no separate sign-up exists"
-  },
-  "registerTitle": "Create account",
-  "@registerTitle": {
-    "description": "Register screen app bar title"
-  },
-  "registerSubtitle": "Just the basics for now. We'll collect jump details when you book.",
-  "@registerSubtitle": {
-    "description": "Register screen supporting copy explaining why the form is short"
-  },
-  "registerSubmit": "Create account",
-  "@registerSubmit": {
-    "description": "Register submit button"
-  },
-  "registerSuccess": "Account created. Welcome aboard!",
-  "@registerSuccess": {
-    "description": "Toast shown right after a successful registration"
-  },
-  "authMethodEmail": "Email",
-  "@authMethodEmail": {
-    "description": "Label of the email + password login method"
-  },
-  "authMethodPhone": "SMS",
-  "@authMethodPhone": {
-    "description": "Label of the phone + SMS code login method"
-  },
-  "authEmailHint": "Email address",
-  "@authEmailHint": {
-    "description": "Placeholder inside the email input"
-  },
-  "authEmailRequired": "Enter your email address",
-  "@authEmailRequired": {
-    "description": "Validation error when the email field is empty"
-  },
-  "authEmailInvalid": "That doesn't look like a valid email address",
-  "@authEmailInvalid": {
-    "description": "Validation error when the email format is wrong"
-  },
+  "authWelcome": "Welcome back",
+  "authSubtitle": "Sign in with your staff account to run today's flights and bookings.",
+  "authUsernameHint": "Username",
   "authPasswordHint": "Password",
-  "@authPasswordHint": {
-    "description": "Placeholder inside the password input on the login screen"
+  "authShowPassword": "Show password",
+  "authHidePassword": "Hide password",
+  "authSignIn": "Sign in",
+  "authBiometricSignIn": "Sign in with Face ID",
+  "authBiometricReason": "Verify your identity to sign in",
+  "authBiometricOnlyFor": "Only for account {username}",
+  "@authBiometricOnlyFor": {
+    "placeholders": {
+      "username": {
+        "type": "String"
+      }
+    }
   },
-  "authNewPasswordHint": "Password",
-  "@authNewPasswordHint": {
-    "description": "Placeholder inside the new-password input on the register screen"
+  "authBiometricUnavailable": "Biometric credentials are unavailable. Sign in with your username and password.",
+  "authBiometricSaveFailed": "Signed in, but biometric credentials could not be saved. Use your password next time.",
+  "authSessionExpiredNotice": "Your session expired. Sign in again.",
+  "authPasswordChangedNotice": "Password changed. Please sign in again.",
+  "authGateTitle": "Test site access",
+  "authGateHint": "Test-site access verification is separate from your business account.",
+  "authGateUsername": "Site access username",
+  "authGatePassword": "Site access password",
+  "authServerAddress": "Server: {address}",
+  "@authServerAddress": {
+    "placeholders": {
+      "address": {
+        "type": "String"
+      }
+    }
   },
-  "authConfirmPasswordHint": "Confirm password",
-  "@authConfirmPasswordHint": {
-    "description": "Placeholder inside the confirm-password input"
-  },
-  "authPasswordRequired": "Enter your password",
-  "@authPasswordRequired": {
-    "description": "Validation error when the password field is empty"
-  },
-  "authConfirmPasswordRequired": "Re-enter your password",
-  "@authConfirmPasswordRequired": {
-    "description": "Validation error when the confirm-password field is empty"
-  },
-  "authPasswordMismatch": "The two passwords don't match",
-  "@authPasswordMismatch": {
-    "description": "Validation error when the confirmation does not match the password"
-  },
-  "authPasswordWeak": "Use letters and numbers, at least 8 characters",
-  "@authPasswordWeak": {
-    "description": "Validation error when a new password does not meet the rules"
-  },
-  "authPasswordRule": "At least {min} characters, with letters and numbers.",
-  "@authPasswordRule": {
-    "description": "Helper text under the new-password field describing the rules",
+  "passwordChangeTitle": "Change password",
+  "passwordChangeMandatoryHint": "Change your temporary password before continuing. You'll sign in again with the new password.",
+  "passwordCurrentHint": "Current password",
+  "passwordNewHint": "New password (at least {min} characters)",
+  "@passwordNewHint": {
     "placeholders": {
       "min": {
-        "type": "int",
-        "example": "8"
+        "type": "int"
       }
     }
   },
-  "authShowPassword": "Show password",
-  "@authShowPassword": {
-    "description": "Tooltip of the button that reveals the password"
-  },
-  "authHidePassword": "Hide password",
-  "@authHidePassword": {
-    "description": "Tooltip of the button that hides the password"
-  },
-  "authForgotPassword": "Forgot password?",
-  "@authForgotPassword": {
-    "description": "Link that starts the password recovery flow"
-  },
-  "authPasswordStrengthWeak": "Weak",
-  "@authPasswordStrengthWeak": {
-    "description": "Password strength meter label: weakest level"
-  },
-  "authPasswordStrengthFair": "Fair",
-  "@authPasswordStrengthFair": {
-    "description": "Password strength meter label: second level"
-  },
-  "authPasswordStrengthGood": "Good",
-  "@authPasswordStrengthGood": {
-    "description": "Password strength meter label: third level"
-  },
-  "authPasswordStrengthStrong": "Strong",
-  "@authPasswordStrengthStrong": {
-    "description": "Password strength meter label: strongest level"
-  },
-  "authNameHint": "What should we call you?",
-  "@authNameHint": {
-    "description": "Placeholder inside the display-name input"
-  },
-  "authNameRequired": "Enter a name",
-  "@authNameRequired": {
-    "description": "Validation error when the display-name field is empty"
-  },
-  "authPhoneHint": "Mobile number",
-  "@authPhoneHint": {
-    "description": "Placeholder inside the phone number input"
-  },
-  "authPhoneOptionalHint": "Mobile number (optional)",
-  "@authPhoneOptionalHint": {
-    "description": "Placeholder inside the phone number input when it is optional"
-  },
-  "authPhoneOptionalReason": "We'll text you if the weather forces a schedule change — email is easy to miss outdoors.",
-  "@authPhoneOptionalReason": {
-    "description": "Helper text explaining why the optional phone number is worth filling in"
-  },
-  "authPhoneRequired": "Enter your mobile number",
-  "@authPhoneRequired": {
-    "description": "Validation error when the phone field is empty"
-  },
-  "authPhoneInvalid": "That doesn't look like a Japanese mobile number",
-  "@authPhoneInvalid": {
-    "description": "Validation error when the phone number format is wrong"
-  },
-  "authChangePhone": "Change",
-  "@authChangePhone": {
-    "description": "Action that reopens the phone input after the code was sent"
-  },
-  "authSendCode": "Send code",
-  "@authSendCode": {
-    "description": "Button that sends the SMS verification code"
-  },
-  "authResendAfter": "Resend in {seconds}s",
-  "@authResendAfter": {
-    "description": "Cooldown label shown in place of the resend button",
+  "passwordConfirmHint": "Confirm new password",
+  "passwordRuleHint": "At least {min} characters. All devices will need to sign in again.",
+  "@passwordRuleHint": {
     "placeholders": {
-      "seconds": {
-        "type": "int",
-        "example": "60"
+      "min": {
+        "type": "int"
       }
     }
   },
-  "authCodeSent": "Verification code sent",
-  "@authCodeSent": {
-    "description": "Toast shown after the SMS code was sent"
-  },
-  "authCodeSentTo": "Code sent to",
-  "@authCodeSentTo": {
-    "description": "Label above the masked phone number in the collapsed summary"
-  },
-  "authCodeRequired": "Enter the verification code",
-  "@authCodeRequired": {
-    "description": "Validation error when the SMS code field is empty"
-  },
-  "authCodeInvalid": "The verification code is 6 digits",
-  "@authCodeInvalid": {
-    "description": "Validation error when the SMS code format is wrong"
-  },
-  "authAgreementPrefix": "I agree to the",
-  "@authAgreementPrefix": {
-    "description": "Text of the agreement checkbox, followed by the document links on the next line"
-  },
-  "authAgreementAnd": " and ",
-  "@authAgreementAnd": {
-    "description": "Conjunction between the two agreement document links"
-  },
-  "authUserAgreement": "Terms of Service",
-  "@authUserAgreement": {
-    "description": "Name of the terms of service document"
-  },
-  "authPrivacyPolicy": "Privacy Policy",
-  "@authPrivacyPolicy": {
-    "description": "Name of the privacy policy document"
-  },
-  "authAgreementRequired": "Please accept the terms to continue",
-  "@authAgreementRequired": {
-    "description": "Validation error shown when the agreement checkbox is not ticked"
-  },
-  "authTerms": "Terms of Service",
-  "@authTerms": {
-    "description": "Account screen row that opens the terms of service"
-  },
-  "authPrivacy": "Privacy Policy",
-  "@authPrivacy": {
-    "description": "Account screen row that opens the privacy policy"
-  },
-  "authErrorCredentials": "Email or password is incorrect",
-  "@authErrorCredentials": {
-    "description": "Error shown when the email/password pair was rejected"
-  },
-  "authErrorCodeIncorrect": "That verification code isn't right",
-  "@authErrorCodeIncorrect": {
-    "description": "Error shown when the SMS code was rejected"
-  },
-  "authErrorCodeExpired": "That code expired. Send a new one.",
-  "@authErrorCodeExpired": {
-    "description": "Error shown when the SMS code is no longer valid"
-  },
-  "authErrorEmailTaken": "This email is already registered. Sign in instead?",
-  "@authErrorEmailTaken": {
-    "description": "Error shown when registering with an email that already exists"
-  },
-  "authErrorPhoneTaken": "This number is linked to another account",
-  "@authErrorPhoneTaken": {
-    "description": "Error shown when registering with a phone number that already exists"
-  },
-  "authErrorAccountDisabled": "This account is suspended. Contact us to reactivate it.",
-  "@authErrorAccountDisabled": {
-    "description": "Error shown when the account is disabled"
-  },
-  "authMockTitle": "Demo account (mock backend)",
-  "@authMockTitle": {
-    "description": "Title of the development-only demo credentials card"
-  },
-  "authMockSmsHint": "Any Japanese mobile number works; the SMS code is always {code}.",
-  "@authMockSmsHint": {
-    "description": "Hint explaining how the mock SMS login works",
+  "passwordTooShort": "The new password needs at least {min} characters",
+  "@passwordTooShort": {
     "placeholders": {
-      "code": {
-        "type": "String",
-        "example": "123456"
+      "min": {
+        "type": "int"
       }
     }
   },
-  "authMockFill": "Fill it in",
-  "@authMockFill": {
-    "description": "Button that fills the demo credentials into the login form"
-  },
-  "flightsTitle": "Take off",
-  "@flightsTitle": {
-    "description": "Flights tab headline"
-  },
-  "flightsSubtitle": "Drop zones, aircraft and altitudes across Japan.",
-  "@flightsSubtitle": {
-    "description": "Flights tab supporting copy"
-  },
-  "flightsEmptyTitle": "Routes are almost ready",
-  "@flightsEmptyTitle": {
-    "description": "Flights tab empty state headline"
-  },
-  "flightsEmptyDescription": "We're finishing the drop zone schedule. Leave your email and we'll tell you the moment booking opens.",
-  "@flightsEmptyDescription": {
-    "description": "Flights tab empty state description"
-  },
-  "flightsEmptyAction": "Notify me",
-  "@flightsEmptyAction": {
-    "description": "Flights tab empty state action button"
-  },
-  "bookingsTitle": "Your jumps",
-  "@bookingsTitle": {
-    "description": "Bookings tab headline"
-  },
-  "bookingsSubtitle": "Upcoming jumps, weather calls and your jump log.",
-  "@bookingsSubtitle": {
-    "description": "Bookings tab supporting copy"
-  },
-  "bookingsEmptyTitle": "No bookings yet",
-  "@bookingsEmptyTitle": {
-    "description": "Bookings tab empty state headline"
-  },
-  "bookingsEmptyDescription": "Once you book a jump it shows up here, with the weather call and your meeting time.",
-  "@bookingsEmptyDescription": {
-    "description": "Bookings tab empty state description"
-  },
-  "bookingsEmptyAction": "Find a jump",
-  "@bookingsEmptyAction": {
-    "description": "Bookings tab empty state action button"
-  },
-  "accountLicense": "License {level}",
-  "@accountLicense": {
-    "description": "Badge showing the user's skydiving license level",
+  "passwordTooLong": "The new password is too long",
+  "passwordMismatch": "The new passwords don't match",
+  "passwordCancelAndSignOut": "Cancel and sign out",
+  "settingsPreferences": "Preferences",
+  "settingsAppearance": "Appearance",
+  "settingsAppearanceSystem": "System",
+  "settingsAppearanceSystemHint": "Match your phone's light or dark setting",
+  "settingsAppearanceLight": "Light",
+  "settingsAppearanceDark": "Dark",
+  "settingsLanguage": "Language",
+  "settingsLanguageSystem": "System",
+  "moduleOverview": "Overview",
+  "moduleReservations": "Bookings",
+  "moduleFlights": "Flights",
+  "moduleRegistration": "Registration",
+  "modulePendingItems": "Pending items",
+  "moduleAttendance": "Attendance",
+  "moduleMainParachutes": "Main parachutes",
+  "moduleParachutePacks": "Equipment",
+  "moduleCommunication": "Team chat",
+  "moduleStatistics": "Statistics",
+  "moduleNoFly": "No-fly management",
+  "moduleNotifications": "Website",
+  "moduleOptionSettings": "Options",
+  "moduleAccounts": "Accounts and permissions",
+  "moduleProfile": "My",
+  "moduleGiftCards": "Gift cards",
+  "modulePendingDescription": "This module is still moving to the new app. Use the previous app for now.",
+  "moduleAccessDeniedTitle": "This role cannot access this page",
+  "moduleAccessDeniedDescription": "Ask an administrator to grant your account access.",
+  "layoutRoleViewer": "General staff",
+  "layoutRoleInstructor": "Instructor staff",
+  "layoutRoleOffice": "Office",
+  "layoutRoleFrontDesk": "Front desk",
+  "layoutRoleEngineer": "Engineer",
+  "layoutRoleAdministrator": "Administrator",
+  "layoutRoleSuperAdministrator": "System administrator",
+  "dockSettingsTitle": "Customize bottom bar",
+  "dockSettingsHint": "Choose up to {max} modules; My stays fixed at the end. Use plus/minus to choose and drag the handles to reorder. Unselected modules stay in Other business. Saved per account.",
+  "@dockSettingsHint": {
     "placeholders": {
-      "level": {
-        "type": "String",
-        "example": "B"
+      "max": {
+        "type": "int"
       }
     }
   },
-  "accountLicenseNone": "Tandem / first jump",
-  "@accountLicenseNone": {
-    "description": "Badge shown when the user has no skydiving license yet"
+  "dockRoleLabel": "Default layout: {role}",
+  "@dockRoleLabel": {
+    "placeholders": {
+      "role": {
+        "type": "String"
+      }
+    }
   },
-  "accountTotalJumps": "{count, plural, =0{No jumps logged} =1{1 jump} other{{count} jumps}}",
-  "@accountTotalJumps": {
-    "description": "Badge showing how many jumps the user has logged",
+  "dockSelectedSection": "Bottom bar modules · Drag to reorder ({count}/{max})",
+  "@dockSelectedSection": {
     "placeholders": {
       "count": {
-        "type": "int",
-        "example": "42"
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
       }
     }
   },
-  "accountAppearance": "Appearance",
-  "@accountAppearance": {
-    "description": "Section title for the light/dark theme setting"
-  },
-  "accountAppearanceSystem": "Match device",
-  "@accountAppearanceSystem": {
-    "description": "Theme option that follows the device light/dark setting"
-  },
-  "accountAppearanceSystemHint": "Follows your device's light and dark schedule",
-  "@accountAppearanceSystemHint": {
-    "description": "Description of the 'match device' theme option"
-  },
-  "accountAppearanceLight": "Daylight",
-  "@accountAppearanceLight": {
-    "description": "Light theme option name, themed after a clear daytime sky"
-  },
-  "accountAppearanceDark": "Dusk",
-  "@accountAppearanceDark": {
-    "description": "Dark theme option name, themed after a high-altitude sunset"
-  },
-  "accountLanguage": "Language",
-  "@accountLanguage": {
-    "description": "Section title for the interface language setting"
-  },
-  "accountLanguageSystem": "Match device",
-  "@accountLanguageSystem": {
-    "description": "Language option that follows the device language"
-  },
-  "accountAbout": "About",
-  "@accountAbout": {
-    "description": "Section title for profile editing and legal documents"
-  },
-  "accountEditProfile": "Edit profile",
-  "@accountEditProfile": {
-    "description": "Row that opens the profile editing screen"
-  },
-  "accountLogout": "Sign out",
-  "@accountLogout": {
-    "description": "Button and dialog action that signs the user out"
-  },
-  "accountLogoutConfirmTitle": "Sign out?",
-  "@accountLogoutConfirmTitle": {
-    "description": "Title of the sign-out confirmation dialog"
-  },
-  "accountLogoutConfirmBody": "You'll need to sign in again to see your bookings.",
-  "@accountLogoutConfirmBody": {
-    "description": "Body of the sign-out confirmation dialog"
-  },
-  "weatherStatusGo": "Clear to jump",
-  "@weatherStatusGo": {
-    "description": "Weather card headline when the operator has cleared the day for jumping"
-  },
-  "weatherStatusMarginal": "Marginal — decided on site",
-  "@weatherStatusMarginal": {
-    "description": "Weather card headline when wind or cloud base is borderline and the call is made at the drop zone"
-  },
-  "weatherStatusHold": "Grounded today",
-  "@weatherStatusHold": {
-    "description": "Weather card headline when the operator has grounded the day"
-  },
-  "weatherWind": "Wind {speed} m/s",
-  "@weatherWind": {
-    "description": "Ground wind speed on the weather card; skydiving reads m/s, not Beaufort",
-    "placeholders": {
-      "speed": {
-        "type": "String",
-        "example": "3.4"
-      }
-    }
-  },
-  "weatherTemperature": "{degrees}°C",
-  "@weatherTemperature": {
-    "description": "Ground temperature on the weather card",
-    "placeholders": {
-      "degrees": {
-        "type": "int",
-        "example": "21"
-      }
-    }
-  },
-  "weatherObservedAt": "at {time}",
+  "dockOthersSection": "Other business",
+  "dockOthersEmpty": "All available modules are in the bottom bar",
+  "dockRemove": "Remove from bottom bar",
+  "dockAdd": "Add to bottom bar",
+  "dockFixed": "Always visible",
+  "dockFullHint": "The bottom bar is full. Remove a module first.",
+  "dockReset": "Restore default",
+  "dockResetConfirmTitle": "Restore the default bottom bar?",
+  "dockResetConfirmBody": "Your customization will be replaced by the default layout for your role.",
+  "dockResetDone": "Default bottom bar restored",
+  "overviewWeatherTitle": "Weather",
+  "weatherClear": "Sunny",
+  "weatherCloudy": "Cloudy",
+  "weatherFog": "Fog",
+  "weatherDrizzle": "Drizzle",
+  "weatherRain": "Rain",
+  "weatherSnow": "Snow",
+  "weatherThunderstorm": "Thunderstorm",
+  "weatherUnknown": "Unknown conditions",
+  "weatherLocation": "Current location",
+  "weatherWindSpeed": "Wind speed",
+  "weatherWindDirection": "Wind direction",
+  "weatherTemperature": "Temperature",
+  "weatherSource": "Weather data: Open-Meteo",
+  "weatherObservedAt": "Observed at {time}",
   "@weatherObservedAt": {
-    "description": "When the weather reading was taken, shown next to the status",
     "placeholders": {
       "time": {
-        "type": "String",
-        "example": "14:32"
-      }
-    }
-  },
-  "commonDelete": "Delete",
-  "@commonDelete": {
-    "description": "Generic delete action"
-  },
-  "loadSearchHint": "Call sign, drop zone or aircraft",
-  "@loadSearchHint": {
-    "description": "Placeholder of the load list search field"
-  },
-  "loadSearchClear": "Clear search",
-  "@loadSearchClear": {
-    "description": "Tooltip of the button that clears the search field"
-  },
-  "loadSortEarliest": "Earliest",
-  "@loadSortEarliest": {
-    "description": "Sort chip: departures from earliest to latest"
-  },
-  "loadSortLatest": "Latest",
-  "@loadSortLatest": {
-    "description": "Sort chip: departures from latest to earliest"
-  },
-  "loadCreateAction": "New load",
-  "@loadCreateAction": {
-    "description": "Button that opens the create-load form"
-  },
-  "loadResultCount": "{count, plural, =0{No loads} =1{1 load} other{{count} loads}}",
-  "@loadResultCount": {
-    "description": "How many loads match the current search",
-    "placeholders": {
-      "count": {
-        "type": "num"
-      }
-    }
-  },
-  "loadRoleCustomers": "Jumpers",
-  "@loadRoleCustomers": {
-    "description": "Label for the customer seats of a load"
-  },
-  "loadRolePhotographers": "Photographers",
-  "@loadRolePhotographers": {
-    "description": "Label for the photographer seats of a load"
-  },
-  "loadSeats": "{filled}/{capacity}",
-  "@loadSeats": {
-    "description": "Filled seats over the capacity of one role",
-    "placeholders": {
-      "filled": {
-        "type": "num"
-      },
-      "capacity": {
-        "type": "num"
-      }
-    }
-  },
-  "loadSeatsLeft": "{count, plural, =0{Full} =1{1 seat left} other{{count} seats left}}",
-  "@loadSeatsLeft": {
-    "description": "How many seats of one role are still free",
-    "placeholders": {
-      "count": {
-        "type": "num"
-      }
-    }
-  },
-  "loadAltitude": "{feet} ft",
-  "@loadAltitude": {
-    "description": "Exit altitude in feet",
-    "placeholders": {
-      "feet": {
         "type": "String"
       }
     }
   },
-  "loadDeparted": "Departed",
-  "@loadDeparted": {
-    "description": "Badge on a load whose departure time has passed"
-  },
-  "loadPhotographerSeatsLeft": "{count, plural, =0{Camera full} =1{1 camera slot} other{{count} camera slots}}",
-  "@loadPhotographerSeatsLeft": {
-    "description": "Remaining photographer slots on a list card, stated as a conclusion rather than filled/capacity",
+  "weatherErrorLocationDenied": "Allow location access to show local weather",
+  "weatherErrorLocationServiceDisabled": "Location services are off. Turn them on to show local weather.",
+  "weatherErrorLocationFailed": "Your current location is unavailable",
+  "weatherErrorLoadFailed": "Weather could not be loaded. Please try again.",
+  "weatherOpenSettings": "Open location settings",
+  "unitCelsius": "{value}°C",
+  "@unitCelsius": {
     "placeholders": {
-      "count": {
-        "type": "num"
+      "value": {
+        "type": "String"
       }
     }
   },
-  "loadDepartedShow": "{count, plural, =1{Show 1 departed load} other{Show {count} departed loads}}",
-  "@loadDepartedShow": {
-    "description": "Expands the collapsed departed loads at the end of a day section",
+  "unitMetersPerSecond": "{value} m/s",
+  "@unitMetersPerSecond": {
     "placeholders": {
-      "count": {
-        "type": "num"
+      "value": {
+        "type": "String"
       }
     }
   },
-  "loadDepartedHide": "{count, plural, =1{Hide 1 departed load} other{Hide {count} departed loads}}",
-  "@loadDepartedHide": {
-    "description": "Collapses the departed loads back to a single row",
+  "unitDegrees": "{value}°",
+  "@unitDegrees": {
     "placeholders": {
-      "count": {
-        "type": "num"
+      "value": {
+        "type": "String"
       }
     }
   },
-  "loadFullBadge": "Full",
-  "@loadFullBadge": {
-    "description": "Badge on a load with no customer seats left"
-  },
-  "loadDayToday": "Today",
-  "@loadDayToday": {
-    "description": "Date chip for a load departing today"
-  },
-  "loadDayTomorrow": "Tomorrow",
-  "@loadDayTomorrow": {
-    "description": "Date chip for a load departing tomorrow"
-  },
-  "loadEmptyTitle": "The board is empty",
-  "@loadEmptyTitle": {
-    "description": "Empty state title for admins when no load exists"
-  },
-  "loadEmptyDescription": "Add the first load: pick a drop zone, a departure time, and how many jumpers and photographers fit on board.",
-  "@loadEmptyDescription": {
-    "description": "Empty state description for admins when no load exists"
-  },
-  "loadEmptyAction": "Add a load",
-  "@loadEmptyAction": {
-    "description": "Empty state action for admins"
-  },
-  "loadSearchEmptyTitle": "Nothing matches that",
-  "@loadSearchEmptyTitle": {
-    "description": "Empty state title when the search returns nothing"
-  },
-  "loadSearchEmptyDescription": "Try another call sign, drop zone or aircraft — or clear the search to see everything.",
-  "@loadSearchEmptyDescription": {
-    "description": "Empty state description when the search returns nothing"
-  },
-  "loadManifestTitle": "Manifest",
-  "@loadManifestTitle": {
-    "description": "Section title of the people assigned to a load"
-  },
-  "loadManifestEmptyCustomers": "No jumpers yet",
-  "@loadManifestEmptyCustomers": {
-    "description": "Shown when no customer is assigned to a load"
-  },
-  "loadManifestEmptyPhotographers": "No photographer yet",
-  "@loadManifestEmptyPhotographers": {
-    "description": "Shown when no photographer is assigned to a load"
-  },
-  "loadAddCustomer": "Add jumper",
-  "@loadAddCustomer": {
-    "description": "Action that assigns a customer to a load"
-  },
-  "loadAddPhotographer": "Add photographer",
-  "@loadAddPhotographer": {
-    "description": "Action that assigns a photographer to a load"
-  },
-  "loadRemoveParticipant": "Take off this load",
-  "@loadRemoveParticipant": {
-    "description": "Tooltip of the button that unassigns someone from a load"
-  },
-  "loadRemoveSuccess": "{name} is off {code}.",
-  "@loadRemoveSuccess": {
-    "description": "Toast after someone was unassigned",
+  "overviewBookingTitle": "Upcoming booking overview",
+  "overviewFutureTotal": "All upcoming bookings",
+  "overviewCameraTotal": "Camera total",
+  "overviewMonthTotal": "Bookings over the next month",
+  "overviewMonthCameraTotal": "Camera over the next month",
+  "overviewPersonTimes": "entries",
+  "overviewNextDays": "Next 7 dates with valid bookings",
+  "overviewDate": "Date",
+  "overviewBookingCount": "Bookings",
+  "overviewCameraCount": "Camera",
+  "overviewToday": "Today",
+  "overviewNoBookings": "No upcoming bookings.",
+  "profileOtherBusiness": "Other business",
+  "profileDockHint": "Choose which modules appear in the bottom bar",
+  "profileChangePassword": "Change password",
+  "profileLogout": "Sign out",
+  "profileLogoutConfirmTitle": "Sign out?",
+  "profileLogoutConfirmBody": "You'll need your username and password to sign in again.",
+  "profileIdentities": "Identity: {identities}",
+  "@profileIdentities": {
     "placeholders": {
-      "name": {
+      "identities": {
+        "type": "String"
+      }
+    }
+  },
+  "profileEditTitle": "Profile and account",
+  "profilePersonalInfo": "Personal information",
+  "profileName": "Name",
+  "profileNameRequired": "Enter your name",
+  "profileNickname": "Nickname",
+  "profilePhone": "Phone number",
+  "profileHeight": "Height (cm)",
+  "profileWeight": "Weight (kg)",
+  "profileGender": "Gender",
+  "profileGenderMale": "Male",
+  "profileGenderFemale": "Female",
+  "profileGenderOther": "Other",
+  "profileNumberRange": "Enter a number from {min} to {max}",
+  "@profileNumberRange": {
+    "placeholders": {
+      "min": {
         "type": "String"
       },
-      "code": {
+      "max": {
         "type": "String"
       }
     }
   },
-  "loadAssignSuccess": "{name} is on {code}.",
-  "@loadAssignSuccess": {
-    "description": "Toast after someone was assigned",
-    "placeholders": {
-      "name": {
-        "type": "String"
-      },
-      "code": {
-        "type": "String"
-      }
-    }
-  },
-  "loadPickCustomerTitle": "Add a jumper",
-  "@loadPickCustomerTitle": {
-    "description": "Title of the customer picker sheet"
-  },
-  "loadPickPhotographerTitle": "Add a photographer",
-  "@loadPickPhotographerTitle": {
-    "description": "Title of the photographer picker sheet"
-  },
-  "loadPickSearchHint": "Search by name",
-  "@loadPickSearchHint": {
-    "description": "Placeholder of the people picker search field"
-  },
-  "loadPickEmptyTitle": "Nobody left to add",
-  "@loadPickEmptyTitle": {
-    "description": "Empty state title of the people picker"
-  },
-  "loadPickEmptyDescription": "Everyone available for this role is already on this load.",
-  "@loadPickEmptyDescription": {
-    "description": "Empty state description of the people picker"
-  },
-  "loadEditTooltip": "Edit load",
-  "@loadEditTooltip": {
-    "description": "Tooltip of the edit-load button"
-  },
-  "loadDeleteTooltip": "Delete load",
-  "@loadDeleteTooltip": {
-    "description": "Tooltip of the delete-load button"
-  },
-  "loadDeleteConfirmTitle": "Delete {code}?",
-  "@loadDeleteConfirmTitle": {
-    "description": "Confirm dialog title before deleting a load",
-    "placeholders": {
-      "code": {
-        "type": "String"
-      }
-    }
-  },
-  "loadDeleteConfirmBody": "{count, plural, =0{Nobody is on this load yet, so nothing else changes.} =1{1 person is on the manifest and will lose their seat.} other{{count} people are on the manifest and will lose their seats.}}",
-  "@loadDeleteConfirmBody": {
-    "description": "Confirm dialog body before deleting a load",
-    "placeholders": {
-      "count": {
-        "type": "num"
-      }
-    }
-  },
-  "loadDeleteSuccess": "{code} deleted.",
-  "@loadDeleteSuccess": {
-    "description": "Toast after a load was deleted",
-    "placeholders": {
-      "code": {
-        "type": "String"
-      }
-    }
-  },
-  "loadFormCreateTitle": "New load",
-  "@loadFormCreateTitle": {
-    "description": "Title of the create-load form"
-  },
-  "loadFormEditTitle": "Edit {code}",
-  "@loadFormEditTitle": {
-    "description": "Title of the edit-load form",
-    "placeholders": {
-      "code": {
-        "type": "String"
-      }
-    }
-  },
-  "loadFormCode": "Call sign",
-  "@loadFormCode": {
-    "description": "Label of the load call sign field"
-  },
-  "loadFormCodeHint": "L-204",
-  "@loadFormCodeHint": {
-    "description": "Example value of the load call sign field"
-  },
-  "loadFormCodeRequired": "Give this load a call sign.",
-  "@loadFormCodeRequired": {
-    "description": "Validation error when the call sign is empty"
-  },
-  "loadFormDropZone": "Drop zone",
-  "@loadFormDropZone": {
-    "description": "Label of the drop zone picker"
-  },
-  "loadFormDropZoneRequired": "Pick a drop zone.",
-  "@loadFormDropZoneRequired": {
-    "description": "Validation error when no drop zone is picked"
-  },
-  "loadFormDeparture": "Departure",
-  "@loadFormDeparture": {
-    "description": "Label of the departure date and time pickers"
-  },
-  "loadFormAircraft": "Aircraft",
-  "@loadFormAircraft": {
-    "description": "Label of the aircraft field"
-  },
-  "loadFormAircraftHint": "Cessna 208B",
-  "@loadFormAircraftHint": {
-    "description": "Example value of the aircraft field"
-  },
-  "loadFormAircraftRequired": "Which aircraft is flying?",
-  "@loadFormAircraftRequired": {
-    "description": "Validation error when the aircraft is empty"
-  },
-  "loadFormAltitude": "Exit altitude",
-  "@loadFormAltitude": {
-    "description": "Label of the exit altitude picker"
-  },
-  "loadFormCapacity": "Seats",
-  "@loadFormCapacity": {
-    "description": "Section label of the two capacity steppers"
-  },
-  "loadFormCapacityHint": "How many people fit on this load.",
-  "@loadFormCapacityHint": {
-    "description": "Helper text under the capacity steppers"
-  },
-  "loadFormCapacityMin": "{count, plural, =1{1 person is already assigned.} other{{count} people are already assigned.}}",
-  "@loadFormCapacityMin": {
-    "description": "Helper text explaining why a capacity cannot be lowered further",
-    "placeholders": {
-      "count": {
-        "type": "num"
-      }
-    }
-  },
-  "loadCapacityDecrease": "One seat fewer",
-  "@loadCapacityDecrease": {
-    "description": "Tooltip of the minus button of a capacity stepper"
-  },
-  "loadCapacityIncrease": "One seat more",
-  "@loadCapacityIncrease": {
-    "description": "Tooltip of the plus button of a capacity stepper"
-  },
-  "loadFormSubmitCreate": "Add load",
-  "@loadFormSubmitCreate": {
-    "description": "Submit button of the create-load form"
-  },
-  "loadFormSubmitSave": "Save changes",
-  "@loadFormSubmitSave": {
-    "description": "Submit button of the edit-load form"
-  },
-  "loadCreateSuccess": "{code} is on the board.",
-  "@loadCreateSuccess": {
-    "description": "Toast after a load was created",
-    "placeholders": {
-      "code": {
-        "type": "String"
-      }
-    }
-  },
-  "loadUpdateSuccess": "{code} updated.",
-  "@loadUpdateSuccess": {
-    "description": "Toast after a load was edited",
-    "placeholders": {
-      "code": {
-        "type": "String"
-      }
-    }
-  },
-  "loadErrorFull": "This load is full. Free a seat or raise the limit first.",
-  "@loadErrorFull": {
-    "description": "Error when assigning someone to a load with no seat left"
-  },
-  "loadErrorAlreadyAssigned": "They're already on this load.",
-  "@loadErrorAlreadyAssigned": {
-    "description": "Error when assigning someone who is already on the load"
-  },
-  "loadErrorNotFound": "That load is gone — someone removed it.",
-  "@loadErrorNotFound": {
-    "description": "Error when the load was deleted by someone else"
-  },
-  "loadErrorCapacityBelowAssigned": "The limit can't be lower than the people already assigned.",
-  "@loadErrorCapacityBelowAssigned": {
-    "description": "Error when the capacity is set below the assigned count"
-  },
-  "commonUndo": "Undo",
-  "@commonUndo": {
-    "description": "Action on a toast that reverts what just happened"
-  },
-  "commonDiscard": "Discard",
-  "@commonDiscard": {
-    "description": "Confirm action that throws away unsaved input"
-  },
-  "authMockRoleCustomer": "Customer",
-  "@authMockRoleCustomer": {
-    "description": "Label of the demo customer account in the mock credentials hint"
-  },
-  "authMockRoleStaff": "Staff · can manifest",
-  "@authMockRoleStaff": {
-    "description": "Label of the demo staff account in the mock credentials hint"
-  },
-  "loadFormDiscardTitle": "Discard this load?",
-  "@loadFormDiscardTitle": {
-    "description": "Confirm dialog title when leaving the load form with unsaved input"
-  },
-  "loadFormDiscardBody": "What you filled in won't be saved.",
-  "@loadFormDiscardBody": {
-    "description": "Confirm dialog body when leaving the load form with unsaved input"
-  },
-  "loadDetailGoneTitle": "This load is gone",
-  "@loadDetailGoneTitle": {
-    "description": "Empty state title when the opened load no longer exists"
-  },
-  "loadDetailGoneDescription": "Someone took it off the board while you were here. Head back to see what's still flying.",
-  "@loadDetailGoneDescription": {
-    "description": "Empty state description when the opened load no longer exists"
-  },
-  "loadDetailBackToList": "Back to loads",
-  "@loadDetailBackToList": {
-    "description": "Action that returns from the load detail page to the list"
-  },
-  "loadDetailTitle": "Load {code}",
-  "@loadDetailTitle": {
-    "description": "Accessibility label of the load detail page",
-    "placeholders": {
-      "code": {
-        "type": "String"
-      }
-    }
-  },
-  "loadSeatsUnavailable": "Not offered",
-  "@loadSeatsUnavailable": {
-    "description": "Shown for a role whose capacity on this load is zero"
-  },
-  "loadReorderTooltip": "Drag to reorder boarding order",
-  "@loadReorderTooltip": {
-    "description": "Tooltip / semantics label of the drag handle in the manifest"
-  },
-  "loadSwipeToRemove": "Swipe left to take someone off this load",
-  "@loadSwipeToRemove": {
-    "description": "Hint shown above the manifest explaining the swipe shortcut"
-  },
-  "bookingActionBook": "Book a seat",
-  "@bookingActionBook": {
-    "description": "Primary action that books the current user onto a load"
-  },
-  "bookingActionCancel": "Cancel booking",
-  "@bookingActionCancel": {
-    "description": "Action that cancels the current user's seat on a load"
-  },
-  "bookingBookedBadge": "Booked",
-  "@bookingBookedBadge": {
-    "description": "Badge on a load the current user already booked"
-  },
-  "bookingBookSuccess": "You're on {code}. See you at the drop zone.",
-  "@bookingBookSuccess": {
-    "description": "Toast after a successful booking",
-    "placeholders": {
-      "code": {
-        "type": "String"
-      }
-    }
-  },
-  "bookingCancelSuccess": "Your seat on {code} is released.",
-  "@bookingCancelSuccess": {
-    "description": "Toast after cancelling a booking",
-    "placeholders": {
-      "code": {
-        "type": "String"
-      }
-    }
-  },
-  "bookingCancelConfirmTitle": "Cancel your seat on {code}?",
-  "@bookingCancelConfirmTitle": {
-    "description": "Confirm dialog title before cancelling a booking",
-    "placeholders": {
-      "code": {
-        "type": "String"
-      }
-    }
-  },
-  "bookingCancelConfirmBody": "The seat goes straight back to the board — someone else can take it.",
-  "@bookingCancelConfirmBody": {
-    "description": "Confirm dialog body before cancelling a booking"
-  },
-  "bookingErrorFull": "That load just filled up. Pick another one — there's usually a next lift.",
-  "@bookingErrorFull": {
-    "description": "Customer-facing message when a booking fails because the load is full"
-  },
-  "bookingUpcoming": "Upcoming",
-  "@bookingUpcoming": {
-    "description": "Status chip on a booking that has not departed yet"
-  },
-  "accountPreferences": "Preferences",
-  "@accountPreferences": {
-    "description": "Section title grouping the appearance and language settings rows"
-  }
+  "profileSaved": "Profile saved"
 }
