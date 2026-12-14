@@ -22,6 +22,7 @@ dependencies:
   # 解锁前提：Flutter SDK 升到带 Dart >=3.12.0 的版本，详见 .claude/skills/flutter-best-practices/references/12-code-generation.md
   flutter_riverpod: ">=3.0.0 <3.3.0"
   flutter_secure_storage: ^9.2.4
+  flutter_slidable: ^5.2.0
   flutter_svg: ^2.3.0
   form_builder_validators: ^11.3.0
   freezed_annotation: ^3.1.0
@@ -37,6 +38,7 @@ dependencies:
   riverpod_annotation: ^4.0.0
   skeletonizer: ^2.1.3
   toastification: ^3.2.0
+  uuid: ^4.7.0
 
 dev_dependencies:
   # 本项目不写自动化测试（无 test/ 目录），故不引 flutter_test。
