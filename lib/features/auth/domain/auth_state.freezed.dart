@@ -55,13 +55,13 @@ extension AuthStatePatterns on AuthState {
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( AuthUnknown value)?  unknown,TResult Function( Authenticated value)?  authenticated,TResult Function( Unauthenticated value)?  unauthenticated,required TResult orElse(),}){
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( Unauthenticated value)?  unauthenticated,TResult Function( PasswordChangeRequired value)?  passwordChangeRequired,TResult Function( Authenticated value)?  authenticated,required TResult orElse(),}){
 final _that = this;
 switch (_that) {
-case AuthUnknown() when unknown != null:
-return unknown(_that);case Authenticated() when authenticated != null:
-return authenticated(_that);case Unauthenticated() when unauthenticated != null:
-return unauthenticated(_that);case _:
+case Unauthenticated() when unauthenticated != null:
+return unauthenticated(_that);case PasswordChangeRequired() when passwordChangeRequired != null:
+return passwordChangeRequired(_that);case Authenticated() when authenticated != null:
+return authenticated(_that);case _:
   return orElse();
 
 }
@@ -79,13 +79,13 @@ return unauthenticated(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( AuthUnknown value)  unknown,required TResult Function( Authenticated value)  authenticated,required TResult Function( Unauthenticated value)  unauthenticated,}){
+@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( Unauthenticated value)  unauthenticated,required TResult Function( PasswordChangeRequired value)  passwordChangeRequired,required TResult Function( Authenticated value)  authenticated,}){
 final _that = this;
 switch (_that) {
-case AuthUnknown():
-return unknown(_that);case Authenticated():
-return authenticated(_that);case Unauthenticated():
-return unauthenticated(_that);}
+case Unauthenticated():
+return unauthenticated(_that);case PasswordChangeRequired():
+return passwordChangeRequired(_that);case Authenticated():
+return authenticated(_that);}
 }
 /// A variant of `map` that fallback to returning `null`.
 ///
@@ -99,13 +99,13 @@ return unauthenticated(_that);}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( AuthUnknown value)?  unknown,TResult? Function( Authenticated value)?  authenticated,TResult? Function( Unauthenticated value)?  unauthenticated,}){
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( Unauthenticated value)?  unauthenticated,TResult? Function( PasswordChangeRequired value)?  passwordChangeRequired,TResult? Function( Authenticated value)?  authenticated,}){
 final _that = this;
 switch (_that) {
-case AuthUnknown() when unknown != null:
-return unknown(_that);case Authenticated() when authenticated != null:
-return authenticated(_that);case Unauthenticated() when unauthenticated != null:
-return unauthenticated(_that);case _:
+case Unauthenticated() when unauthenticated != null:
+return unauthenticated(_that);case PasswordChangeRequired() when passwordChangeRequired != null:
+return passwordChangeRequired(_that);case Authenticated() when authenticated != null:
+return authenticated(_that);case _:
   return null;
 
 }
@@ -122,12 +122,12 @@ return unauthenticated(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  unknown,TResult Function( User user)?  authenticated,TResult Function()?  unauthenticated,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function( SignedOutReason reason)?  unauthenticated,TResult Function( int accountRevision)?  passwordChangeRequired,TResult Function( StaffSession session)?  authenticated,required TResult orElse(),}) {final _that = this;
 switch (_that) {
-case AuthUnknown() when unknown != null:
-return unknown();case Authenticated() when authenticated != null:
-return authenticated(_that.user);case Unauthenticated() when unauthenticated != null:
-return unauthenticated();case _:
+case Unauthenticated() when unauthenticated != null:
+return unauthenticated(_that.reason);case PasswordChangeRequired() when passwordChangeRequired != null:
+return passwordChangeRequired(_that.accountRevision);case Authenticated() when authenticated != null:
+return authenticated(_that.session);case _:
   return orElse();
 
 }
@@ -145,12 +145,12 @@ return unauthenticated();case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  unknown,required TResult Function( User user)  authenticated,required TResult Function()  unauthenticated,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function( SignedOutReason reason)  unauthenticated,required TResult Function( int accountRevision)  passwordChangeRequired,required TResult Function( StaffSession session)  authenticated,}) {final _that = this;
 switch (_that) {
-case AuthUnknown():
-return unknown();case Authenticated():
-return authenticated(_that.user);case Unauthenticated():
-return unauthenticated();}
+case Unauthenticated():
+return unauthenticated(_that.reason);case PasswordChangeRequired():
+return passwordChangeRequired(_that.accountRevision);case Authenticated():
+return authenticated(_that.session);}
 }
 /// A variant of `when` that fallback to returning `null`
 ///
@@ -164,12 +164,12 @@ return unauthenticated();}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  unknown,TResult? Function( User user)?  authenticated,TResult? Function()?  unauthenticated,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function( SignedOutReason reason)?  unauthenticated,TResult? Function( int accountRevision)?  passwordChangeRequired,TResult? Function( StaffSession session)?  authenticated,}) {final _that = this;
 switch (_that) {
-case AuthUnknown() when unknown != null:
-return unknown();case Authenticated() when authenticated != null:
-return authenticated(_that.user);case Unauthenticated() when unauthenticated != null:
-return unauthenticated();case _:
+case Unauthenticated() when unauthenticated != null:
+return unauthenticated(_that.reason);case PasswordChangeRequired() when passwordChangeRequired != null:
+return passwordChangeRequired(_that.accountRevision);case Authenticated() when authenticated != null:
+return authenticated(_that.session);case _:
   return null;
 
 }
@@ -180,43 +180,144 @@ return unauthenticated();case _:
 /// @nodoc
 
 
-class AuthUnknown extends AuthState {
-  const AuthUnknown(): super._();
+class Unauthenticated extends AuthState {
+  const Unauthenticated({this.reason = SignedOutReason.none}): super._();
   
 
+@JsonKey() final  SignedOutReason reason;
 
-
+/// Create a copy of AuthState
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$UnauthenticatedCopyWith<Unauthenticated> get copyWith => _$UnauthenticatedCopyWithImpl<Unauthenticated>(this, _$identity);
 
 
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is AuthUnknown);
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is Unauthenticated&&(identical(other.reason, reason) || other.reason == reason));
 }
 
 
 @override
-int get hashCode => runtimeType.hashCode;
+int get hashCode => Object.hash(runtimeType,reason);
 
 @override
 String toString() {
-  return 'AuthState.unknown()';
+  return 'AuthState.unauthenticated(reason: $reason)';
 }
 
 
 }
 
+/// @nodoc
+abstract mixin class $UnauthenticatedCopyWith<$Res> implements $AuthStateCopyWith<$Res> {
+  factory $UnauthenticatedCopyWith(Unauthenticated value, $Res Function(Unauthenticated) _then) = _$UnauthenticatedCopyWithImpl;
+@useResult
+$Res call({
+ SignedOutReason reason
+});
 
 
+
+
+}
+/// @nodoc
+class _$UnauthenticatedCopyWithImpl<$Res>
+    implements $UnauthenticatedCopyWith<$Res> {
+  _$UnauthenticatedCopyWithImpl(this._self, this._then);
+
+  final Unauthenticated _self;
+  final $Res Function(Unauthenticated) _then;
+
+/// Create a copy of AuthState
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? reason = null,}) {
+  return _then(Unauthenticated(
+reason: null == reason ? _self.reason : reason // ignore: cast_nullable_to_non_nullable
+as SignedOutReason,
+  ));
+}
+
+
+}
+
+/// @nodoc
+
+
+class PasswordChangeRequired extends AuthState {
+  const PasswordChangeRequired({required this.accountRevision}): super._();
+  
+
+/// 账号当前版本号，改密请求要带上做乐观锁。
+ final  int accountRevision;
+
+/// Create a copy of AuthState
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$PasswordChangeRequiredCopyWith<PasswordChangeRequired> get copyWith => _$PasswordChangeRequiredCopyWithImpl<PasswordChangeRequired>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is PasswordChangeRequired&&(identical(other.accountRevision, accountRevision) || other.accountRevision == accountRevision));
+}
+
+
+@override
+int get hashCode => Object.hash(runtimeType,accountRevision);
+
+@override
+String toString() {
+  return 'AuthState.passwordChangeRequired(accountRevision: $accountRevision)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $PasswordChangeRequiredCopyWith<$Res> implements $AuthStateCopyWith<$Res> {
+  factory $PasswordChangeRequiredCopyWith(PasswordChangeRequired value, $Res Function(PasswordChangeRequired) _then) = _$PasswordChangeRequiredCopyWithImpl;
+@useResult
+$Res call({
+ int accountRevision
+});
+
+
+
+
+}
+/// @nodoc
+class _$PasswordChangeRequiredCopyWithImpl<$Res>
+    implements $PasswordChangeRequiredCopyWith<$Res> {
+  _$PasswordChangeRequiredCopyWithImpl(this._self, this._then);
+
+  final PasswordChangeRequired _self;
+  final $Res Function(PasswordChangeRequired) _then;
+
+/// Create a copy of AuthState
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? accountRevision = null,}) {
+  return _then(PasswordChangeRequired(
+accountRevision: null == accountRevision ? _self.accountRevision : accountRevision // ignore: cast_nullable_to_non_nullable
+as int,
+  ));
+}
+
+
+}
 
 /// @nodoc
 
 
 class Authenticated extends AuthState {
-  const Authenticated(this.user): super._();
+  const Authenticated(this.session): super._();
   
 
- final  User user;
+ final  StaffSession session;
 
 /// Create a copy of AuthState
 /// with the given fields replaced by the non-null parameter values.
@@ -228,16 +329,16 @@ $AuthenticatedCopyWith<Authenticated> get copyWith => _$AuthenticatedCopyWithImp
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is Authenticated&&(identical(other.user, user) || other.user == user));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is Authenticated&&(identical(other.session, session) || other.session == session));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,user);
+int get hashCode => Object.hash(runtimeType,session);
 
 @override
 String toString() {
-  return 'AuthState.authenticated(user: $user)';
+  return 'AuthState.authenticated(session: $session)';
 }
 
 
@@ -248,11 +349,11 @@ abstract mixin class $AuthenticatedCopyWith<$Res> implements $AuthStateCopyWith<
   factory $AuthenticatedCopyWith(Authenticated value, $Res Function(Authenticated) _then) = _$AuthenticatedCopyWithImpl;
 @useResult
 $Res call({
- User user
+ StaffSession session
 });
 
 
-$UserCopyWith<$Res> get user;
+$StaffSessionCopyWith<$Res> get session;
 
 }
 /// @nodoc
@@ -265,10 +366,10 @@ class _$AuthenticatedCopyWithImpl<$Res>
 
 /// Create a copy of AuthState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') $Res call({Object? user = null,}) {
+@pragma('vm:prefer-inline') $Res call({Object? session = null,}) {
   return _then(Authenticated(
-null == user ? _self.user : user // ignore: cast_nullable_to_non_nullable
-as User,
+null == session ? _self.session : session // ignore: cast_nullable_to_non_nullable
+as StaffSession,
   ));
 }
 
@@ -276,44 +377,12 @@ as User,
 /// with the given fields replaced by the non-null parameter values.
 @override
 @pragma('vm:prefer-inline')
-$UserCopyWith<$Res> get user {
+$StaffSessionCopyWith<$Res> get session {
   
-  return $UserCopyWith<$Res>(_self.user, (value) {
-    return _then(_self.copyWith(user: value));
+  return $StaffSessionCopyWith<$Res>(_self.session, (value) {
+    return _then(_self.copyWith(session: value));
   });
 }
 }
-
-/// @nodoc
-
-
-class Unauthenticated extends AuthState {
-  const Unauthenticated(): super._();
-  
-
-
-
-
-
-
-@override
-bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is Unauthenticated);
-}
-
-
-@override
-int get hashCode => runtimeType.hashCode;
-
-@override
-String toString() {
-  return 'AuthState.unauthenticated()';
-}
-
-
-}
-
-
-
 
 // dart format on

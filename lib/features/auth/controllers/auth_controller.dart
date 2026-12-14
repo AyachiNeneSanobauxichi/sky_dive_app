@@ -1,7 +1,7 @@
 import "dart:async";
-import "dart:convert";
 
 import "package:flutter/painting.dart" show PaintingBinding;
+import "package:sky_dive/core/error/index.dart";
 import "package:sky_dive/core/network/index.dart";
 import "package:sky_dive/core/providers/index.dart";
 import "package:sky_dive/core/storage/index.dart";
@@ -12,33 +12,32 @@ import "package:riverpod_annotation/riverpod_annotation.dart";
 part "auth_controller.g.dart";
 
 /// Auth 数据源 DI。
-///
-/// ⚠️ 当前装配的是 **mock**（后端未就绪）。接真后端时把这里换成
-/// `AuthRemoteDataSource(ref.watch(dioClientProvider))`，并删除 `data/mock/` 整个目录。
-/// 这是整条认证链路上**唯一**需要改的一行。
 @Riverpod(keepAlive: true)
-AuthDataSource authDataSource(Ref ref) => AuthMockDataSource();
+AuthRemoteDataSource authRemoteDataSource(Ref ref) =>
+    AuthRemoteDataSource(ref.watch(dioClientProvider));
 
 /// Auth 仓库 DI。
 @Riverpod(keepAlive: true)
 AuthRepository authRepository(Ref ref) =>
-    AuthRepository(ref.watch(authDataSourceProvider));
+    AuthRepository(ref.watch(authRemoteDataSourceProvider));
 
-/// 全局登录态控制器。
+/// 全局登录态控制器（对齐 CC `OperationalSession`）。
 ///
 /// - `AsyncLoading`（仅冷启动 [build] 期间）：登录态未定，路由停在 splash。
 /// - `AsyncData(AuthState)`：已定态，驱动路由守卫重定向。
 ///
-/// 登录/注册/登出**不**把本 provider 置 loading，以免误触发 splash——按钮 loading 由
-/// 页面各自的本地标记承载；失败以异常上抛，页面本地捕获提示。
+/// 登录 / 改密 / 登出**不**把本 provider 置 loading，以免误触发 splash——按钮 loading 由
+/// 页面各自的本地标记承载；失败以 [Failure] 上抛，页面本地捕获提示。
 ///
-/// keepAlive 必需：autoDispose 会在无监听者时重跑 [build] 的静默刷新流程，
-/// 造成登录态抖动甚至误登出。
+/// keepAlive 必需：autoDispose 会在无监听者时重跑 [build]，造成登录态抖动甚至误登出。
 @Riverpod(keepAlive: true)
 class AuthController extends _$AuthController {
   /// 等服务端确认登出的上限。这是业务等待而非动效时长，故不取 `SkyMotion`。
-  /// 取值短于 DioClient 的 15 秒超时——见 [logout] 的说明。
   static const Duration _serverLogoutTimeout = Duration(seconds: 5);
+
+  /// 会话代数：每次登录 / 清会话自增。异步请求回来时代数变了，说明期间换过账号或
+  /// 已登出——旧结果必须丢弃，不能把上一个人的资料写进新会话（对应 CC `sessionGeneration`）。
+  int _generation = 0;
 
   AuthRepository get _repo => ref.read(authRepositoryProvider);
   SecureStorage get _storage => ref.read(secureStorageProvider);
@@ -46,99 +45,162 @@ class AuthController extends _$AuthController {
 
   @override
   Future<AuthState> build() async {
-    // 订阅拦截器广播的「会话失效」事件（refresh 失败），翻转为未登录。
+    // 订阅拦截器广播的「会话失效」事件，翻转为未登录。
     final sub = ref
         .watch(authEventsProvider)
         .onUnauthorized
         .listen((_) => _onSessionExpired());
     ref.onDispose(sub.cancel);
 
-    // 启动静默刷新：有持久化 refreshToken 就换回 accessToken 恢复登录态；
-    // 无 refreshToken 或刷新失败则清会话、置未登录（红线：accessToken 只在内存）。
-    final refreshToken = await _storage.readRefreshToken();
-    if (refreshToken == null || refreshToken.isEmpty) {
-      return const AuthState.unauthenticated();
-    }
-    try {
-      final newAccessToken = await _repo.refreshToken(refreshToken);
-      _tokenStore.set(newAccessToken);
-      final user = await _readPersistedUser();
-      if (user == null) {
-        // 有令牌但无用户快照，无法恢复展示态：清理并要求重新登录。
-        await _clearSession();
-        return const AuthState.unauthenticated();
-      }
-      return AuthState.authenticated(user);
-    } on Object {
+    // 门禁 Cookie 先进内存：恢复会话的第一个请求就要带上它。
+    await ref.read(testGateStoreProvider).load();
+
+    final stored = await _storage.readSession();
+    if (stored == null || stored.isExpiredAt(DateTime.now())) {
       await _clearSession();
       return const AuthState.unauthenticated();
     }
-  }
 
-  // ───────────────────────── 校验（不改登录态） ─────────────────────────
-  //
-  // 「拿到会话」和「落地会话」拆成两步，是为了给页面留出"成功确认"的时间：
-  // 登录态一翻转，路由守卫立刻换页——用户刚敲完最后一位就被"啪"地弹走，
-  // 没有任何成果确认。页面拿到会话后可以先播一段确认动效，再调 [completeSession]。
-  //
-  // 失败一律抛 [Failure]（由页面本地捕获提示），**不污染全局 [state]**：
-  // 否则登录失败会把路由打回 splash，用户已填的邮箱和密码全丢。
-
-  /// 邮箱 + 密码校验。
-  Future<AuthSession> authenticateWithEmail({
-    required String email,
-    required String password,
-  }) => _repo.loginWithEmail(email: email, password: password);
-
-  /// 手机号 + 验证码校验。未注册手机号由服务端直接建号。
-  Future<AuthSession> authenticateWithPhone({
-    required String phone,
-    required String code,
-  }) => _repo.loginWithSms(phone: phone, code: code);
-
-  /// 邮箱注册。成功即返回可用会话，无需再登录一次。
-  Future<AuthSession> registerAccount({
-    required String email,
-    required String password,
-    required String displayName,
-    String? phone,
-  }) => _repo.register(
-    email: email,
-    password: password,
-    displayName: displayName,
-    phone: phone,
-  );
-
-  /// 落地会话：accessToken 写内存、refreshToken + 用户快照落盘，置为已登录态。
-  ///
-  /// **这一步会触发路由重定向**，所以调用方要在确认动效播完后再调；也**不要**因为
-  /// 页面已经卸载就跳过它——会话丢了用户得重新登录一次。
-  Future<void> completeSession(AuthSession session) async {
-    _tokenStore.set(session.tokens.accessToken);
-    final refreshToken = session.tokens.refreshToken;
-    if (refreshToken != null && refreshToken.isNotEmpty) {
-      await _storage.writeRefreshToken(refreshToken);
+    _tokenStore.set(stored.accessToken);
+    try {
+      return await _resolve(_generation);
+    } on UnauthorizedFailure {
+      await _clearSession();
+      return const AuthState.unauthenticated(
+        reason: SignedOutReason.sessionExpired,
+      );
+    } on Object {
+      // 网络不通 / 服务端故障：本次进不去，但**保留**已存的令牌——
+      // 下次启动网络好了还能直接恢复，不必为一次断网重新输密码。
+      _tokenStore.clear();
+      return const AuthState.unauthenticated();
     }
-    await _storage.writeUser(_encodeUser(session.user));
-    state = AsyncData(AuthState.authenticated(session.user));
   }
 
-  /// 登出：请求后端吊销会话（尽力而为、有等待上限），无论成败都清空本地会话与
-  /// 缓存并置为未登录。
-  ///
-  /// 三个刻意的取舍：
-  /// 1. **先请求再清 token**：鉴权头是拦截器在发送那一刻从 [AccessTokenStore] 取的，
-  ///    先清就等于把一个匿名请求发过去，服务端那边的会话根本不会被吊销。
-  /// 2. **等待有上限**（[_serverLogoutTimeout]，短于 DioClient 的 15 秒）：登出是
-  ///    "我现在就要离开"的诉求，服务端不可达时让用户对着没反馈的页面干等 15 秒是最差的
-  ///    结果——本地登出必须几秒内生效。超时只是**不再等**，请求并未取消，服务端仍有机会
-  ///    把会话吊销掉。
-  /// 3. **失败也照清**：token 可能本来就失效了（这也是用户想登出的常见原因），
-  ///    服务端成不成功都不该影响"本地不再留着这个账号"。
-  Future<void> logout() async {
-    // 已经是未登录就别再打一次接口：连点两次退出、或会话刚失效紧接着点退出都会走到这。
-    if (state case AsyncData(value: Unauthenticated())) return;
+  /// 用当前令牌确定会话：先问 `auth/me` 要不要改密，再取账号与规则契约。
+  Future<AuthState> _resolve(int generation) async {
+    final status = await _repo.sessionStatus();
+    _ensureGeneration(generation);
+    if (status.passwordChangeRequired) {
+      return AuthState.passwordChangeRequired(
+        accountRevision: status.accountRevision,
+      );
+    }
+    final session = await _repo.loadSession();
+    _ensureGeneration(generation);
+    return AuthState.authenticated(session);
+  }
 
+  void _ensureGeneration(int generation) {
+    if (generation != _generation) throw const _StaleSession();
+  }
+
+  /// 账号密码登录。
+  ///
+  /// [gateUsername] / [gatePassword] 是测试站门禁凭据，与业务账号**无关**；
+  /// 都留空时复用已保存的门禁 Cookie。成功返回新的登录态（已落地到 [state]）。
+  Future<AuthState> signIn({
+    required String username,
+    required String password,
+    String gateUsername = "",
+    String gatePassword = "",
+  }) async {
+    final generation = ++_generation;
+    try {
+      await _authenticateGate(gateUsername, gatePassword);
+      final grant = await _repo.login(username: username, password: password);
+      _ensureGeneration(generation);
+      _tokenStore.set(grant.accessToken);
+
+      final next = await _resolve(generation);
+      if (next is Authenticated) {
+        await _writeStorage(
+          () => _storage.writeSession(
+            StoredSession(
+              accessToken: grant.accessToken,
+              expiresAt: grant.expiresAt,
+            ),
+          ),
+        );
+      } else {
+        // 改密前的受限令牌只放本次内存：关掉 app 后要重新用临时密码登录。
+        await _storage.clear();
+      }
+      await _writeStorage(
+        () => _storage.writeRememberedUsername(username.trim()),
+      );
+      state = AsyncData(next);
+      return next;
+    } on _StaleSession {
+      // 登录途中被新的登录 / 登出顶替：这次结果作废，什么都不改。
+      return state.value ?? const AuthState.unauthenticated();
+    } on Object {
+      if (generation == _generation) _tokenStore.clear();
+      rethrow;
+    }
+  }
+
+  Future<void> _authenticateGate(String username, String password) async {
+    try {
+      await ref
+          .read(testGateClientProvider)
+          .authenticate(
+            username: username,
+            password: password,
+            origin: ref.read(testGateStoreProvider).origin,
+          );
+    } on AppException catch (e) {
+      throw e.toFailure();
+    }
+  }
+
+  /// 重新拉取账号与规则（回到前台、下拉刷新、改完资料后）。
+  ///
+  /// 失败以 [Failure] 上抛给调用方提示；会话失效由拦截器事件统一处理，这里不重复。
+  Future<void> refreshSession() async {
+    if (state.value is! Authenticated) return;
+    final generation = _generation;
+    try {
+      final next = await _resolve(generation);
+      if (generation == _generation) state = AsyncData(next);
+    } on _StaleSession {
+      return;
+    }
+  }
+
+  /// 本人改密（首次登录强制改密与"我的"里主动改密共用）。
+  ///
+  /// 成功后 BB 吊销该账号**全部**会话，所以这里直接本地登出、不再请求 `auth/logout`；
+  /// 保存过的生物识别凭据存的是旧密码，一并删除，免得下次 Face ID 登录必然失败。
+  Future<void> changePassword({
+    required String currentPassword,
+    required String newPassword,
+  }) async {
+    final revision = switch (state.value) {
+      PasswordChangeRequired(:final accountRevision) => accountRevision,
+      Authenticated(:final session) => session.account.revision,
+      _ => null,
+    };
+    if (revision == null) throw const Failure.unauthorized();
+
+    await _repo.changePassword(
+      currentPassword: currentPassword,
+      newPassword: newPassword,
+      revision: revision,
+    );
+    await _storage.deleteBiometricCredential();
+    await _clearSession();
+    state = const AsyncData(
+      AuthState.unauthenticated(reason: SignedOutReason.passwordChanged),
+    );
+  }
+
+  /// 登出：请求后端吊销会话（尽力而为、有等待上限），无论成败都清空本地会话。
+  ///
+  /// 先请求再清 token：鉴权头是拦截器在发送那一刻取的，先清就等于发了个匿名请求，
+  /// 服务端那边的会话根本不会被吊销。离线时照样本地登出，但不声称服务端已吊销。
+  Future<void> logout() async {
+    if (state.value is Unauthenticated) return;
     try {
       await _repo.logout().timeout(_serverLogoutTimeout);
     } on Object {
@@ -148,17 +210,12 @@ class AuthController extends _$AuthController {
     state = const AsyncData(AuthState.unauthenticated());
   }
 
-  /// 会话失效（拦截器广播）：翻转为未登录并补清本地会话。
-  ///
-  /// 先翻转态再清理：翻转即触发路由重定向，用户立刻离开需要登录的页面；
-  /// 清理即使失败也不该把人留在里面。
-  ///
-  /// 为什么自己也清一遍：HTTP 401 那条路径由 `AuthInterceptor` 清过，但**信封形态的
-  /// 401**（HTTP 200 + `code: 401`）是 `ResponseInterceptor` 广播的，它手上没有
-  /// token/storage。清理是幂等的，重复清一次远好过内存里留着死 token 继续发请求。
+  /// 会话失效（拦截器广播）：先翻转态（立刻离开需要登录的页面），再清理。
   Future<void> _onSessionExpired() async {
-    if (state case AsyncData(value: Unauthenticated())) return;
-    state = const AsyncData(AuthState.unauthenticated());
+    if (state.value is Unauthenticated) return;
+    state = const AsyncData(
+      AuthState.unauthenticated(reason: SignedOutReason.sessionExpired),
+    );
     try {
       await _clearSession();
     } on Object {
@@ -166,18 +223,12 @@ class AuthController extends _$AuthController {
     }
   }
 
-  /// 清空本地会话与缓存。
-  ///
-  /// 覆盖三类残留：
-  /// 1. 内存态 accessToken；
-  /// 2. 安全存储里的 refreshToken 与用户快照（`clear`）；
-  /// 3. 图片解码缓存——同一台设备换个账号登录，不该在别人的页面上闪出上一个人的头像。
+  /// 清空本地会话：内存令牌、持久化令牌、图片解码缓存（换账号不该闪出上一个人的头像）。
   ///
   /// 各页面的数据缓存不用在这里逐个清：业务 controller 都是 autoDispose，
-  /// 登出触发重定向后整个 shell 卸载，无监听者即销毁，下次登录重新取数。
-  // TODO(auth): cached_network_image 的**磁盘**缓存清不掉——需要 flutter_cache_manager
-  //   进 pubspec（属工程配置，须人工确认）。头像字段目前后端还没下发，等真有头像再补。
+  /// 登出触发重定向后整个外壳卸载，无监听者即销毁，下次登录重新取数。
   Future<void> _clearSession() async {
+    _generation++;
     _tokenStore.clear();
     await _storage.clear();
     PaintingBinding.instance.imageCache
@@ -185,50 +236,17 @@ class AuthController extends _$AuthController {
       ..clearLiveImages();
   }
 
-  /// 用户快照持久化：User 是纯领域实体（无 JSON 耦合），这里手动序列化。
-  ///
-  /// 冷启动只有这份快照能还原「已登录」界面（accessToken 只在内存，重启后拿不回
-  /// 登录响应里的 userInfo），所以实体加字段时这里必须同步补——漏存 licenseLevel，
-  /// 重启后持证跳伞员就被当成体验客，首页会给他推错航线。
-  String _encodeUser(User user) => jsonEncode(<String, dynamic>{
-    "id": user.id,
-    "displayName": user.displayName,
-    "email": user.email,
-    "phone": user.phone,
-    "avatarUrl": user.avatarUrl,
-    "licenseLevel": user.licenseLevel,
-    "totalJumps": user.totalJumps,
-    "role": user.role.raw,
-    "createdAt": user.createdAt?.toIso8601String(),
-    "lastActiveAt": user.lastActiveAt?.toIso8601String(),
-  });
-
-  Future<User?> _readPersistedUser() async {
-    final raw = await _storage.readUser();
-    if (raw == null || raw.isEmpty) return null;
+  /// 安全存储写失败（钥匙串不可用、设备未解锁）转成明确的失败，而不是一个平台异常。
+  Future<void> _writeStorage(Future<void> Function() write) async {
     try {
-      final map = jsonDecode(raw) as Map<String, dynamic>;
-      final id = map["id"] as String?;
-      final displayName = map["displayName"] as String?;
-      // id + 显示名是最小可展示身份：缺了就当快照失效，用户重新登录一次即可拿到
-      // 完整 userInfo，不会带着半个实体跑。
-      if (id == null || displayName == null) return null;
-      return User(
-        id: id,
-        displayName: displayName,
-        email: map["email"] as String?,
-        phone: map["phone"] as String?,
-        avatarUrl: map["avatarUrl"] as String?,
-        licenseLevel: map["licenseLevel"] as String?,
-        totalJumps: (map["totalJumps"] as num?)?.toInt() ?? 0,
-        // 快照里没有 role（旧版本存的）时降级成客人：宁可让运营重新登录一次，
-        // 也不能凭一份读不懂的快照把排班权限发出去。
-        role: UserRole.fromRaw(map["role"] as String?),
-        createdAt: DateTime.tryParse(map["createdAt"] as String? ?? ""),
-        lastActiveAt: DateTime.tryParse(map["lastActiveAt"] as String? ?? ""),
-      );
+      await write();
     } on Object {
-      return null;
+      throw const Failure.secureStorage();
     }
   }
+}
+
+/// 内部信号：异步结果回来时会话已经换代，结果作废。
+class _StaleSession implements Exception {
+  const _StaleSession();
 }

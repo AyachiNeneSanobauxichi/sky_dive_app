@@ -1,2 +1,2 @@
 export "auth_controller.dart";
-export "sms_code_controller.dart";
+export "biometric_login_controller.dart";

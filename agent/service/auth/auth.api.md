@@ -142,3 +142,59 @@ interface UserInfo {
 - 客户端对**认不出的取值一律降级成 `customer`**（最小权限）。这与 `licenseLevel` 认不出时宁可多给的取舍方向相反——权限判断只能少给。
 - 客户端只用它显隐入口；**权限的真正边界在服务端**，排班相关接口必须自己校验角色。
 - 冷启动靠本地用户快照恢复登录态，快照里没有 `role`（旧版本存的）时同样降级成 `customer`。
+
+## v3
+
+> 取代 v1 / v2：对接 BB 员工会话接口。信封与鉴权见 `agent/infra/base.md` v3；下面只写 `data`。路径相对 `Env.apiBaseUrl`。
+
+### 登录
+
+`POST auth/login`，无需鉴权。
+
+```ts
+// request
+{ loginName: string; password: string }
+// response
+{
+  accessToken: string;
+  tokenType: "Bearer";
+  expiresAt: string;               // ISO-8601，令牌持久化到此时刻
+  passwordChangeRequired: boolean; // true 时令牌只能用于改密
+  accountRevision: number;
+}
+```
+
+### 会话状态
+
+`GET auth/me` → `{ passwordChangeRequired: boolean; accountRevision: number; … }`
+
+### 本人账号
+
+`GET management/profile` → `StaffAccountDTO`：
+`accountId, loginName, displayName, nickname, phone, allowsScreenshots, enabled, revision, identities: string[], modulePermissions: Record<string, string[]>, height?, weight?, gender?(1|2|3), jumpCount?, biography?, avatarURL?`
+
+### 业务规则
+
+`GET management/rules` →
+`{ version, businessTimezone: "Asia/Tokyo", staffIdentities: [{ code, labels: { "zh-cn", en, ja } }], modules: [{ code, … }], functionLevelPermissionSwitchesAdded: boolean }`
+
+### 登出
+
+`POST auth/logout`（需鉴权），`data` 为 null。客户端最多等 5 秒，失败也照常本地登出。
+
+### 本人改密
+
+`PUT management/profile/password`
+
+```ts
+{ currentPassword: string; newPassword: string; revision: number }
+```
+
+- `newPassword` 12–72 位（UTF-8 字节 ≤72）。成功后吊销该账号全部会话。
+
+### 测试站门禁
+
+- 仅当 API 源为 `https://skyworksjp.com` / `https://www.skyworksjp.com` 且前缀为 `/api` 时启用。
+- `GET <origin>/`，`Authorization: Basic …` → `Set-Cookie: skyworks_test_access=…; Secure; HttpOnly; Path=/; Max-Age|Expires`。
+- 只保存 Cookie 值与过期时间；之后仅向该源的请求附带 `Cookie`。
+- 带 `WWW-Authenticate: Basic` 的 401 是门禁挑战，**不是**会话失效。
