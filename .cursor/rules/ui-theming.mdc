@@ -6,13 +6,13 @@ alwaysApply: false
 
 # 09 · 主题与 UI
 
-> ⚠️ 本规则只管**视觉令牌**（用什么颜色 / 间距 / 时长）。**交互体验**（反馈四时刻、异步四态、触感、键盘、无障碍、主动提更优 UI 方案）见 `ux-interaction.mdc`——本项目是 C 端产品，两条规则都必须过。
+> ⚠️ 本规则只管**视觉令牌**（用什么颜色 / 间距 / 时长）。**交互体验**（反馈四时刻、异步四态、触感、键盘、无障碍、主动提更优 UI 方案）见 `ux-interaction.mdc`——本项目把交互体验放在第一优先级，两条规则都必须过。
 
 > 设计系统集中在 `lib/core/theme/`，全局组件在 `lib/shared/widgets/`（`Sky*` 前缀），feature 私有组件在各 feature 的 `widgets/`。底座是 Material 3，**不引入 shadcn_flutter / forui 之类的整套 UI 框架**（理由见文末）。
 
 ## 🎨 设计基调：高空 · 深浅双主场
 
-SkyDive 是日本跳伞运营商的 C 端 app，核心画面是**从万米高空跃出**：头顶纯净的平流层蓝、脚下翻涌的云海、伞衣张开时那一抹朱橙。因此：
+SkyDive 是日本跳伞运营方的员工运营 app（对齐 CC / SkyManifest），视觉母题仍是**从万米高空跃出**：头顶纯净的平流层蓝、脚下翻涌的云海、伞衣张开时那一抹朱橙。因此：
 
 - **深浅两套都是一等设计目标**。浅色 = 白昼晴空（客人白天挑航线、看天气、下预约，主流场景）；深色 = 暮色高空（黄昏跳与夜间查看行程）。写任何 UI 都要在两套主题下都看一眼，两套都按 WCAG AA 校过对比度。
 - **品牌语言 = 高空蓝 → 高空青的光**，配**伞衣朱橙**做重音（一屏最多一处）。渐变、光晕、天空背景是识别物，不是装饰。
@@ -197,7 +197,7 @@ SkyToast.info(context, message);
 
 ### 为什么不引入整套 UI 框架
 
-`shadcn_flutter` 会用 `ShadcnApp` + `ShadTheme` 替换 `MaterialApp` / `ThemeData`，直接废掉本仓库"走 `colorScheme` / `textTheme`"的红线，`skeletonizer` 与 `toastification` 也依赖 Material `Theme`。且这类库的气质是 Web SaaS / 后台面板（中性灰、细边框、小圆角、桌面密度），和 C 端叙事产品相反。
+`shadcn_flutter` 会用 `ShadcnApp` + `ShadTheme` 替换 `MaterialApp` / `ThemeData`，直接废掉本仓库"走 `colorScheme` / `textTheme`"的红线，`skeletonizer` 与 `toastification` 也依赖 Material `Theme`。且这类库的气质是 Web SaaS / 后台面板（中性灰、细边框、小圆角、桌面密度），和本项目的天空叙事视觉相反。
 
 需要某个组件（Sheet、Command Palette、Toggle Group…）时的正确做法：**读 shadcn_ui / forui 的源码当参考，用本仓库的令牌重写成 `Sky*` 组件，不引依赖**。
 
