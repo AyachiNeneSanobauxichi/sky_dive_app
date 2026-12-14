@@ -67,7 +67,7 @@ class _NoFlyCardState extends ConsumerState<NoFlyCard> {
       onDone();
       if (!mounted) return;
       HapticFeedback.lightImpact();
-      SkyToast.success(context, l10n.financeSaved);
+      SkyToast.success(context, l10n.noFlySaved);
     } on Object catch (error) {
       if (mounted) {
         HapticFeedback.mediumImpact();
