@@ -2,6 +2,7 @@ import "package:flutter/widgets.dart";
 import "package:flutter_riverpod/flutter_riverpod.dart";
 import "package:go_router/go_router.dart";
 import "package:sky_dive/app/router/route_name.dart";
+import "package:sky_dive/features/attendance/index.dart";
 import "package:sky_dive/features/auth/index.dart";
 import "package:sky_dive/features/equipment/index.dart";
 import "package:sky_dive/features/flights/index.dart";
@@ -31,6 +32,7 @@ Widget moduleScreen(AppModule module) => switch (module) {
   AppModule.parachutePacks => const GearListScreen(),
   AppModule.statistics => const StatisticsScreen(),
   AppModule.noFly => const NoFlyScreen(),
+  AppModule.attendance => const AttendanceScreen(),
   AppModule.giftCards => const GiftCardsScreen(),
   AppModule.profile => const ProfileScreen(),
   _ => ModulePendingView(module: module),
