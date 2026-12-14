@@ -29,8 +29,8 @@ class RegistrationRepository {
     () => _source.scan(requestId: requestId, content: bookingId),
   );
 
-  /// 会员扫码，返回动作（见 [MemberScanAction]）。
-  Future<String> memberScan({
+  /// 会员扫码，返回动作（见 [MemberScanAction]）与会员 id（有资格结果时）。
+  Future<({String action, String? memberId})> memberScan({
     required String requestId,
     required String code,
   }) => _guard(() async {
@@ -38,7 +38,11 @@ class RegistrationRepository {
       requestId: requestId,
       code: code,
     );
-    return json["action"] as String;
+    final eligibility = json["eligibility"] as Map<String, dynamic>?;
+    return (
+      action: json["action"] as String,
+      memberId: eligibility?["memberId"] as String?,
+    );
   });
 
   Future<Participation> participation(String id) =>

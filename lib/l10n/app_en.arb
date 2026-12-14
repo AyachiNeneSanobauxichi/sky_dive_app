@@ -610,7 +610,6 @@
   "scanHint": "Place the customer's or member's QR code inside the frame.",
   "scanUnavailable": "Camera unavailable. Check camera permission and try again.",
   "scanNotFound": "No matching record. Check the QR code.",
-  "scanMemberPending": "Member check-in moves with the Members module. Use the original app for now.",
   "memberQueueWithdrawn": "Queue entry cancelled",
   "registrationRegisteredAt": "Registration completed",
   "registrationNext": "Next page",

@@ -391,7 +391,6 @@
   "scanHint": "将顾客或会员的二维码放入框内。",
   "scanUnavailable": "无法使用相机，请检查相机权限后重试。",
   "scanNotFound": "未找到对应资料，请检查二维码内容。",
-  "scanMemberPending": "会员扫码资格页随会员模块迁移，暂时请在原 App 中处理。",
   "memberQueueWithdrawn": "已取消排队",
   "registrationRegisteredAt": "登记完成时间",
   "registrationNext": "下一页",

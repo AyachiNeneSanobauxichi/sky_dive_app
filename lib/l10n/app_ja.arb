@@ -391,7 +391,6 @@
   "scanHint": "お客様または会員のQRコードを枠内に合わせてください。",
   "scanUnavailable": "カメラを使用できません。権限を確認して再試行してください。",
   "scanNotFound": "対応する情報がありません。QRコードをご確認ください。",
-  "scanMemberPending": "会員の受付画面は会員モジュールと一緒に移行予定です。現在は旧アプリをご利用ください。",
   "memberQueueWithdrawn": "順番待ちを取り消しました",
   "registrationRegisteredAt": "登録完了時刻",
   "registrationNext": "次のページ",

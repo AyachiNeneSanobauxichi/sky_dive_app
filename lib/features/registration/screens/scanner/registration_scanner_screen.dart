@@ -18,9 +18,10 @@ import "package:sky_dive/shared/widgets/index.dart";
 /// 登记扫码（对齐 CC `RegistrationView`）。
 ///
 /// - 游客预约码 → 登记（`registration.add`）→ 进入现场登记详情；预约不存在时按会员码再试；
-/// - 会员码 → 扫码动作（排队 / 入场）。
+/// - 会员码 → 扫码动作：已取消排队提示；入场 / 需核对进入会员资格页
+///   （需核对时健康确认良好后自动放行入池）。
+/// - 右上角「会员查询」进入独立跳伞员 / 学员列表。
 /// 同一内容的重试复用请求号；识别一次后暂停相机，返回本页再继续。
-// TODO(members): 会员扫码后的资格页随会员模块接入，目前只提示。
 class RegistrationScannerScreen extends ConsumerStatefulWidget {
   const RegistrationScannerScreen({super.key});
 
@@ -124,15 +125,26 @@ class _RegistrationScannerScreenState
 
   Future<void> _scanMember(String code) async {
     final l10n = AppLocalizations.of(context);
-    final action = await ref
+    final result = await ref
         .read(registrationRepositoryProvider)
         .memberScan(requestId: _requestId, code: code);
     _lastCode = "";
     if (!mounted) return;
-    if (action == MemberScanAction.withdrawn) {
+    final memberId = result.memberId;
+    if (result.action == MemberScanAction.withdrawn) {
       await _alert(l10n.memberQueueWithdrawn);
+    } else if (memberId != null) {
+      final location = context.childLocation(<String>[
+        RoutePath.memberSegment,
+        memberId,
+        RoutePath.eligibilitySegment,
+      ]);
+      final admit = result.action == MemberScanAction.checkRequired;
+      await context.push(
+        admit ? "$location?${RouteQuery.admit}=true" : location,
+      );
     } else {
-      SkyToast.info(context, l10n.scanMemberPending);
+      SkyToast.error(context, l10n.scanNotFound);
     }
     await _resume();
   }
@@ -155,7 +167,34 @@ class _RegistrationScannerScreenState
     final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
     return Scaffold(
-      appBar: AppBar(title: Text(l10n.moduleRegistration)),
+      appBar: AppBar(
+        title: Text(l10n.moduleRegistration),
+        actions: <Widget>[
+          // 会员申请审核 / 前台缴费 / 资格在会员页处理，游客现场流程保持在扫码页。
+          PopupMenuButton<String>(
+            tooltip: l10n.memberQuery,
+            icon: const Icon(LucideIcons.users),
+            itemBuilder: (_) => <PopupMenuEntry<String>>[
+              PopupMenuItem<String>(
+                value: _funjump,
+                child: Text(l10n.memberIndependent),
+              ),
+              PopupMenuItem<String>(
+                value: _school,
+                child: Text(l10n.memberStudent),
+              ),
+            ],
+            onSelected: (type) async {
+              await _scanner.stop();
+              if (!context.mounted) return;
+              await context.push(
+                context.childLocation(<String>[RoutePath.membersSegment, type]),
+              );
+              if (!_handling) await _scanner.start();
+            },
+          ),
+        ],
+      ),
       body: Stack(
         fit: StackFit.expand,
         children: <Widget>[
@@ -229,3 +268,7 @@ class _RegistrationScannerScreenState
 
 const double _frameSize = 240;
 const int _notFound = 404;
+
+/// 会员类型路径参数（与会员模块 `MemberType.code` 一致）。
+const String _funjump = "funjump";
+const String _school = "school";
