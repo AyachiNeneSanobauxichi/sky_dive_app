@@ -36,8 +36,41 @@ class DioClient {
     ),
   );
 
-  Future<T> put<T>(String path, {Object? data, CancelToken? cancelToken}) =>
-      _request(() => _dio.put<T>(path, data: data, cancelToken: cancelToken));
+  Future<T> put<T>(
+    String path, {
+    Object? data,
+    Map<String, dynamic>? query,
+    CancelToken? cancelToken,
+  }) => _request(
+    () => _dio.put<T>(
+      path,
+      data: data,
+      queryParameters: query,
+      cancelToken: cancelToken,
+    ),
+  );
+
+  /// 以 `application/octet-stream` 上传一段原始字节（如素材分片）。
+  ///
+  /// 单独一个方法而不是给 [put] 加 contentType 参数：二进制上传只有极少数接口用，
+  /// 显式命名能让调用处一眼看出"这不是 JSON"。
+  Future<T> putBytes<T>(
+    String path,
+    List<int> bytes, {
+    Map<String, dynamic>? query,
+    CancelToken? cancelToken,
+  }) => _request(
+    () => _dio.put<T>(
+      path,
+      data: Stream<List<int>>.value(bytes),
+      queryParameters: query,
+      cancelToken: cancelToken,
+      options: Options(
+        contentType: _octetStream,
+        headers: <String, dynamic>{Headers.contentLengthHeader: bytes.length},
+      ),
+    ),
+  );
 
   Future<T> patch<T>(String path, {Object? data, CancelToken? cancelToken}) =>
       _request(() => _dio.patch<T>(path, data: data, cancelToken: cancelToken));
@@ -46,6 +79,8 @@ class DioClient {
       _request(
         () => _dio.delete<T>(path, data: data, cancelToken: cancelToken),
       );
+
+  static const String _octetStream = "application/octet-stream";
 
   /// 统一执行 + 异常收敛：Dio 抛出的 `DioException` 里，`error` 字段已被拦截器
   /// 替换为具体 `AppException`；这里取出重抛，把「Dio 细节」挡在网络层之内。

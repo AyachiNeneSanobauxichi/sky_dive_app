@@ -1,4 +1,5 @@
 import "package:sky_dive/core/error/index.dart";
+import "package:sky_dive/core/network/index.dart";
 import "package:sky_dive/features/auth/domain/index.dart";
 import "package:sky_dive/features/flights/data/dto/index.dart";
 import "package:sky_dive/features/flights/data/flights_remote_data_source.dart";
@@ -168,7 +169,7 @@ class FlightsRepository {
 
   /// 当天准备池里的顾客与会员（逐页读完）。顾客只收已付款、已签署、已放行、有体重的。
   Future<List<PoolGuest>> poolGuests(String day) => _guard(() async {
-    final visitors = await _readAll(
+    final visitors = await readAllPages(
       (page) => _source.visitorParticipations(
         day: day,
         page: page,
@@ -176,7 +177,7 @@ class FlightsRepository {
       ),
       VisitorParticipationDto.fromJson,
     );
-    final members = await _readAll(
+    final members = await readAllPages(
       (page) => _source.memberParticipations(
         day: day,
         page: page,
@@ -189,20 +190,6 @@ class FlightsRepository {
       ...members.map((m) => m.toEntity()),
     ];
   });
-
-  /// 逐页读到底。上限防止服务端分页异常时死循环。
-  Future<List<T>> _readAll<T>(
-    Future<Map<String, dynamic>> Function(int page) fetch,
-    T Function(Map<String, dynamic>) item,
-  ) async {
-    final all = <T>[];
-    for (var page = 0; page < _maxPages; page++) {
-      final result = PageDto<T>.fromJson(await fetch(page), item);
-      all.addAll(result.items);
-      if (result.items.isEmpty || all.length >= result.total) break;
-    }
-    return all;
-  }
 
   MutationDto _mutation(int revision, DeletionMode mode) => MutationDto(
     requestId: newRequestId(),
@@ -224,4 +211,3 @@ class FlightsRepository {
   }
 }
 
-const int _maxPages = 1000;

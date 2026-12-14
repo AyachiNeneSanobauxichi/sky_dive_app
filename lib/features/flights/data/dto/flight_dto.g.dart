@@ -91,21 +91,6 @@ Map<String, dynamic> _$FlightFormDtoToJson(_FlightFormDto instance) =>
       'revision': instance.revision,
     };
 
-_MutationDto _$MutationDtoFromJson(Map<String, dynamic> json) => _MutationDto(
-  requestId: json['requestId'] as String,
-  revision: (json['revision'] as num).toInt(),
-  physical: json['physical'] as bool? ?? false,
-  deletionFlag: (json['deletionFlag'] as num?)?.toInt(),
-);
-
-Map<String, dynamic> _$MutationDtoToJson(_MutationDto instance) =>
-    <String, dynamic>{
-      'requestId': instance.requestId,
-      'revision': instance.revision,
-      'physical': instance.physical,
-      'deletionFlag': instance.deletionFlag,
-    };
-
 _OperationalOptionDto _$OperationalOptionDtoFromJson(
   Map<String, dynamic> json,
 ) => _OperationalOptionDto(

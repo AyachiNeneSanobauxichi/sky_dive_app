@@ -106,20 +106,6 @@ abstract class FlightFormDto with _$FlightFormDto {
       );
 }
 
-/// 删除 / 解散 / 重开等带版本的变更请求（BB `Mutation`）。
-@freezed
-abstract class MutationDto with _$MutationDto {
-  const factory MutationDto({
-    required String requestId,
-    required int revision,
-    @Default(false) bool physical,
-    int? deletionFlag,
-  }) = _MutationDto;
-
-  factory MutationDto.fromJson(Map<String, dynamic> json) =>
-      _$MutationDtoFromJson(json);
-}
-
 /// 运营选项（地点 / 机型）。
 @freezed
 abstract class OperationalOptionDto with _$OperationalOptionDto {
