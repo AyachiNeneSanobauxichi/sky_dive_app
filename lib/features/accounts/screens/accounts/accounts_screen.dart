@@ -5,7 +5,6 @@ import "package:sky_dive/core/theme/index.dart";
 import "package:sky_dive/features/accounts/controllers/index.dart";
 import "package:sky_dive/features/accounts/domain/index.dart";
 import "package:sky_dive/features/accounts/screens/account_editor/account_editor_screen.dart";
-import "package:sky_dive/features/accounts/widgets/index.dart";
 import "package:sky_dive/features/auth/index.dart";
 import "package:sky_dive/features/website/widgets/index.dart";
 import "package:sky_dive/l10n/app_localizations.dart";

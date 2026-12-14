@@ -34,7 +34,11 @@ class ProfileCard extends StatelessWidget {
         child: Row(
           spacing: SkySpacing.s16,
           children: <Widget>[
-            ProfileAvatar(name: account.preferredName),
+            StaffAvatar(
+              url: account.avatarPath,
+              size: ProfileAvatar.size,
+              fallback: ProfileAvatar(name: account.preferredName),
+            ),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -72,10 +76,11 @@ class ProfileCard extends StatelessWidget {
 
 /// 名字首字母头像（取前两个词的首字符，对齐 CC）。
 ///
-/// 服务端头像需要带业务令牌下载，留待官网资料编辑一并接入。
-// TODO(profile): 有 avatarPath 时经鉴权通道下载并展示真实头像。
+/// 没有真实头像（或还在下载）时的占位；真实头像由外层 [StaffAvatar] 负责。
 class ProfileAvatar extends StatelessWidget {
   const ProfileAvatar({super.key, required this.name});
+
+  static const double size = SkySpacing.s56;
 
   final String name;
 
@@ -93,8 +98,8 @@ class ProfileAvatar extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     return Container(
-      width: _size,
-      height: _size,
+      width: size,
+      height: size,
       alignment: Alignment.center,
       decoration: BoxDecoration(
         shape: BoxShape.circle,
@@ -110,5 +115,4 @@ class ProfileAvatar extends StatelessWidget {
   }
 }
 
-const double _size = SkySpacing.s56;
 const int _initialCount = 2;

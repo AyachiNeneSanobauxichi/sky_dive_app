@@ -10,9 +10,8 @@ import "package:sky_dive/l10n/app_localizations.dart";
 
 /// 航班人员卡（对齐 CC `ServiceFlightPersonCard`），名单与准备池共用。
 ///
-/// 顾客：姓名 · 小组 · 摄像数 · 未缴费；其他人：首字头像 + 名字。
+/// 顾客：姓名 · 小组 · 摄像数 · 未缴费；其他人：头像（有员工头像时显示真实头像）+ 名字。
 /// 未完成航班再显示身高 / 体重 / 性别；员工额外有本班身份与伞包两个选择器。
-// TODO(flights): 员工头像经鉴权通道下载后替换首字头像（与「我的」一起做）。
 class RosterMemberCard extends ConsumerWidget {
   const RosterMemberCard({
     super.key,
@@ -61,10 +60,14 @@ class RosterMemberCard extends ConsumerWidget {
         Row(
           spacing: SkySpacing.s8,
           children: <Widget>[
-            _Initial(
-              name: name,
-              color: color,
-              staff: member.kind == RosterMemberKind.staff,
+            StaffAvatar(
+              url: member.avatarUrl,
+              size: SkyIconSize.xl,
+              fallback: _Initial(
+                name: name,
+                color: color,
+                staff: member.kind == RosterMemberKind.staff,
+              ),
             ),
             Flexible(
               child: Text(

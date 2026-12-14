@@ -1,5 +1,3 @@
-import "dart:typed_data";
-
 import "package:riverpod_annotation/riverpod_annotation.dart";
 import "package:sky_dive/core/providers/index.dart";
 import "package:sky_dive/features/accounts/data/index.dart";
@@ -77,8 +75,3 @@ class ManagedAccounts extends _$ManagedAccounts {
           .accountId ==
       a.id;
 }
-
-/// 员工头像（地址带版本参数，换头像即换地址）。
-@riverpod
-Future<Uint8List> staffAvatar(Ref ref, String url) =>
-    ref.watch(accountsRepositoryProvider).avatar(url);

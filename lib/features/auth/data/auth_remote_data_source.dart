@@ -35,6 +35,10 @@ class AuthRemoteDataSource {
   }
 
   /// 本人的统计口径与管理模式。
+  /// 员工头像字节（需业务令牌）。
+  Future<List<int>> avatar(String path, Map<String, String> query) =>
+      _client.getBytes(path, query: query);
+
   Future<Map<String, dynamic>> statisticsMode() =>
       _client.get<Map<String, dynamic>>(_statisticsMode);
 

@@ -1,3 +1,5 @@
+import "dart:typed_data";
+
 import "package:sky_dive/core/error/index.dart";
 import "package:sky_dive/features/auth/data/auth_remote_data_source.dart";
 import "package:sky_dive/features/auth/data/dto/index.dart";
@@ -48,6 +50,20 @@ class AuthRepository {
     () async =>
         OperatorModeDto.fromJson(await _source.statisticsMode()).toEntity(),
   );
+
+  /// 员工头像。服务端给的是带版本参数的相对地址；只接受员工资料目录，
+  /// 防止把业务令牌带去任意路径。
+  Future<Uint8List> avatar(String url) => _guard(() async {
+    final uri = Uri.parse(url);
+    final path = uri.path.replaceFirst(RegExp("^/+"), "");
+    if (!_avatarPrefixes.any(path.startsWith)) throw const Failure.unknown();
+    return Uint8List.fromList(await _source.avatar(path, uri.queryParameters));
+  });
+
+  static const List<String> _avatarPrefixes = <String>[
+    "management/staff-profiles/",
+    "staff-profiles/",
+  ];
 
   /// 本人改密。
   Future<void> changePassword({

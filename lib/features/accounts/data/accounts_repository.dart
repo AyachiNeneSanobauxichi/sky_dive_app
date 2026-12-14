@@ -1,5 +1,3 @@
-import "dart:typed_data";
-
 import "package:sky_dive/core/error/index.dart";
 import "package:sky_dive/core/network/index.dart";
 import "package:sky_dive/features/accounts/domain/index.dart";
@@ -91,21 +89,6 @@ class AccountsRepository {
       data: <String, dynamic>{"revision": a.account.revision},
     ),
   );
-
-  /// 员工头像。只接受员工资料目录下的地址，防止把令牌带去任意路径。
-  Future<Uint8List> avatar(String url) => _guard(() async {
-    final uri = Uri.parse(url);
-    final path = uri.path.replaceFirst(RegExp("^/+"), "");
-    if (!_avatarPrefixes.any(path.startsWith)) throw const Failure.unknown();
-    return Uint8List.fromList(
-      await _client.getBytes(path, query: uri.queryParameters),
-    );
-  });
-
-  static const List<String> _avatarPrefixes = <String>[
-    "management/staff-profiles/",
-    "staff-profiles/",
-  ];
 
   ManagedAccount _account(Map<String, dynamic> j) => ManagedAccount(
     account: StaffAccountDto.fromJson(j).toEntity(),
