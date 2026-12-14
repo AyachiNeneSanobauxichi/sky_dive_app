@@ -10,6 +10,7 @@ import "package:sky_dive/features/overview/index.dart";
 import "package:sky_dive/features/profile/index.dart";
 import "package:sky_dive/features/registration/index.dart";
 import "package:sky_dive/features/reservations/index.dart";
+import "package:sky_dive/features/statistics/index.dart";
 
 /// 模块 → 页面。
 ///
@@ -25,6 +26,7 @@ Widget moduleScreen(AppModule module) => switch (module) {
   AppModule.registration => const RegistrationScannerScreen(),
   AppModule.mainParachutes => const MainParachutesScreen(),
   AppModule.parachutePacks => const GearListScreen(),
+  AppModule.statistics => const StatisticsScreen(),
   AppModule.profile => const ProfileScreen(),
   _ => ModulePendingView(module: module),
 };
@@ -61,6 +63,16 @@ List<RouteBase> moduleChildRoutes(AppModule module) => switch (module) {
       path: RoutePath.gearPath,
       builder: (context, state) =>
           GearEditorScreen(equipmentId: _equipmentId(state)),
+    ),
+  ],
+  AppModule.statistics => <RouteBase>[
+    GoRoute(
+      path: RoutePath.statsComparisonSegment,
+      builder: (context, state) => const FinanceComparisonScreen(),
+    ),
+    GoRoute(
+      path: RoutePath.statsUnifySegment,
+      builder: (context, state) => const SyncPreviewScreen(),
     ),
   ],
   _ => const <RouteBase>[],

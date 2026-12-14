@@ -131,6 +131,12 @@ abstract final class RoutePath {
   static const evaluationsSegment = "evaluations";
   static const evaluationNewSegment = "new";
   static const evaluationPath = ":${RouteParam.evaluationId}";
+
+  // —— 统计模块的子路由 ——
+
+  /// 收支对比：`/statistics/comparison`；统一预览：`/statistics/unify`。
+  static const statsComparisonSegment = "comparison";
+  static const statsUnifySegment = "unify";
 }
 
 /// 路径参数名。和路径常量一样集中定义，避免声明方与解析方各写一个字符串写错。
