@@ -1,20 +1,20 @@
 import "package:flutter/material.dart";
 import "package:sky_dive/core/theme/index.dart";
 
-/// 首页外壳的分支容器：三个 tab **全部常驻挂载**，切换时交叉淡入。
+/// 首页外壳的分支容器：访问过的模块**常驻挂载**，切换时交叉淡入。
 ///
 /// ## 为什么不用 `StatefulShellRoute.indexedStack`
 /// `IndexedStack` 满足"全部挂载"，但切 tab 是硬切——上一屏瞬间消失、下一屏瞬间出现，
-/// 在一个以视觉为卖点的 C 端产品里显得廉价。自己实现容器才能既保住挂载
+/// 显得廉价。自己实现容器才能既保住挂载
 /// （滚动位置、筛选条件、输入草稿都不丢），又给一次 160ms 的交叉淡入。
 ///
 /// ## 为什么不是简单地给所有分支套 `AnimatedOpacity`
-/// 透明度为 0 的子树**照样布局、照样绘制**，三个 tab 就等于每帧画三遍。
+/// 透明度为 0 的子树**照样布局、照样绘制**，十几个模块就等于每帧画十几遍。
 /// 这里的做法是：只有**当前分支**和**正在退场的上一个分支**处于 onstage，
 /// 其余用 [Offstage] 摘掉——`Offstage` 跳过布局与绘制但保留 State，正是要的语义。
 ///
 /// ## ⚠️ 淡出动画必须由**父级**驱动，不能用 `AnimatedOpacity`
-/// 后台分支要 `TickerMode(enabled: false)` 停掉动画时钟（不然三个 tab 的入场动效、
+/// 后台分支要 `TickerMode(enabled: false)` 停掉动画时钟（不然各模块的入场动效、
 /// 骨架流光都在后台空转）。但 `AnimatedOpacity` 自带的 controller 也是一个 ticker——
 /// 一旦它长在被禁用的 `TickerMode` **里面**，退场分支刚变成 inactive，
 /// 它的淡出就当场冻结在不透明度 1，`onEnd` 永不触发，于是那一层**永远盖在新 tab 上**，

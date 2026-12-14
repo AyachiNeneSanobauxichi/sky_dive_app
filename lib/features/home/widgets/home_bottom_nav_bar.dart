@@ -4,29 +4,10 @@ import "package:flutter/material.dart";
 import "package:flutter/services.dart";
 import "package:sky_dive/core/theme/index.dart";
 import "package:sky_dive/l10n/app_localizations.dart";
-import "package:lucide_icons_flutter/lucide_icons.dart";
+import "package:sky_dive/features/auth/index.dart";
+import "package:sky_dive/features/home/widgets/module_visuals.dart";
 
-/// 首页的三个 tab。
-///
-/// 顺序即动线：先看有什么可跳（发现）→ 再看自己约了什么（履约）→ 最后才是账号。
-enum HomeTab {
-  flights(icon: LucideIcons.planeTakeoff),
-  bookings(icon: LucideIcons.calendarCheck),
-  account(icon: LucideIcons.circleUser);
-
-  const HomeTab({required this.icon});
-
-  final IconData icon;
-
-  /// tab 文案。放这里而不是在 Widget 里 switch：加 tab 时漏翻译会直接编译报错。
-  String label(AppLocalizations l10n) => switch (this) {
-    HomeTab.flights => l10n.tabFlights,
-    HomeTab.bookings => l10n.tabBookings,
-    HomeTab.account => l10n.tabAccount,
-  };
-}
-
-/// 底部 tab 栏。
+/// 底部 tab 栏：按员工的底栏布局动态生成（最多 4 个业务模块 + 「我的」）。
 ///
 /// 自绘而不是用 `NavigationBar`，为了三件 M3 默认给不了的事：
 /// 1. **毛玻璃**——内容从条子底下滑过去（`Scaffold.extendBody`），
@@ -37,10 +18,15 @@ enum HomeTab {
 class HomeBottomNavBar extends StatelessWidget {
   const HomeBottomNavBar({
     super.key,
+    required this.modules,
     required this.currentIndex,
     required this.onSelected,
   });
 
+  /// 底栏上的模块，顺序即展示顺序。
+  final List<AppModule> modules;
+
+  /// 选中项在 [modules] 里的下标。
   final int currentIndex;
 
   /// 传入被点的下标。**重复点当前 tab 也会回调**——那是"回到该 tab 顶层"的
@@ -76,11 +62,11 @@ class HomeBottomNavBar extends StatelessWidget {
               height: _barHeight,
               child: Row(
                 children: <Widget>[
-                  for (var i = 0; i < HomeTab.values.length; i++)
+                  for (var i = 0; i < modules.length; i++)
                     Expanded(
                       child: _NavItem(
-                        tab: HomeTab.values[i],
-                        label: HomeTab.values[i].label(l10n),
+                        icon: modules[i].icon,
+                        label: modules[i].label(l10n),
                         isSelected: i == currentIndex,
                         onTap: () {
                           // 已经在这个 tab 上就不再震：重复点是"回顶层"，
@@ -104,13 +90,13 @@ class HomeBottomNavBar extends StatelessWidget {
 
 class _NavItem extends StatelessWidget {
   const _NavItem({
-    required this.tab,
+    required this.icon,
     required this.label,
     required this.isSelected,
     required this.onTap,
   });
 
-  final HomeTab tab;
+  final IconData icon;
   final String label;
   final bool isSelected;
   final VoidCallback onTap;
@@ -151,7 +137,7 @@ class _NavItem extends StatelessWidget {
               scale: isSelected ? _selectedIconScale : 1,
               duration: SkyMotion.normal,
               curve: SkyMotion.standard,
-              child: Icon(tab.icon, size: SkyIconSize.lg, color: color),
+              child: Icon(icon, size: SkyIconSize.lg, color: color),
             ),
             const SizedBox(height: SkySpacing.s4),
             Text(
@@ -172,8 +158,8 @@ class _NavItem extends StatelessWidget {
 
 // ───────────────────────── 条子的构图常数 ─────────────────────────
 
-/// 条子高度（不含底部安全区）。三行内容（指示条 / 图标 / 文字）加上下留白，
-/// 单个 tab 的热区宽度是屏宽的三分之一，远超 44 的下限。
+/// 条子高度（不含底部安全区）。三行内容（指示条 / 图标 / 文字）加上下留白；
+/// 最多 5 格，单格热区宽度仍是屏宽的五分之一，超过 44 的下限。
 const double _barHeight = 62;
 
 const double _blur = 22;
